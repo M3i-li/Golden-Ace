@@ -1,11 +1,9 @@
 package main;
 
+import java.io.IOException;
 import java.util.ArrayList;
-import java.util.Scanner;
 
 public class Main {
-
-    /// le choix marche pas le scanner est cassé il boucle
     public static void main(String[] args) {
         ArrayList<String> listChoix = new ArrayList<String>();
 
@@ -14,10 +12,13 @@ public class Main {
 
         String choix = listChoix.get(0); // choix par defaut
         boolean choixValide = false;
-
-        char inputCase = getinputCase(); // input pour changer de case (donc de choix de jeu)
+        
+        char inputCase;
 
         while (!choixValide) {
+            // avoir le choix
+            inputCase = getinputCase(); // input pour changer de case (donc de choix de jeu)
+
             // monter dans la liste
             if (inputCase == 'z' && listChoix.indexOf(choix) > 0) {
                 choix = listChoix.get(listChoix.indexOf(choix) - 1);
@@ -38,19 +39,22 @@ public class Main {
     }
 
     public static char getinputCase() {
-        Scanner sc = new Scanner(System.in);
+
+        char choix = ' '; // choix par defaut (qui force la boucle)
         System.out.println("Appuyez sur 'z' pour monter, 's' pour descendre, 'x' pour valider.");
         System.out.println("Votre choix : ");
-        char choix = sc.next(".").charAt(0);
 
-        while (choix != 'z' ||
-                choix != 's' ||
+        while (choix != 'z' &&
+                choix != 's' &&
                 choix != 'x') {
-            System.out.println("Votre choix : ");
-            choix = sc.next(".").charAt(0);
+
+            try {
+                choix = (char) System.in.read();
+            } catch (IOException e) {
+                e.printStackTrace();
+            }
         }
 
-        sc.close();
         return choix;
     }
 
