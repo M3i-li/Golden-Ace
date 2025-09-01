@@ -1,8 +1,5 @@
 package main;
-<<<<<<< HEAD
-=======
 import main.Argent;
->>>>>>> 4485377 (ajout de la declaration du package main dans argent et playeur)
 
 public class Player {
 
