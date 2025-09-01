@@ -1,3 +1,5 @@
+package main;
+
 public class Argent {
 
     private double montant;

@@ -1,9 +1,11 @@
-package menu;
+package main;
 
 import java.util.ArrayList;
 import java.util.Scanner;
 
 public class Main {
+
+    /// le choix marche pas le scanner est cassé il boucle
     public static void main(String[] args) {
         ArrayList<String> listChoix = new ArrayList<String>();
 
