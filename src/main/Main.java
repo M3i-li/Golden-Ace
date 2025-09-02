@@ -39,12 +39,13 @@ public class Main {
                     choixValide = true;
                     Mastermind game = new Mastermind();
                     game.play();
-                } else if (choix.equals("Roulette")) {
-                    choixValide = true;
-                    Roulette game = new Roulette();
-                    game.play();
                 }
-                // else if (choix.equals("Machines à Sous")) {      TODO: implementer machine a sous
+                // else if (choix.equals("Roulette")) { TODO: implementer roulette
+                // choixValide = true;
+                // Roulette game = new Roulette();
+                // game.play();
+                // }
+                // else if (choix.equals("Machines à Sous")) { TODO: implementer machine a sous
                 // choixValide = true;
                 // SlotMachine game = new SlotMachine();
                 // game.play();
@@ -105,6 +106,9 @@ public class Main {
         }
         temp += str;
         for (int i = 0; i < tEspaces / 2; i++) {
+            temp += " ";
+        }
+        if ((taille - str.length()) % 2 != 0) { // ajuste la bordure de droite
             temp += " ";
         }
         temp += " |";

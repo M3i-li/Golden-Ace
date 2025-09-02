@@ -3,6 +3,7 @@ package main;
 public class Argent {
 
     protected double solde = 1000;
+    
 
     public double getSolde() {
         return solde;

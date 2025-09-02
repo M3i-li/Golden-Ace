@@ -7,6 +7,8 @@ import java.util.Scanner;
 
 public class Start {
 
+    // TODO : creation du player
+
     private Scanner sc = new Scanner(System.in);
     private final static String PATH = "src/resources/";
 
