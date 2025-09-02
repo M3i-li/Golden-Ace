@@ -2,13 +2,11 @@ package main;
 
 import java.util.*;
 
-public class Roulette {
+public class Roulette extends Jeu{
     private static final int[] NUMBERS = new int[37]; // 0 à 36
     private static final Map<Integer, String> COLORS = new HashMap<>();
-    private int monnaie = 100;
     private Random random;
     private int nombre;
-    private int mise;
 
     static {
         // Remplir la roulette
@@ -30,8 +28,9 @@ public class Roulette {
         }
     }
 
-    public Roulette() {
+    public Roulette(Player player) {
         this.random = new Random();
+        this.player = player;
     }
 
     /** Lance la roulette et retourne le numéro tiré */
@@ -46,52 +45,60 @@ public class Roulette {
     }
 
     /** Simule un tirage complet */
-    public void play() {
+    public void tirage() {
         int result = spin();
+        result = 10;
         String color = getColor(result);
         System.out.println("La bille est tombée sur " + result);
         if(result==nombre){
-            System.out.println("Vous avez gagnez la somme de "+mise*1.5+"!");
+            this.gain(mise*3);
+            System.out.println("Vous avez gagnez "+mise*2+"€ !\n Nouveau Solde :"+this.getSolde());
         }else{
-            System.out.println("Dommage vous avez perdu, il vous reste "+monnaie);
+            System.out.println("Dommage vous avez perdu, il vous reste "+this.getSolde());
         }
     }
 
 
     public void bet() {
-        Scanner scanner = new Scanner(System.in); // un seul scanner
+        Scanner scanner = new Scanner(System.in);
     
         System.out.println("Sur quelle case veux-tu miser ?");
-        int nombre = scanner.nextInt();
+        nombre = scanner.nextInt();
     
-        int mise = 0;
         boolean miseValide = false;
     
         // Boucle de re-essai jusqu'à avoir une mise correcte
         while (!miseValide) {
-            System.out.println("Combien d'argent voulez-vous miser ? (Solde : " + monnaie + "€)");
+            System.out.println("Combien d'argent voulez-vous miser ?");
+            System.out.println("Mise acutel : "+mise+", Solde Actuel :"+this.getSolde());
             mise = scanner.nextInt();
     
             if (mise <= 0) {
                 System.out.println("La mise doit être un nombre positif !");
-            } else if (mise > monnaie) {
+            } else if (!this.perte(mise)) {
                 System.out.println("Tu n'as pas assez d'argent !");
             } else {
                 miseValide = true; // sortie de la boucle
             }
         }
-
-        scanner.close();  // fermer le scanner une fois pour toutes
-    
-        // Retirer la mise du solde
-        monnaie -= mise;
+        this.perte(mise);
     
         System.out.println("Mise acceptée : " + mise + "€ sur le numéro " + nombre);
     }
 
+    public void play(){
+        this.bet();
+        this.tirage();
+    }
+
     public static void main(String[] args) {
-        Roulette roulette = new Roulette();
-        roulette.bet();
-        roulette.play();
+        Player player = new Player("test");
+        Roulette r = new Roulette(player);
+        r.play();
     }
 }
+
+/* TO-DO list & Idée : 
+ * Pouvoir faire plusieurs mises lors d'un spin 
+ * Pouvoir faire toutes les mises possibles comme une vrai roulette
+*/

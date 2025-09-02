@@ -3,11 +3,11 @@ package main;
 public class Player {
 
     private String name;
-    private Argent argent;
+    protected Argent solde;
 
     public Player(String name) {
         this.name = name;
-        this.argent = new Argent();
+        this.solde = new Argent();
     }
 
     public String getName() {
@@ -18,26 +18,15 @@ public class Player {
         this.name = name;
     }
 
-    public Argent getMonaie() {
-        return argent;
-    }
-    public double getMonaieDouble() {
-        return argent.getMontant();
-    }
-
-    public void setMonaie(Argent argent) {
-        this.argent = argent;
-    }
-
-    public void setMonaie(double argent) {
-        this.argent.setMontant(argent);
+    public Argent getSolde() {
+        return this.solde;
     }
 
     @Override
     public String toString() {
         return "Player{" +
                 "name='" + name + '\'' +
-                ", argent=" + argent +
+                ", argent=" + solde +
                 '}';
     }
 
