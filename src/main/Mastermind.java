@@ -117,66 +117,51 @@ public class Mastermind {
      * @param codeUser le code entré par l'utilisateur
      * @return le nombre de lettres bien placées
     */
-    public int bonnePlaceLettre (String userCode) {
-        String[] arrayCodeUser = userCode.split("");
-        String[] arrayCodeBot = arrayToString(code).split("");
-        String  verif = "";
-        int nbBienPlaces = 0;
-        for (int i=0; i<code.length; i++) {
-            if (arrayCodeBot[i].equals(arrayCodeUser[i])) {
-                nbBienPlaces++;
-                verif+="🟩";
-            }else{
-                verif+="🟥";
-            }
+    public int bonnePlaceLettre(String userCode) {
+    String[] arrayCodeUser = userCode.split("");
+    String[] arrayCodeBot = arrayToString(code).split("");
+    String[] casesCouleur = new String[]{"🟥","🟥","🟥","🟥"};
+    boolean[] bienPlaces = new boolean[4]; // Pour éviter de compter 2 fois
+    boolean[] utiliseDansBot = new boolean[4]; // Pour le repérage jaune
+    int nbBienPlaces = 0;
+
+    // Étape 1 : Vérifier les bien placés (verts)
+    for (int i = 0; i < code.length; i++) {
+        if (arrayCodeBot[i].equals(arrayCodeUser[i])) {
+            casesCouleur[i] = "🟩";
+            bienPlaces[i] = true;
+            utiliseDansBot[i] = true;
+            nbBienPlaces++;
         }
-        System.out.println(verif);
-        return nbBienPlaces;
     }
 
-
-    public int mauvaisePlaceLettre (String codeUser) {
-        String[] tabCodeUser = codeUser.split(""); // passage du code du bot et du code de l'utilisateur en tableaux de String
-        String[] tabCodeBot = arrayToString(code).split("");
-        
-        List <String> chiffres = new ArrayList<String>(); //touts les chiffres différents du code entré par l'utilisateur 
-
-        int nbPasBienPlaces = 0; // initialisation du nombre de chiffres pas bien placés
-        for (int i=0; i<tabCodeUser.length; i++) {
-            if (!chiffres.contains(tabCodeUser[i])) { 
-                chiffres.add (tabCodeUser[i]);
-                int compteLettreActuelleBot = 0;
-                for (String lettre : tabCodeBot) {
-                    if (lettre.equals (tabCodeUser[i])) {
-                        compteLettreActuelleBot ++;
-                    }
-                }
-                int compteChiffreActuel = 0;
-                int compteChiffreActuelBienPlace = 0;
-                for (int j=0; j<tabCodeBot.length; j++) {
-                    if (tabCodeBot[j].equals(tabCodeUser[j])) {
-                        if (i==j || tabCodeBot[j].equals(tabCodeUser[j])) {
-                            compteChiffreActuelBienPlace ++;
-                        }
-                        compteChiffreActuel ++;
-                    }
-                }
-                if (compteLettreActuelleBot <= compteLettreActuelleBot) {
-                    nbPasBienPlaces = compteChiffreActuel - compteChiffreActuelBienPlace;
-                } else {
-                    nbPasBienPlaces = compteLettreActuelleBot - compteChiffreActuelBienPlace;
+    // Étape 2 : Vérifier les mal placés (jaunes)
+    for (int i = 0; i < code.length; i++) {
+        if (!"🟩".equals(casesCouleur[i])) {
+            for (int j = 0; j < code.length; j++) {
+                if (!bienPlaces[j] && !utiliseDansBot[j] && arrayCodeUser[i].equals(arrayCodeBot[j])) {
+                    casesCouleur[i] = "🟨";
+                    utiliseDansBot[j] = true;
+                    break;
                 }
             }
         }
-        return nbPasBienPlaces;
-        
     }
+
+    // Afficher les couleurs
+    for (String c : casesCouleur) {
+        System.out.print(c);
+    }
+
+    System.out.println(); // Pour un retour à la ligne après l'affichage
+    return nbBienPlaces;
+}
 
     /**
      * Gère le déroulement d'une partie de Mastermind, y compris la gestion des mises,
      * des tentatives et de l'affichage des résultats.
      */
-    public void play() {
+    public void play() 
         try{
             System.out.println("Combien voulez-vous miser ?");
             Scanner scanner = new Scanner(System.in);
@@ -208,7 +193,7 @@ public class Mastermind {
         String codeUser = "";
         while (attempts < max_attempts && !isSolved) {
             codeUser = returnUserCode();
-            System.out.println("Chiffres bien placés: " + bonnePlaceLettre(codeUser) +" /Chiffres mal positionnés: "+ mauvaisePlaceLettre(codeUser) );
+            System.out.println("Chiffres bien placés: " + bonnePlaceLettre(codeUser));
             System.out.println("Tentative " + attempts + ": " + codeUser);
             if (codeUser.equals(arrayToString(code))) {
                 isSolved = true;
