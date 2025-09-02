@@ -161,6 +161,7 @@ public class Mastermind {
      * des tentatives et de l'affichage des résultats.
      */
     public void play() {
+        Start.afficher_Txt("../resources/mastermind/mastermind.txt");
         try{
             System.out.println("Combien voulez-vous miser ?");
             Scanner scanner = new Scanner(System.in);
