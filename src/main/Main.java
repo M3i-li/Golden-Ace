@@ -7,15 +7,20 @@ public class Main {
     public static void main(String[] args) {
         ArrayList<String> listChoix = new ArrayList<String>();
 
+        listChoix.add("Mastermind");
         listChoix.add("Roulette");
         // TODO: autres jeux a rajouter
 
         String choix = listChoix.get(0); // choix par defaut
         boolean choixValide = false;
-        
+
         char inputCase;
 
         while (!choixValide) {
+            clearScreen();
+
+            afficherChoix(listChoix, choix);
+
             // avoir le choix
             inputCase = getinputCase(); // input pour changer de case (donc de choix de jeu)
 
@@ -55,5 +60,67 @@ public class Main {
         }
 
         return choix;
+    }
+
+    public static String boxString(String str, int taille) {
+        String temp = "";
+        String topBorder = "";
+        for (int i = 0; i < taille + 4; i++) { // +4 pour les bords et les espaces
+            topBorder += "-";
+        }
+
+        temp += topBorder + "\n";
+        temp += borderString(str, taille) + "\n";
+        temp += topBorder + "\n";
+
+        return temp;
+    }
+
+    public static String borderString(String str, int taille) {
+        String temp = "";
+        int tEspaces = taille - str.length(); // taille totale des escpaces à rajouter
+
+        temp += "| ";
+        for (int i = 0; i < tEspaces / 2; i++) {
+            temp += " ";
+        }
+        temp += str;
+        for (int i = 0; i < tEspaces / 2; i++) {
+            temp += " ";
+        }
+        temp += " |";
+
+        return temp;
+    }
+
+    public static void afficherChoix(ArrayList<String> listChoix, String choixActuel) {
+        int tailleMax = 0;
+        for (String elt : listChoix) {
+            if (elt.length() > tailleMax) {
+                tailleMax = elt.length();
+            }
+        }
+
+        for (String choix : listChoix) {
+            if (choix.equals(choixActuel)) {
+                System.out.println(strJauneGras(boxString(choix, tailleMax)));
+            } else {
+                System.out.println(strJaune(boxString(choix, tailleMax)));
+            }
+            System.out.println("\n");
+        }
+    }
+
+    public static String strJaune(String str) {
+        return "\33[33m" + str + "\33[0m";
+    }
+
+    public static String strJauneGras(String str) {
+        return "\33[1;33m" + str + "\33[0m";
+    }
+
+    public static void clearScreen() {
+        System.out.print("\033[H\033[2J");
+        System.out.flush();
     }
 }
