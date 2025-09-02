@@ -80,6 +80,8 @@ public class Roulette {
                 miseValide = true; // sortie de la boucle
             }
         }
+
+        scanner.close();  // fermer le scanner une fois pour toutes
     
         // Retirer la mise du solde
         monnaie -= mise;
