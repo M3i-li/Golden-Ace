@@ -42,18 +42,13 @@ public class Main {
             }
         }
 
-        if (choix.equals("Mastermind")) {
-            Mastermind game = new Mastermind();
-            game.play();
-        } 
-
-
-        // if (choix.equals("Mastermind")) {
-            //Mastermind.play();  //TODO: static
-        // } else if (choix.equals("Roulette")) {
-            // Roulette.main(null);
-        // }
-        // System.out.println("Vous avez choisi : " + choix);
+        
+        // TODO: lancer le jeu choisi
+        System.out.println("Vous avez choisi : " + choix);
+        if(choix.equals("Mastermind")){
+            Mastermind md = new Mastermind();
+            md.play();
+        }
     }
 
     public static char getinputCase() {
