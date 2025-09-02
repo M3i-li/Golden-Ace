@@ -20,6 +20,9 @@ public class Mastermind {
      */
     private int[] code;
 
+    public int[] getCode() {
+        return code;
+    }
     /**
      * Le nombre de tentatives déjà effectuées par le joueur.
      */
@@ -109,7 +112,7 @@ public class Mastermind {
      * @param array Le tableau d'entiers à convertir.
      * @return Une chaîne de caractères représentant les entiers du tableau.
      */
-    public String arrayToString(int[] array) {
+    public static String arrayToString(int[] array) {
         StringBuilder sb = new StringBuilder();
         for (int num : array) {
             sb.append(num);
@@ -246,7 +249,7 @@ public class Mastermind {
                 }
             }
         }
-        System.out.println("Le code était: " + arrayToString(code));
+
         try{
             if (!isSolved) {
                 miseTotale.AppliquerMalus(mise);
@@ -263,5 +266,6 @@ public class Mastermind {
         Player joueur = new Player("Joueur1");
         Mastermind game = new Mastermind(joueur);
         game.play();
+        System.out.println("Le code était: " + arrayToString(game.getCode()));
     }
 }
