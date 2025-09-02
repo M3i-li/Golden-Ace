@@ -1,7 +1,7 @@
 package main;
 public class Launch {
     public static void main(String[] args){
-        Intro intro = new Intro();
+        Start intro = new Start();
         intro.afficher_Menu();
         intro.choix_selectionner();
     }
