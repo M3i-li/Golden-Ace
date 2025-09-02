@@ -1,10 +1,14 @@
 package main;
 
+import java.io.BufferedReader;
+import java.io.FileReader;
+import java.io.IOException;
 import java.util.Scanner;
 
 public class Intro {
 
     private Scanner sc = new Scanner(System.in);
+    private final static String PATH = "resources/";
 
     public void printTmp(String texte) {
         printTmpSansLn(texte);
@@ -57,8 +61,23 @@ public class Intro {
     }
 
     public void choix_selectionner(){
-        
+        int choix = demmander_Choix();
+
     }
+
+    public void afficher_Txt(String fileName){
+        try(BufferedReader br = new BufferedReader(new FileReader(PATH + fileName))){
+            String line;
+            while((line = br.readLine()) != null){
+                System.out.println(line);
+            }
+        } catch(IOException e){
+            System.out.println("Impossible d'ouvrir le fichier " + fileName + "... Veuillez vérifier !");
+            e.printStackTrace();
+        }
+    }
+
+
 }
 
 
