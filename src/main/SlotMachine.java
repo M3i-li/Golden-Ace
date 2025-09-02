@@ -117,7 +117,7 @@ public class SlotMachine {
 
     public void spinInterface() {
         Start.clear();
-        for (int i = 1; i < 4; i++) {
+        for (int i = 1; i < 6; i++) {
             Start.afficher_Txt("machine_a_sous/slotMachine" + i + ".txt");
             try {
                 Thread.sleep(300);
@@ -126,7 +126,7 @@ public class SlotMachine {
             }
             Start.clear();
         }
-        for (int i = 2; i > 0; i--) {
+        for (int i = 5; i > 0; i--) {
             Start.afficher_Txt("machine_a_sous/slotMachine" + i + ".txt");
             try {
                 Thread.sleep(300);
