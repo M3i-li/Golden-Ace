@@ -1,8 +1,18 @@
 package main;
 import java.util.Scanner;
 
-public class mastermind {
+/*
+* La classe Mastermind gère le fonctionnement du jeu Mastermind.
+ * Elle permet de générer une combinaison secrète, de vérifier les propositions du joueur
+ * et de retourner le résultat sous forme de pions bien placés et mal placés.
+ * <p>
+ * Le but du jeu est de deviner la combinaison secrète en un nombre limité de tentatives.
+ * </p>
+*/
 
+public class Mastermind {
+    
+    
     private int[] code;
     private int attempts;
     private int max_attempts;
@@ -20,7 +30,7 @@ public class mastermind {
         return code;
     }
     
-    public mastermind() {
+    public void mastermind() {
         this.code=generateCode();
         attempts = 0;
         isSolved = false;
@@ -59,7 +69,7 @@ public class mastermind {
         return sb.toString();
     }
 
-    public int bienPlaces (String codeUser) {
+    public int bonnePlaceLettre (String codeUser) {
         String[] arrayCodeUser = codeUser.split("");
         String[] arrayCodeBot = arrayToString(code).split("");
         int nbBienPlaces = 0;
@@ -71,7 +81,7 @@ public class mastermind {
         return nbBienPlaces;
     }
 
-    public int pasBienPlace (String codeUser) {
+    public int mauvaisePlaceLettre (String codeUser) {
         String[] arrayCodeUser = codeUser.split("");
         String[] arrayCodeBot = arrayToString(code).split("");
         int nbpasbienPlaces = 0;
@@ -116,7 +126,7 @@ public class mastermind {
         String codeUser = "";
         while (attempts < max_attempts && !isSolved) {
             codeUser = returnUserCode();
-            System.out.println("Chiffres bien placés: " + bienPlaces(codeUser));
+            System.out.println("Chiffres bien placés: " + bonnePlaceLettre(codeUser));
             System.out.println("Tentative " + attempts + ": " + codeUser);
             if (codeUser.equals(arrayToString(code))) {
                 isSolved = true;
@@ -136,7 +146,7 @@ public class mastermind {
         System.out.println("Le code était: " + arrayToString(code));
     }
     public static void main(String[] args) {
-        mastermind game = new mastermind();
+        Mastermind game = new Mastermind();
         game.play();
     }
 }
