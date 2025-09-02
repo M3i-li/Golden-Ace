@@ -74,7 +74,7 @@ public class Start {
         }
     }
 
-    public void clear() {
+    public static void clear() {
     try {
         new ProcessBuilder("clear").inheritIO().start().waitFor();
     } catch (Exception e) {
@@ -93,6 +93,8 @@ public class Start {
                 clear();
                 afficher_TxtTmp("introduction.txt");
                 printTmp("Appuyez sur Entrée pour continuer...");
+                sc.nextLine();
+                sc.nextLine();
                 break;
             case 2:
                 printTmpSansLn("Chargement d'une sauvegarde en cour");
@@ -130,11 +132,6 @@ public class Start {
             e.printStackTrace();
         }
     }
-
-    public void Introduction(){
-
-    }
-
 
 }
 
