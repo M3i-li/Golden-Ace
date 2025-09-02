@@ -22,6 +22,7 @@ public class Start {
         listChoix.add("Mastermind");
         listChoix.add("Roulette");
         listChoix.add("Machines à Sous");
+        listChoix.add("Jeu de Mine");
         // TODO: autres jeux a rajouter
 
         choixJeu = listChoix.get(0);
@@ -52,10 +53,14 @@ public class Start {
                     Mastermind mastermind = new Mastermind(player);
                     mastermind.play();
                 }
-                // else if (choixJeu.equals("Roulette")) {
-                // Roulette roulette = new Roulette(player);
-                // roulette.play();
+                // else if (choixJeu.equals("Jeu de Mine")) {
+                // JeuMine jeuMine = new JeuMine();
+                // jeuMine.play();
                 // }
+                else if (choixJeu.equals("Roulette")) {
+                    Roulette roulette = new Roulette(player);
+                    roulette.play();
+                }
                 // else if (choixJeu.equals("Machines à Sous")) {
                 // MachineASous machineASous = new MachineASous(player);
                 // machineASous.startGame();
