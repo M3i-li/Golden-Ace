@@ -117,19 +117,23 @@ public class Mastermind {
      * @param codeUser le code entré par l'utilisateur
      * @return le nombre de lettres bien placées
     */
-    public int bonnePlaceLettre (String codeUser) {
-        String[] arrayCodeUser = codeUser.split("");
+    public int bonnePlaceLettre (String userCode) {
+        String[] arrayCodeUser = userCode.split("");
         String[] arrayCodeBot = arrayToString(code).split("");
         String  verif = "";
         int nbBienPlaces = 0;
         for (int i=0; i<code.length; i++) {
             if (arrayCodeBot[i].equals(arrayCodeUser[i])) {
                 nbBienPlaces++;
-                verif+="";
+                verif+="🟩";
+            }else{
+                verif+="🟥";
             }
         }
+        System.out.println(verif);
         return nbBienPlaces;
     }
+
 
     public int mauvaisePlaceLettre (String codeUser) {
         String[] tabCodeUser = codeUser.split(""); // passage du code du bot et du code de l'utilisateur en tableaux de String
