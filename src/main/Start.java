@@ -207,7 +207,6 @@ public class Start {
 
     public static void afficherTouches() {
         System.out.println("\n");
-        System.out.println("\tmonter : z | descendre : s | valider : x");
     }
 
     public static char getinputCase() {

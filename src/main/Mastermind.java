@@ -209,7 +209,7 @@ public class Mastermind {
                     gain = mise;
                 }
                 System.out.println("Vous gagnez: " + gain + " €");
-                miseTotale.AppliquerBonus(gain);
+                miseTotale.ajouterSolde(gain);
                 System.out.println("Vous avez maintenant: " + miseTotale + " €.");
                 try{
                     System.out.println("Voulez-vous continuer à jouer ? (oui/non)");
