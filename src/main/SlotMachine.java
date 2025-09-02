@@ -120,7 +120,7 @@ public class SlotMachine {
         for (int i = 1; i < 6; i++) {
             Start.afficher_Txt("machine_a_sous/slotMachine" + i + ".txt");
             try {
-                Thread.sleep(300);
+                Thread.sleep(200);
             } catch (InterruptedException e) {
                 e.printStackTrace();
             }
@@ -129,7 +129,7 @@ public class SlotMachine {
         for (int i = 5; i > 0; i--) {
             Start.afficher_Txt("machine_a_sous/slotMachine" + i + ".txt");
             try {
-                Thread.sleep(300);
+                Thread.sleep(200);
             } catch (InterruptedException e) {
                 e.printStackTrace();
             }
