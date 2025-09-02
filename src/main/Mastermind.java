@@ -161,7 +161,7 @@ public class Mastermind {
      * Gère le déroulement d'une partie de Mastermind, y compris la gestion des mises,
      * des tentatives et de l'affichage des résultats.
      */
-    public void play() 
+    public void play() {
         try{
             System.out.println("Combien voulez-vous miser ?");
             Scanner scanner = new Scanner(System.in);
