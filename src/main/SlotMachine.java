@@ -89,6 +89,14 @@ public class SlotMachine {
                 System.out.println("Vous gagnez " + gain + " € !");
                 player.getMonaie().AppliquerBonus(gain);
                 System.out.println("Il vous reste " + player.getMonaie().getMontant() + " €.");
+
+                System.out.println("apuyez sur Entré pour rejouer ou tapez 'q' pour quitter.");
+                String input = scanner.nextLine();
+                if (input.equalsIgnoreCase("q")) {
+                    end = true;
+                } else {
+                    end = false;
+                }
             } else if (EstDeuxPareil()) {
                 System.out.println("Bravo ! Vous avez gagné avec deux symboles identiques.");
                 if (symbole1 == symbole2 || symbole1 == symbole3) {
@@ -99,6 +107,14 @@ public class SlotMachine {
                 System.out.println("Vous gagnez " + gain + " € !");
                 player.getMonaie().AppliquerBonus(gain);
                 System.out.println("Il vous reste " + player.getMonaie().getMontant() + " €.");
+
+                System.out.println("apuyez sur Entré pour rejouer ou tapez 'q' pour quitter.");
+                String input = scanner.nextLine();
+                if (input.equalsIgnoreCase("q")) {
+                    end = true;
+                } else {
+                    end = false;
+                }
             } else {
                 System.out.println("Dommage, vous n'avez pas gagné cette fois. Essayez encore !");
                 System.out.println("Il vous reste " + player.getMonaie().getMontant() + " €.");
