@@ -7,7 +7,10 @@ public class Roulette extends Jeu{
     private static final Map<Integer, String> COLORS = new HashMap<>();
     private Random random;
     private int nombre;
-    private double mise;
+    private double[] mise = new double[50];
+    private int idxMise=0;
+    private int miseTotal;
+    Scanner scanner = new Scanner(System.in);
 
     static {
         // Remplir la roulette
@@ -45,6 +48,62 @@ public class Roulette extends Jeu{
         return COLORS.getOrDefault(number, "Inconnu");
     }
 
+    public boolean bonneMise(double mise,int min,int max){
+        return mise>=min && mise<=max;
+    }
+
+    public void bet() {
+        boolean miseOK = false;
+        int nombreTemp;
+        int miseTemp;
+        int answer = 0;
+
+        ScreenGestion.clearScreen();
+        System.out.println("Vous voici à la ROULETTEE !!! \nLes régles sont simple, selectionnez un numero en 0 et 36. \nSi vous gagnez, vous remportez 36x votre mise !!!");
+
+        while(!miseOK && idxMise<40){
+            System.out.println("Quelle(s) case(s) souhaitez vous miser ?");
+            nombreTemp= scanner.nextInt();
+            if(!bonneMise(nombreTemp,0,36)){
+                while(!bonneMise(nombreTemp,0,36)){
+                    System.out.println("Choix invalide... ");
+                    System.out.println("Merci de le refaire.");
+                    nombreTemp = scanner.nextInt();
+                }
+            }
+            System.out.println("Super, à présent combien souhaitez vous miser ? (Solde actuel : "+ player.getSolde() +" )");
+            miseTemp = scanner.nextInt();
+            if(miseTemp<player.solde.getSolde() || miseTemp>0){
+                player.solde.retirerSolde(miseTemp);
+            }else{
+                while(miseTemp<player.solde.getSolde() || miseTemp>0){
+                    System.out.println("Choix invalide... ");
+                    System.out.println("Merci de le refaire.");
+                    nombreTemp = scanner.nextInt();
+                }
+            }
+            mise[idxMise]=miseTemp;
+            miseTotal+=miseTemp;
+            idxMise+=1;
+            System.out.println("Très bien vous venez de miser "+miseTemp+" sur le "+nombreTemp);
+            System.out.println("Souhaitez vous miser sur un autre numero ? (Solde actuel : "+ player.getSolde() +"\n[1] Oui\n[2] Non");
+            answer = scanner.nextInt();
+            if(!bonneMise(answer, 1, 2)){
+                while(!bonneMise(answer, 1, 2)){
+                    System.out.println("Choix invalide...");
+                    System.out.println("Merci de le refaire.");
+                    answer = scanner.nextInt();
+                }
+            }else if(answer == 2){
+                miseOK=true;
+            }
+
+            
+        }
+
+        ScreenGestion.clearScreen();
+    }
+
     /** Simule un tirage complet */
     public void tirage() {
         int result = spin();
@@ -52,39 +111,11 @@ public class Roulette extends Jeu{
         String color = getColor(result);
         System.out.println("La bille est tombée sur " + result);
         if(result==nombre){
-            this.gain(mise*3);
-            System.out.println("Vous avez gagnez "+mise*2+"€ !\n Nouveau Solde :"+ player.getSolde());
+            this.gain(mise[idxMise]*3);
+            System.out.println("Vous avez gagnez "+mise[idxMise]*2+"€ !\n Nouveau Solde :"+ player.getSolde());
         }else{
-            System.out.println("Dommage vous avez perdu, il vous reste "+ player.getSolde());
+            System.out.println("Il vous reste "+ player.getSolde());
         }
-    }
-
-
-    public void bet() {
-        Scanner scanner = new Scanner(System.in);
-    
-        System.out.println("Sur quelle case veux-tu miser ?");
-        nombre = scanner.nextInt();
-    
-        boolean miseValide = false;
-    
-        // Boucle de re-essai jusqu'à avoir une mise correcte
-        while (!miseValide) {
-            System.out.println("Combien d'argent voulez-vous miser ?");
-            System.out.println("Mise acutel : "+mise+", Solde Actuel :"+player.getSolde());
-            mise = scanner.nextInt();
-    
-            if (mise <= 0) {
-                System.out.println("La mise doit être un nombre positif !");
-            } else if (!perte(mise)) {
-                System.out.println("Tu n'as pas assez d'argent !");
-            } else {
-                miseValide = true; // sortie de la boucle
-            }
-        }
-        this.perte(mise);
-    
-        System.out.println("Mise acceptée : " + mise + "€ sur le numéro " + nombre);
     }
 
     public void play(){
