@@ -5,11 +5,11 @@ public abstract class Jeu {
 
 
     void retirer_argent(double mise){
-        player.setMonaie(player.getMonaie()-mise);
+        player.setMonaie(player.getMonaieDouble()-mise);
     }
 
     void ajout_argent(double mise){
-        player.setMonaie(player.getMonaie()+mise);
+        player.setMonaie(player.getMonaieDouble()+mise);
     }
 
     abstract void ajout_xp();

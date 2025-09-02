@@ -21,9 +21,16 @@ public class Player {
     public Argent getMonaie() {
         return argent;
     }
+    public double getMonaieDouble() {
+        return argent.getMontant();
+    }
 
     public void setMonaie(Argent argent) {
         this.argent = argent;
+    }
+
+    public void setMonaie(double argent) {
+        this.argent.setMontant(argent);
     }
 
     @Override
