@@ -3,22 +3,22 @@ package main;
 public class Argent {
 
     protected double solde = 1000;
-    
 
     public double getSolde() {
         return solde;
     }
 
-    public void setSolde(double montant){
-        this.solde=montant;
+    public void setSolde(double montant) {
+        this.solde = montant;
     }
-    public void  ajouterSolde(double montant){
+
+    public void ajouterSolde(double montant) {
         this.solde += montant;
     }
 
-    public boolean retirerSolde(double montant){
-        if(this.solde>montant){
-            this.solde-=montant;
+    public boolean retirerSolde(double montant) {
+        if (this.solde > montant) {
+            this.solde -= montant;
             return true;
         }
         System.out.println("Solde insuffisant...");
@@ -30,7 +30,7 @@ public class Argent {
     }
 
     public void AppliquerMalus(double malus) {
-        this.ajouterSolde(this.getSolde() - malus);
+        this.retirerSolde(this.getSolde() - malus);
     }
 
     @Override
