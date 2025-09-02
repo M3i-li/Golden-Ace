@@ -92,7 +92,9 @@ public class Mastermind {
                     input = scanner.nextLine();
                 }
             }
-            attempts++;int mise
+            attempts++;
+            scanner.close();
+
             return input;
         } catch (Exception e){
             System.out.println("Veuillez entrer un code correct");
@@ -166,19 +168,23 @@ public class Mastermind {
             System.out.println("Combien voulez-vous miser ?");
             Scanner scanner = new Scanner(System.in);
             int input = scanner.nextInt();
+            scanner.close();
             if (input <= miseTotale){
                 mise = input;
             } else {
                 throw new IllegalArgumentException("La mise jouée doit être inférieure ou égale à votre mise totale. Pour rappel, votre mise totale est de: "+ miseTotale+ " €");
             }
+            
         } catch (IllegalArgumentException e){
             System.out.println(e);
         }
-     
+        
         try{
             System.out.println("Combien de tentatives voulez-vous faire ?(1/5/10)");
             Scanner scanner = new Scanner(System.in);
             int input = scanner.nextInt();
+            scanner.close();
+
             if (input == 1 || input == 5 || input == 10){
                 max_attempts = input;
             } else {
@@ -211,6 +217,7 @@ public class Mastermind {
             }
         }
         System.out.println("Le code était: " + arrayToString(code));
+
     }
     public static void main(String[] args) {
         
