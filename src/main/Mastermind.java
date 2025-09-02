@@ -261,16 +261,7 @@ public class Mastermind {
     }
     public static void main(String[] args) {
         Player joueur = new Player("Joueur1");
-        
         Mastermind game = new Mastermind(joueur);
         game.play();
-        try{
-            Scanner scanner = new Scanner(System.in);
-            System.out.println("\nAppuyez sur Entrée pour revenir au menu principal...");
-            scanner.nextLine();
-        } catch (Exception e){
-            System.out.println("Erreur lors de la lecture de l'entrée utilisateur.");
-        }
-        
     }
 }
