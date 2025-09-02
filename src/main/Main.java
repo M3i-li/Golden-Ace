@@ -1,7 +1,5 @@
 package main;
 
-
-
 import java.io.IOException;
 import java.util.ArrayList;
 
@@ -10,7 +8,7 @@ public class Main {
         ArrayList<String> listChoix = new ArrayList<String>();
 
         listChoix.add("Roulette");
-        // autres jeux a rajouter
+        // TODO: autres jeux a rajouter
 
         String choix = listChoix.get(0); // choix par defaut
         boolean choixValide = false;
@@ -37,7 +35,6 @@ public class Main {
 
         // TODO: lancer le jeu choisi
         System.out.println("Vous avez choisi : " + choix);
-
     }
 
     public static char getinputCase() {
