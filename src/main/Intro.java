@@ -60,12 +60,44 @@ public class Intro {
         }
     }
 
-    public void choix_selectionner(){
-        int choix = demmander_Choix();
-
+    public void chargement(){
+        clear();
+        for(int i = 0; i < 10; i++){
+            printTmp("....");
+        }
     }
 
-    public void afficher_Txt(String fileName){
+    public void clear() {
+    try {
+        new ProcessBuilder("clear").inheritIO().start().waitFor();
+    } catch (Exception e) {
+        for (int i = 0; i < 50; i++) {
+            System.out.println();
+        }
+    }
+}
+
+    public void choix_selectionner(){
+        int choix = demmander_Choix();
+        switch(choix){
+            case 1:
+                printTmp("Lancement d'une nouvelle partie");
+                chargement();
+                break;
+            case 2:
+                printTmp("Chargement d'une sauvegarde en cour...");
+                chargement();
+                break;
+            case 3:
+                afficher_Txt("credits.txt");
+                break;
+            case 4:
+                printTmp("Merci d'avoir joué ! A bientôt.");
+                break;
+        }
+    }
+
+    public static void afficher_Txt(String fileName){
         try(BufferedReader br = new BufferedReader(new FileReader(PATH + fileName))){
             String line;
             while((line = br.readLine()) != null){
