@@ -283,7 +283,7 @@ public class Start {
     }
 
     public Player creerPlayer() {
-        printTmp("Création du joueur");
+        printTmp("\nCréation du joueur");
         printTmp("Entrez votre nom");
         String n = "";
         while (n.equals("")){
