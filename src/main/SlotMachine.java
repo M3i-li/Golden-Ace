@@ -115,6 +115,28 @@ public class SlotMachine {
         this.symbole3 = getRandomSymbole3();
     }
 
+    public void spinInterface() {
+        Start.clear();
+        for (int i = 1; i < 4; i++) {
+            Start.afficher_Txt("machine_a_sous/slotMachine" + i + ".txt");
+            try {
+                Thread.sleep(500);
+            } catch (InterruptedException e) {
+                e.printStackTrace();
+            }
+            Start.clear();
+        }
+        for (int i = 2; i > 0; i--) {
+            Start.afficher_Txt("machine_a_sous/slotMachine" + i + ".txt");
+            try {
+                Thread.sleep(500);
+            } catch (InterruptedException e) {
+                e.printStackTrace();
+            }
+            Start.clear();
+        }
+    }
+
     public double changerMise(Player player, double miseTotale) {
         double mise = 0;
         try {
@@ -148,10 +170,9 @@ public class SlotMachine {
         while (!(end) || mise > player.getSolde().getSolde()) {
             Start.clear();
             spin();
+            spinInterface();
             gain = 0;
             player.getSolde().AppliquerMalus(mise);
-
-            Start.afficher_Txt("../resources/machine_a_sous/slot_machine.txt");
             System.out.println(this.toString());
 
             if (EstTroisPareil()) {
