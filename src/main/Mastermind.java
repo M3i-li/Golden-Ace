@@ -36,7 +36,7 @@ public class Mastermind {
      * La mise totale disponible pour le joueur au début de la partie.
      * Initialisée à 100.
      */
-    private int miseTotale = 100;
+    private int miseTotale = 100;//en attente des fonds du joueurs
 
     /**
      * La mise actuelle placée par le joueur pour une tentative.
@@ -77,7 +77,7 @@ public class Mastermind {
      */
     public String returnUserCode() {
         try {
-            System.out.println("entrez un code à 4 chiffres");
+            System.out.println("Veuillez entrez un code à 4 chiffres compris entre 1 et 9");
             Scanner scanner = new Scanner(System.in);
             String input = scanner.nextLine();
             while(input.length() != 4 || !input.matches("[1-9]{4}")) {
@@ -116,45 +116,43 @@ public class Mastermind {
      * @param codeUser le code entré par l'utilisateur
      * @return le nombre de lettres bien placées
     */
-    public int bonnePlaceLettre(String userCode) {
-    String[] arrayCodeUser = userCode.split("");
-    String[] arrayCodeBot = arrayToString(code).split("");
-    String[] casesCouleur = new String[]{"🟥","🟥","🟥","🟥"};
-    boolean[] bienPlaces = new boolean[4]; // Pour éviter de compter 2 fois
-    boolean[] utiliseDansBot = new boolean[4]; // Pour le repérage jaune
-    int nbBienPlaces = 0;
+    public void bonnePlaceLettre(String userCode) {
+        String[] arrayCodeUser = userCode.split("");
+        String[] arrayCodeBot = arrayToString(code).split("");
+        String[] casesCouleur = new String[]{"🟥","🟥","🟥","🟥"};
+        boolean[] bienPlaces = new boolean[4]; // Pour éviter de compter 2 fois
+        boolean[] utiliseDansBot = new boolean[4]; // Pour le repérage jaune
 
-    // Étape 1 : Vérifier les bien placés (verts)
-    for (int i = 0; i < code.length; i++) {
-        if (arrayCodeBot[i].equals(arrayCodeUser[i])) {
-            casesCouleur[i] = "🟩";
-            bienPlaces[i] = true;
-            utiliseDansBot[i] = true;
-            nbBienPlaces++;
+
+        // Étape 1 : Vérifier les bien placés (verts)
+        for (int i = 0; i < code.length; i++) {
+            if (arrayCodeBot[i].equals(arrayCodeUser[i])) {
+                casesCouleur[i] = "🟩";
+                bienPlaces[i] = true;
+                utiliseDansBot[i] = true;
+            }
         }
-    }
 
-    // Étape 2 : Vérifier les mal placés (jaunes)
-    for (int i = 0; i < code.length; i++) {
-        if (!"🟩".equals(casesCouleur[i])) {
-            for (int j = 0; j < code.length; j++) {
-                if (!bienPlaces[j] && !utiliseDansBot[j] && arrayCodeUser[i].equals(arrayCodeBot[j])) {
-                    casesCouleur[i] = "🟨";
-                    utiliseDansBot[j] = true;
-                    break;
+        // Étape 2 : Vérifier les mal placés (jaunes)
+        for (int i = 0; i < code.length; i++) {
+            if (!"🟩".equals(casesCouleur[i])) {
+                for (int j = 0; j < code.length; j++) {
+                    if (!bienPlaces[j] && !utiliseDansBot[j] && arrayCodeUser[i].equals(arrayCodeBot[j])) {
+                        casesCouleur[i] = "🟨";
+                        utiliseDansBot[j] = true;
+                        break;
+                    }
                 }
             }
         }
-    }
 
-    // Afficher les couleurs
-    for (String c : casesCouleur) {
-        System.out.print(c);
-    }
+        // Afficher les couleurs
+        for (String c : casesCouleur) {
+            System.out.print(c);
+        }
 
-    System.out.println(); // Pour un retour à la ligne après l'affichage
-    return nbBienPlaces;
-}
+        System.out.println(); // Pour un retour à la ligne après l'affichage
+    }
 
     /**
      * Gère le déroulement d'une partie de Mastermind, y compris la gestion des mises,
@@ -162,17 +160,17 @@ public class Mastermind {
      */
     public void play() {
         Start.afficher_Txt("../resources/mastermind/mastermind.txt");
+
+        System.out.println("Vous avez une mise totale de: " + miseTotale + " €");
         try{
             System.out.println("Combien voulez-vous miser ?");
             Scanner scanner = new Scanner(System.in);
             int input = scanner.nextInt();
-            
-            if (input <= miseTotale){
-                mise = input;
-            } else {
-                throw new IllegalArgumentException("La mise jouée doit être inférieure ou égale à votre mise totale. Pour rappel, votre mise totale est de: "+ miseTotale+ " €");
+            while (input <= 0 || input > miseTotale) {
+                System.out.println("Veuillez entrer une mise valide (positive et inférieure ou égale à votre argent : " + miseTotale + ") :");
+                input = scanner.nextInt();
             }
-            
+            mise = input;
         } catch (IllegalArgumentException e){
             System.out.println(e);
         }
@@ -181,14 +179,11 @@ public class Mastermind {
             System.out.println("Combien de tentatives voulez-vous faire ?(1/5/10)");
             Scanner scanner = new Scanner(System.in);
             int input = scanner.nextInt();
-
-            if (input == 1 || input == 5 || input == 10){
-                max_attempts = input;
-            } else {
-                max_attempts = 5; 
-                throw new IllegalArgumentException("Le nombre de tentatives doit être 1, 5 ou 10.");
-
+            while (input != 1 && input != 5 && input != 10) {
+                System.out.println("Veuillez entrer un nombre de tentatives valide (1, 5 ou 10) :");
+                input = scanner.nextInt();
             }
+            max_attempts = input;
         } catch (IllegalArgumentException e){
             System.out.println(e);
         }
@@ -196,29 +191,52 @@ public class Mastermind {
         String codeUser = "";
         while (attempts < max_attempts && !isSolved) {
             codeUser = returnUserCode();
-            System.out.println("Chiffres bien placés: " + bonnePlaceLettre(codeUser));
+            bonnePlaceLettre(codeUser);
             System.out.println("Tentative " + attempts + ": " + codeUser);
             if (codeUser.equals(arrayToString(code))) {
                 isSolved = true;
                 System.out.println("Félicitations! Vous avez trouvé le code.");
-                if(attempts == 1){
+                if(max_attempts == 1){
                     gain = mise * 10;
-                } else if (attempts <= 5){
+                } else if (max_attempts <= 5){
                     gain = mise * 5;
                 } else {
                     gain = mise;
                 }
+                System.out.println("Vous gagnez: " + gain + " €");
                 //Joueur.addArgent(gain);
             } else {
-                System.out.println("Code incorrect. Essayez encore.");
+                if(attempts < max_attempts) {
+                    System.out.println("Essayez encore.");
+                }
+                 else {
+                    System.out.println("Vous avez utilisé toutes vos tentatives.");
+                }
             }
         }
         System.out.println("Le code était: " + arrayToString(code));
-
-    }
+        try{
+            if (!isSolved) {
+                miseTotale -= mise;
+                System.out.println("Dommage, vous n'avez pas trouvé le code. Vous perdez votre mise de: " + mise + " €. Il vous reste: " + miseTotale + " €.");
+                if (miseTotale <= 0) {
+                    System.out.println("Vous n'avez plus d'argent pour continuer à jouer.");
+                }
+            }
+        } catch (IllegalStateException e){
+            System.out.println(e);
+        }
+    } 
     public static void main(String[] args) {
-        
         Mastermind game = new Mastermind();
         game.play();
+        try{
+            Scanner scanner = new Scanner(System.in);
+            System.out.println("\nAppuyez sur Entrée pour revenir au menu principal...");
+            scanner.nextLine();
+        } catch (Exception e){
+            System.out.println("Erreur lors de la lecture de l'entrée utilisateur.");
+        }
+        Main.main(args);
     }
 }

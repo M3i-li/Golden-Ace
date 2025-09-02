@@ -18,11 +18,6 @@ public class Main {
 
         while (!choixValide) {
             clearScreen();
-
-            System.out.println("\n");
-            System.out.println("monter : z | descendre : s | valider : x");
-            System.out.println("\n");
-
             afficherChoix(listChoix, choix);
 
             // avoir le choix
