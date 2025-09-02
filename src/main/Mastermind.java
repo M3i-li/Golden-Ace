@@ -1,3 +1,4 @@
+
 package main;
 import java.util.Scanner;
 
@@ -11,6 +12,8 @@ import java.util.Scanner;
 */
 
 public class Mastermind {
+
+    private static Player joueur;
     
     /**
      * Le code secret à deviner, représenté comme un tableau d'entiers.
@@ -36,7 +39,7 @@ public class Mastermind {
      * La mise totale disponible pour le joueur au début de la partie.
      * Initialisée à 100.
      */
-    private int miseTotale = 100;//en attente des fonds du joueurs
+    private Argent miseTotale;//en attente des fonds du joueurs
 
     /**
      * La mise actuelle placée par le joueur pour une tentative.
@@ -65,7 +68,9 @@ public class Mastermind {
      * Initialise une nouvelle partie de Mastermind en générant un nouveau code
      * et en réinitialisant le nombre de tentatives et l'état de résolution.
      */
-    public Mastermind() {
+    public Mastermind(Player joueur) {
+        Mastermind.joueur = joueur;
+        this.miseTotale = joueur.getSolde();
         this.code=generateCode();
         attempts = 0;
         isSolved = false;
@@ -161,12 +166,12 @@ public class Mastermind {
     public void play() {
         Start.afficher_Txt("../resources/mastermind/mastermind.txt");
 
-        System.out.println("Vous avez une mise totale de: " + miseTotale + " €");
+        System.out.println(miseTotale);
         try{
             System.out.println("Combien voulez-vous miser ?");
             Scanner scanner = new Scanner(System.in);
             int input = scanner.nextInt();
-            while (input <= 0 || input > miseTotale) {
+            while (input <= 0 || input > miseTotale.getSolde()) {
                 System.out.println("Veuillez entrer une mise valide (positive et inférieure ou égale à votre argent : " + miseTotale + ") :");
                 input = scanner.nextInt();
             }
@@ -204,7 +209,35 @@ public class Mastermind {
                     gain = mise;
                 }
                 System.out.println("Vous gagnez: " + gain + " €");
-                //Joueur.addArgent(gain);
+                miseTotale.AppliquerBonus(gain);
+                System.out.println("Vous avez maintenant: " + miseTotale + " €.");
+                try{
+                    System.out.println("Voulez-vous continuer à jouer ? (oui/non)");
+                    Scanner scanner = new Scanner(System.in);
+                    String input = scanner.nextLine().toLowerCase();
+                    while (!input.equals("oui") && !input.equals("non")) {
+                        System.out.println("Veuillez répondre par 'oui' ou 'non'.");
+                        input = scanner.nextLine().toLowerCase();   
+                    }
+                    if(input.equals("oui")){
+                        Mastermind newGame = new Mastermind(joueur);
+                        Start.clear();
+                        newGame.play();
+                    } else {
+                        System.out.println("Merci d'avoir joué au Mastermind! Vous repartez avec: " + miseTotale + " €.");
+                        try{
+                            System.out.println("\nAppuyez sur Entrée pour revenir au menu principal...");
+                            scanner.nextLine();
+                        } catch (Exception e){
+                            System.out.println("Erreur lors de la lecture de l'entrée utilisateur.");
+                        }
+                        Main m = new Main(joueur);
+                        m.main(new String[]{});
+
+                    }
+                } catch (Exception e){
+                    System.out.println("Erreur lors de la lecture de l'entrée utilisateur.");
+                }
             } else {
                 if(attempts < max_attempts) {
                     System.out.println("Essayez encore.");
@@ -217,9 +250,9 @@ public class Mastermind {
         System.out.println("Le code était: " + arrayToString(code));
         try{
             if (!isSolved) {
-                miseTotale -= mise;
+                miseTotale.AppliquerMalus(mise);
                 System.out.println("Dommage, vous n'avez pas trouvé le code. Vous perdez votre mise de: " + mise + " €. Il vous reste: " + miseTotale + " €.");
-                if (miseTotale <= 0) {
+                if (miseTotale.getSolde() <= 0) {
                     System.out.println("Vous n'avez plus d'argent pour continuer à jouer.");
                 }
             }
@@ -228,7 +261,9 @@ public class Mastermind {
         }
     } 
     public static void main(String[] args) {
-        Mastermind game = new Mastermind();
+        Player joueur = new Player("Joueur1");
+        Main m = new Main(joueur);
+        Mastermind game = new Mastermind(joueur);
         game.play();
         try{
             Scanner scanner = new Scanner(System.in);
@@ -237,6 +272,6 @@ public class Mastermind {
         } catch (Exception e){
             System.out.println("Erreur lors de la lecture de l'entrée utilisateur.");
         }
-        Main.main(args);
+        m.main(args);
     }
 }

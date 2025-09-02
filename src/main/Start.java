@@ -1,3 +1,4 @@
+
 package main;
 
 import java.io.BufferedReader;
@@ -6,9 +7,7 @@ import java.io.IOException;
 import java.util.Scanner;
 
 public class Start {
-
-    // TODO : creation du player
-
+    private static Player player;
     private Scanner sc = new Scanner(System.in);
     private final static String PATH = "src/resources/";
 
@@ -115,7 +114,13 @@ public class Start {
                 printTmp("Appuyez sur Entrée pour continuer...");
                 sc.nextLine();
                 sc.nextLine();
-                Main.main(null);
+                //Création du joueur
+                clear();
+                printTmp("Entrez votre nom");
+                String n = sc.nextLine();
+                player = new Player(n);
+                Main m = new Main(player);
+                m.main(new String[]{});
                 break;
             case 2:
                 printTmpSansLn("Chargement d'une sauvegarde en cour");
@@ -155,5 +160,4 @@ public class Start {
     }
 
 }
-
 
