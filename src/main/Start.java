@@ -61,10 +61,10 @@ public class Start {
                     Roulette roulette = new Roulette(player);
                     roulette.play();
                 }
-                // else if (choixJeu.equals("Machines à Sous")) {
-                // MachineASous machineASous = new MachineASous(player);
-                // machineASous.startGame();
-                // }
+                else if (choixJeu.equals("Machines à Sous")) {
+                    SlotMachine machineASous = new SlotMachine();
+                    machineASous.play(player);
+                }
             }
         }
     }
