@@ -17,7 +17,7 @@ public class Argent {
     }
 
     public boolean retirerSolde(double montant) {
-        if (this.solde > montant) {
+        if (this.solde >= montant) {
             this.solde -= montant;
             return true;
         }
@@ -26,11 +26,11 @@ public class Argent {
     }
 
     public void AppliquerBonus(double bonus) {
-        this.ajouterSolde(this.getSolde() + bonus);
+        this.ajouterSolde(bonus);
     }
 
     public void AppliquerMalus(double malus) {
-        this.retirerSolde(this.getSolde() - malus);
+        this.retirerSolde(malus);
     }
 
     @Override

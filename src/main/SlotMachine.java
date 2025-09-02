@@ -1,5 +1,9 @@
 package main;
 
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Collections;
+import java.util.List;
 import java.util.Scanner;
 
 public class SlotMachine {
@@ -38,24 +42,47 @@ public class SlotMachine {
         this.symbole3 = symbole3;
     }
 
+    public List<SymboleSlotMachineRoueUn> getShuffledSymboles1() {
+        List<SymboleSlotMachineRoueUn> symbolesList = new ArrayList<>(Arrays.asList(SymboleSlotMachineRoueUn.values()));
+        Collections.shuffle(symbolesList);
+
+        return symbolesList;
+    }
+
+    public List<SymboleSlotMachineRoueDeux> getShuffledSymboles2() {
+        List<SymboleSlotMachineRoueDeux> symbolesList = new ArrayList<>(
+                Arrays.asList(SymboleSlotMachineRoueDeux.values()));
+        Collections.shuffle(symbolesList);
+
+        return symbolesList;
+    }
+
+    public List<SymboleSlotMachineRoueTrois> getShuffledSymboles3() {
+        List<SymboleSlotMachineRoueTrois> symbolesList = new ArrayList<>(
+                Arrays.asList(SymboleSlotMachineRoueTrois.values()));
+        Collections.shuffle(symbolesList);
+
+        return symbolesList;
+    }
+
     public SymboleSlotMachineRoueUn getRandomSymbole1() {
         int randomIndex = (int) (Math.random() * SymboleSlotMachineRoueUn.values().length);
 
-        SymboleSlotMachineRoueUn symbole = SymboleSlotMachineRoueUn.values()[randomIndex];
+        SymboleSlotMachineRoueUn symbole = getShuffledSymboles1().get(randomIndex);
         return symbole;
     }
 
     public SymboleSlotMachineRoueDeux getRandomSymbole2() {
-        int randomIndex = (int) (Math.random() * SymboleSlotMachineRoueDeux.values().length);
+        int randomIndex = (int) (Math.random() * SymboleSlotMachineRoueUn.values().length);
 
-        SymboleSlotMachineRoueDeux symbole = SymboleSlotMachineRoueDeux.values()[randomIndex];
+        SymboleSlotMachineRoueDeux symbole = getShuffledSymboles2().get(randomIndex);
         return symbole;
     }
 
     public SymboleSlotMachineRoueTrois getRandomSymbole3() {
-        int randomIndex = (int) (Math.random() * SymboleSlotMachineRoueTrois.values().length);
+        int randomIndex = (int) (Math.random() * SymboleSlotMachineRoueUn.values().length);
 
-        SymboleSlotMachineRoueTrois symbole = SymboleSlotMachineRoueTrois.values()[randomIndex];
+        SymboleSlotMachineRoueTrois symbole = getShuffledSymboles3().get(randomIndex);
         return symbole;
     }
 
@@ -91,6 +118,7 @@ public class SlotMachine {
     public double changerMise(Player player, double miseTotale) {
         double mise = 0;
         try {
+            System.out.println("Votre mise totale est de : " + miseTotale + " €.");
             System.out.println("Combien voulez-vous miser ?");
             Scanner scanner = new Scanner(System.in);
             int input = scanner.nextInt();
@@ -110,7 +138,7 @@ public class SlotMachine {
 
     public void play(Player player) {
         Start.clear();
-        
+
         boolean end = false;
         double gain = 0;
         Scanner scanner = new Scanner(System.in);
@@ -122,6 +150,7 @@ public class SlotMachine {
             spin();
             gain = 0;
             player.getSolde().AppliquerMalus(mise);
+
             Start.afficher_Txt("../resources/machine_a_sous/slot_machine.txt");
             System.out.println(this.toString());
 
@@ -131,7 +160,7 @@ public class SlotMachine {
                 gain = mise * symbole1.getMulti3();
                 System.out.println("Vous gagnez " + gain + " € !");
                 player.getSolde().AppliquerBonus(gain);
-                gain = 0;
+
                 System.out.println("Il vous reste " + player.getSolde().getSolde() + " €.");
                 System.out.println("Votre mise est de : " + mise + " €.");
 
@@ -157,7 +186,7 @@ public class SlotMachine {
                 }
                 System.out.println("Vous gagnez " + gain + " € !");
                 player.getSolde().AppliquerBonus(gain);
-                gain = 0;
+
                 System.out.println("Il vous reste " + player.getSolde().getSolde() + " €.");
                 System.out.println("Votre mise est de : " + mise + " €.");
 
