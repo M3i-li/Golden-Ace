@@ -91,7 +91,6 @@ public class Mastermind {
                 }
             }
             attempts++;
-            scanner.close();
 
             return input;
         } catch (Exception e){
@@ -166,7 +165,7 @@ public class Mastermind {
             System.out.println("Combien voulez-vous miser ?");
             Scanner scanner = new Scanner(System.in);
             int input = scanner.nextInt();
-            scanner.close();
+            
             if (input <= miseTotale){
                 mise = input;
             } else {
@@ -181,7 +180,6 @@ public class Mastermind {
             System.out.println("Combien de tentatives voulez-vous faire ?(1/5/10)");
             Scanner scanner = new Scanner(System.in);
             int input = scanner.nextInt();
-            scanner.close();
 
             if (input == 1 || input == 5 || input == 10){
                 max_attempts = input;
