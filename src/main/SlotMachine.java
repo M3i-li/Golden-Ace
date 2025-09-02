@@ -4,56 +4,73 @@ import java.util.Scanner;
 
 public class SlotMachine {
 
-    private SymboleSlotMachine symbole1;
-    private SymboleSlotMachine symbole2;
-    private SymboleSlotMachine symbole3;
+    private SymboleSlotMachineRoueUn symbole1;
+    private SymboleSlotMachineRoueDeux symbole2;
+    private SymboleSlotMachineRoueTrois symbole3;
 
     public SlotMachine() {
-        this.symbole1 = getRandomSymbole();
-        this.symbole2 = getRandomSymbole();
-        this.symbole3 = getRandomSymbole();
+        this.symbole1 = getRandomSymbole1();
+        this.symbole2 = getRandomSymbole2();
+        this.symbole3 = getRandomSymbole3();
     }
 
-    public SymboleSlotMachine getSymbole1() {
+    public SymboleSlotMachineRoueUn getSymbole1() {
         return symbole1;
     }
 
-    public void setSymbole1(SymboleSlotMachine symbole1) {
+    public void setSymbole1(SymboleSlotMachineRoueUn symbole1) {
         this.symbole1 = symbole1;
     }
 
-    public SymboleSlotMachine getSymbole2() {
+    public SymboleSlotMachineRoueDeux getSymbole2() {
         return symbole2;
     }
 
-    public void setSymbole2(SymboleSlotMachine symbole2) {
+    public void setSymbole2(SymboleSlotMachineRoueDeux symbole2) {
         this.symbole2 = symbole2;
     }
 
-    public SymboleSlotMachine getSymbole3() {
+    public SymboleSlotMachineRoueTrois getSymbole3() {
         return symbole3;
     }
 
-    public void setSymbole3(SymboleSlotMachine symbole3) {
+    public void setSymbole3(SymboleSlotMachineRoueTrois symbole3) {
         this.symbole3 = symbole3;
     }
 
-    public SymboleSlotMachine getRandomSymbole() {
-        int randomIndex = (int) (Math.random() * SymboleSlotMachine.values().length);
+    public SymboleSlotMachineRoueUn getRandomSymbole1() {
+        int randomIndex = (int) (Math.random() * SymboleSlotMachineRoueUn.values().length);
 
-        SymboleSlotMachine symbole = SymboleSlotMachine.values()[randomIndex];
+        SymboleSlotMachineRoueUn symbole = SymboleSlotMachineRoueUn.values()[randomIndex];
+        return symbole;
+    }
+
+    public SymboleSlotMachineRoueDeux getRandomSymbole2() {
+        int randomIndex = (int) (Math.random() * SymboleSlotMachineRoueDeux.values().length);
+
+        SymboleSlotMachineRoueDeux symbole = SymboleSlotMachineRoueDeux.values()[randomIndex];
+        return symbole;
+    }
+
+    public SymboleSlotMachineRoueTrois getRandomSymbole3() {
+        int randomIndex = (int) (Math.random() * SymboleSlotMachineRoueTrois.values().length);
+
+        SymboleSlotMachineRoueTrois symbole = SymboleSlotMachineRoueTrois.values()[randomIndex];
         return symbole;
     }
 
     public boolean EstDeuxPareil() {
-        if (symbole1 == symbole2 || symbole1 == symbole3 || symbole2 == symbole3) {
+        if (this.getSymbole1().getId() == this.getSymbole2().getId()
+                || this.getSymbole1().getId() == this.getSymbole3().getId()
+                || this.getSymbole2().getId() == this.getSymbole3().getId()) {
             return true;
         }
         return false;
     }
 
     public boolean EstTroisPareil() {
-        if (symbole1 == symbole2 && symbole2 == symbole3) {
+        if (this.getSymbole1().getId() == this.getSymbole2().getId()
+                && this.getSymbole2().getId() == this.getSymbole3().getId()) {
             return true;
         }
         return false;
@@ -66,9 +83,9 @@ public class SlotMachine {
     }
 
     public void spin() {
-        this.symbole1 = getRandomSymbole();
-        this.symbole2 = getRandomSymbole();
-        this.symbole3 = getRandomSymbole();
+        this.symbole1 = getRandomSymbole1();
+        this.symbole2 = getRandomSymbole2();
+        this.symbole3 = getRandomSymbole3();
     }
 
     public double changerMise(Player player, double miseTotale) {
@@ -95,14 +112,14 @@ public class SlotMachine {
         boolean end = false;
         double gain = 0;
         Scanner scanner = new Scanner(System.in);
-        double miseTotale = player.getMonaie().getMontant();
+        double miseTotale = player.getSolde().getSolde();
         double mise = changerMise(player, miseTotale);
 
-        while (!(end) || mise > player.getMonaie().getMontant()) {
+        while (!(end) || mise > player.getSolde().getSolde()) {
             Start.clear();
             spin();
             gain = 0;
-            player.getMonaie().AppliquerMalus(mise);
+            player.getSolde().AppliquerMalus(mise);
             Start.afficher_Txt("../resources/machine_a_sous/slot_machine.txt");
             System.out.println(this.toString());
 
@@ -111,9 +128,9 @@ public class SlotMachine {
                         + symbole1.toString());
                 gain = mise * symbole1.getMulti3();
                 System.out.println("Vous gagnez " + gain + " € !");
-                player.getMonaie().AppliquerBonus(gain);
+                player.getSolde().AppliquerBonus(gain);
                 gain = 0;
-                System.out.println("Il vous reste " + player.getMonaie().getMontant() + " €.");
+                System.out.println("Il vous reste " + player.getSolde().getSolde() + " €.");
                 System.out.println("Votre mise est de : " + mise + " €.");
 
                 System.out.println("apuyez sur Entré pour rejouer ou tapez 'q' pour quitter.");
@@ -126,15 +143,16 @@ public class SlotMachine {
 
             } else if (EstDeuxPareil()) {
                 System.out.println("Bravo ! Vous avez gagné avec deux symboles identiques.");
-                if (symbole1 == symbole2 || symbole1 == symbole3) {
+                if (this.getSymbole1().getId() == this.getSymbole2().getId()
+                        || this.getSymbole1().getId() == this.getSymbole3().getId()) {
                     gain = mise * symbole1.getMulti2();
                 } else {
                     gain = mise * symbole2.getMulti2();
                 }
                 System.out.println("Vous gagnez " + gain + " € !");
-                player.getMonaie().AppliquerBonus(gain);
+                player.getSolde().AppliquerBonus(gain);
                 gain = 0;
-                System.out.println("Il vous reste " + player.getMonaie().getMontant() + " €.");
+                System.out.println("Il vous reste " + player.getSolde().getSolde() + " €.");
                 System.out.println("Votre mise est de : " + mise + " €.");
 
                 System.out.println("apuyez sur Entré pour rejouer ou tapez 'q' pour quitter.");
@@ -147,9 +165,9 @@ public class SlotMachine {
 
             } else {
                 System.out.println("Dommage, vous n'avez pas gagné cette fois. Essayez encore !");
-                System.out.println("Il vous reste " + player.getMonaie().getMontant() + " €.");
+                System.out.println("Il vous reste " + player.getSolde().getSolde() + " €.");
                 System.out.println("Votre mise est de : " + mise + " €.");
-                if (player.getMonaie().getMontant() < mise) {
+                if (player.getSolde().getSolde() < mise) {
                     System.out.println("Vous n'avez plus assez d'argent pour continuer à jouer.");
                 } else {
                     System.out.println("apuyez sur Entré pour rejouer ou tapez 'q' pour quitter.");
