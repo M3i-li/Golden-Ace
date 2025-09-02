@@ -120,7 +120,7 @@ public class SlotMachine {
         for (int i = 1; i < 4; i++) {
             Start.afficher_Txt("machine_a_sous/slotMachine" + i + ".txt");
             try {
-                Thread.sleep(500);
+                Thread.sleep(300);
             } catch (InterruptedException e) {
                 e.printStackTrace();
             }
@@ -129,7 +129,7 @@ public class SlotMachine {
         for (int i = 2; i > 0; i--) {
             Start.afficher_Txt("machine_a_sous/slotMachine" + i + ".txt");
             try {
-                Thread.sleep(500);
+                Thread.sleep(300);
             } catch (InterruptedException e) {
                 e.printStackTrace();
             }
@@ -167,7 +167,7 @@ public class SlotMachine {
         double miseTotale = player.getSolde().getSolde();
         double mise = changerMise(player, miseTotale);
 
-        while (!(end) || mise > player.getSolde().getSolde()) {
+        while (!end && mise <= player.getSolde().getSolde()) {
             Start.clear();
             spin();
             spinInterface();
@@ -229,6 +229,7 @@ public class SlotMachine {
                 System.out.println("Votre mise est de : " + mise + " €.");
                 if (player.getSolde().getSolde() < mise) {
                     System.out.println("Vous n'avez plus assez d'argent pour continuer à jouer.");
+                    end = true;
                 } else {
                     System.out.println(
                             "appuyez sur Entrée pour rejouer, tapez 'q' pour quitter ou tapez 'm' pour changer de mise.");
@@ -243,6 +244,11 @@ public class SlotMachine {
                     }
                 }
 
+            }
+
+            if (player.getSolde().getSolde() <= 0.0) {
+                System.out.println("Vous n'avez plus d'argent pour continuer à jouer. Fin du jeu.");
+                end = true;
             }
         }
         scanner.close();
