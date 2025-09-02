@@ -231,8 +231,7 @@ public class Mastermind {
                         } catch (Exception e){
                             System.out.println("Erreur lors de la lecture de l'entrée utilisateur.");
                         }
-                        Main m = new Main(joueur);
-                        m.main(new String[]{});
+                        
 
                     }
                 } catch (Exception e){
@@ -262,7 +261,7 @@ public class Mastermind {
     } 
     public static void main(String[] args) {
         Player joueur = new Player("Joueur1");
-        Main m = new Main(joueur);
+        
         Mastermind game = new Mastermind(joueur);
         game.play();
         try{
@@ -272,6 +271,6 @@ public class Mastermind {
         } catch (Exception e){
             System.out.println("Erreur lors de la lecture de l'entrée utilisateur.");
         }
-        m.main(args);
+        
     }
 }

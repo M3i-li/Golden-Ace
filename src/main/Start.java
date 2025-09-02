@@ -28,7 +28,7 @@ public class Start {
         choixJeuValide = false;
     }
 
-    public void affichageChoixJeu(){
+    public void affichageChoixJeu() {
         char inputCase;
 
         while (!choixJeuValide) {
@@ -46,18 +46,19 @@ public class Start {
             // descendre dans la liste
             else if (inputCase == 's' && listChoix.indexOf(choixJeu) < listChoix.size() - 1) {
                 choixJeu = listChoix.get(listChoix.indexOf(choixJeu) + 1);
-            }else if (inputCase == 'x') { // valider le choix
+            } else if (inputCase == 'x') { // valider le choix
                 choixJeuValide = true;
                 if (choixJeu.equals("Mastermind")) {
                     Mastermind mastermind = new Mastermind(player);
                     mastermind.play();
-                } else if (choixJeu.equals("Roulette")) {
-                    Roulette roulette = new Roulette(player);
-                    roulette.play();
-                } 
+                }
+                // else if (choixJeu.equals("Roulette")) {
+                // Roulette roulette = new Roulette(player);
+                // roulette.play();
+                // }
                 // else if (choixJeu.equals("Machines à Sous")) {
-                    // MachineASous machineASous = new MachineASous(player);
-                    // machineASous.startGame();
+                // MachineASous machineASous = new MachineASous(player);
+                // machineASous.startGame();
                 // }
             }
         }
@@ -155,19 +156,17 @@ public class Start {
         switch (choix) {
             case 1:
                 printTmpSansLn("Lancement d'une nouvelle partie");
+                player = creerPlayer();
+                
+                
                 affichageChoixJeu();
-
                 loading();
                 clear();
                 afficher_TxtTmp("introduction.txt");
                 printTmp("Appuyez sur Entrée pour continuer...");
                 sc.nextLine();
                 sc.nextLine();
-                // Création du joueur
-                clear();
-                printTmp("Entrez votre nom");
-                String n = sc.nextLine();
-                player = new Player(n);
+                
                 break;
             case 2:
                 printTmpSansLn("Chargement d'une sauvegarde en cour");
@@ -281,6 +280,17 @@ public class Start {
                 System.out.println(ScreenGestion.strJaune(boxString(choix, tailleMax)));
             }
         }
+    }
+
+    public Player creerPlayer() {
+        printTmp("Création du joueur");
+        printTmp("Entrez votre nom");
+        String n = "";
+        while (n.equals("")){
+            n = sc.nextLine();
+        }
+        player = new Player(n);
+        return player;
     }
 
 }

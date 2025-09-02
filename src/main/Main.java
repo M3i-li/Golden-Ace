@@ -5,9 +5,6 @@ public class Main {
 
         Start start = new Start();
         start.afficher_Menu();
-        Start.choixMenu = start.demander_Choix();
-        ScreenGestion.clearScreen();
-        start.chargement();
         start.choix_selectionner();
         
     }
