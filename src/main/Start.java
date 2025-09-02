@@ -4,19 +4,71 @@ package main;
 import java.io.BufferedReader;
 import java.io.FileReader;
 import java.io.IOException;
+import java.util.ArrayList;
 import java.util.Scanner;
 
 public class Start {
     private static Player player;
     private Scanner sc = new Scanner(System.in);
     private final static String PATH = "src/resources/";
+    protected static int choixMenu;
+
+    private ArrayList<String> listChoix;
+    private String choixJeu;
+    private boolean choixJeuValide;
+
+    public Start() {
+        listChoix = new ArrayList<String>();
+        listChoix.add("Mastermind");
+        listChoix.add("Roulette");
+        listChoix.add("Machines à Sous");
+        // TODO: autres jeux a rajouter
+
+        choixJeu = listChoix.get(0);
+        choixJeuValide = false;
+    }
+
+    public void affichageChoixJeu(){
+        char inputCase;
+
+        while (!choixJeuValide) {
+            ScreenGestion.clearScreen();
+            afficherTouches();
+            afficherChoix(listChoix, choixJeu);
+
+            // avoir le choix
+            inputCase = getinputCase(); // input pour changer de case (donc de choix de jeu)
+
+            // monter dans la liste
+            if (inputCase == 'z' && listChoix.indexOf(choixJeu) > 0) {
+                choixJeu = listChoix.get(listChoix.indexOf(choixJeu) - 1);
+            }
+            // descendre dans la liste
+            else if (inputCase == 's' && listChoix.indexOf(choixJeu) < listChoix.size() - 1) {
+                choixJeu = listChoix.get(listChoix.indexOf(choixJeu) + 1);
+            }else if (inputCase == 'x') { // valider le choix
+                choixJeuValide = true;
+                if (choixJeu.equals("Mastermind")) {
+                    Mastermind mastermind = new Mastermind(player);
+                    mastermind.play();
+                } else if (choixJeu.equals("Roulette")) {
+                    Roulette roulette = new Roulette(player);
+                    roulette.play();
+                } 
+                // else if (choixJeu.equals("Machines à Sous")) {
+                    // MachineASous machineASous = new MachineASous(player);
+                    // machineASous.startGame();
+                // }
+            }
+        }
+    }
 
     public void printTmp(String texte) {
         printTmpSansLn(texte);
         System.out.println();
     }
 
-        public void printTmpSansLn(String texte) {
+    public void printTmpSansLn(String texte) {
         for (int i = 0; i < texte.length(); i++) {
             System.out.print(texte.charAt(i));
             try {
@@ -31,11 +83,11 @@ public class Start {
             e.printStackTrace();
         }
     }
-    
-    public void afficher_Menu(){
+
+    public void afficher_Menu() {
         clear();
-        
-        //Ajout de décort et logo 
+
+        // Ajout de décort et logo
         printTmp("Bienvenue au Golden Ace");
         printTmp("Que souhaitez vous faire :");
         printTmp("1- Commencer une partie");
@@ -45,25 +97,25 @@ public class Start {
         System.out.println();
     }
 
-    public int demmander_Choix(){
-    int choix = -1;
-        while(true){
+    public int demander_Choix() {
+        int choix = -1;
+        while (true) {
             printTmpSansLn("Votre choix : ");
-            if(sc.hasNextInt()){
+            if (sc.hasNextInt()) {
                 choix = sc.nextInt();
-                if(choix >= 1 && choix <=4){
+                if (choix >= 1 && choix <= 4) {
                     return choix;
-                } else{
+                } else {
                     System.out.println("Veuillez entrez un nombre entre 1 et 4 !");
                 }
-            } else{
+            } else {
                 System.out.println("Veuillez saisir un chiffre parmis ceux disponible");
                 sc.next();
             }
         }
     }
 
-    public void chargement(){
+    public void chargement() {
         String texte = ".....";
         for (int i = 0; i < texte.length(); i++) {
             System.out.print(texte.charAt(i));
@@ -85,7 +137,7 @@ public class Start {
         }
     }
 
-    public static void loading(){
+    public static void loading() {
         clear();
         for (int i = 1; i < 6; i++) {
             afficher_Txt("loading" + i + ".txt");
@@ -98,29 +150,24 @@ public class Start {
         }
     }
 
-    public void choix_selectionner(){
-        int choix = demmander_Choix();
-        switch(choix){
+    public void choix_selectionner() {
+        int choix = demander_Choix();
+        switch (choix) {
             case 1:
                 printTmpSansLn("Lancement d'une nouvelle partie");
-                try{
-                    Thread.sleep(500);
-                }catch(InterruptedException e){
-                    e.printStackTrace();
-                }
+                affichageChoixJeu();
+
                 loading();
                 clear();
                 afficher_TxtTmp("introduction.txt");
                 printTmp("Appuyez sur Entrée pour continuer...");
                 sc.nextLine();
                 sc.nextLine();
-                //Création du joueur
+                // Création du joueur
                 clear();
                 printTmp("Entrez votre nom");
                 String n = sc.nextLine();
                 player = new Player(n);
-                Main m = new Main(player);
-                m.main(new String[]{});
                 break;
             case 2:
                 printTmpSansLn("Chargement d'une sauvegarde en cour");
@@ -135,29 +182,105 @@ public class Start {
         }
     }
 
-    public static void afficher_Txt(String fileName){
-        try(BufferedReader br = new BufferedReader(new FileReader(PATH + fileName))){
+    public static void afficher_Txt(String fileName) {
+        try (BufferedReader br = new BufferedReader(new FileReader(PATH + fileName))) {
             String line;
-            while((line = br.readLine()) != null){
+            while ((line = br.readLine()) != null) {
                 System.out.println(line);
             }
-        } catch(IOException e){
+        } catch (IOException e) {
             System.out.println("Impossible d'ouvrir le fichier " + fileName + "... Veuillez vérifier !");
             e.printStackTrace();
         }
     }
 
-    public void afficher_TxtTmp(String fileName){
-        try(BufferedReader br = new BufferedReader(new FileReader(PATH + fileName))){
+    public void afficher_TxtTmp(String fileName) {
+        try (BufferedReader br = new BufferedReader(new FileReader(PATH + fileName))) {
             String line;
-            while((line = br.readLine()) != null){
+            while ((line = br.readLine()) != null) {
                 printTmp(line);
             }
-        } catch(IOException e){
+        } catch (IOException e) {
             System.out.println("Impossible d'ouvrir le fichier " + fileName + "... Veuillez vérifier !");
             e.printStackTrace();
+        }
+    }
+
+    public static void afficherTouches() {
+        System.out.println("\n");
+        System.out.println("\tmonter : z | descendre : s | valider : x");
+    }
+
+    public static char getinputCase() {
+
+        char choix = ' ';
+        System.out.println("\tAppuyez sur 'z' pour monter, 's' pour descendre, 'x' pour valider.\n");
+
+        while (choix != 'z' &&
+                choix != 's' &&
+                choix != 'x') {
+
+            try {
+                choix = (char) System.in.read();
+            } catch (IOException e) {
+                e.printStackTrace();
+            }
+        }
+
+        return choix;
+    }
+
+    public static String boxString(String str, int taille) {
+        String temp = "";
+        String topBorder = "";
+        for (int i = 0; i < taille + 4; i++) { // +4 pour les bords et les espaces
+            topBorder += "-";
+        }
+
+        temp += '\t' + topBorder + "\n";
+        temp += '\t' + borderString(str, taille) + "\n";
+        temp += '\t' + topBorder + "\n";
+
+        return temp;
+    }
+
+    public static String borderString(String str, int taille) {
+        String temp = "";
+        int tEspaces = taille - str.length(); // taille totale des escpaces à rajouter
+
+        temp += "| ";
+        for (int i = 0; i < tEspaces / 2; i++) {
+            temp += " ";
+        }
+        temp += str;
+        for (int i = 0; i < tEspaces / 2; i++) {
+            temp += " ";
+        }
+        if ((taille - str.length()) % 2 != 0) { // ajuste la bordure de droite
+            temp += " ";
+        }
+        temp += " |";
+
+        return temp;
+    }
+
+    public static void afficherChoix(ArrayList<String> listChoix, String choixActuel) {
+        int tailleMax = 0;
+        for (String elt : listChoix) {
+            if (elt.length() > tailleMax) {
+                tailleMax = elt.length();
+            }
+        }
+
+        System.out.println("\n\n");
+
+        for (String choix : listChoix) {
+            if (choix.equals(choixActuel)) {
+                System.out.println(ScreenGestion.strJauneGras(boxString(choix, tailleMax)));
+            } else {
+                System.out.println(ScreenGestion.strJaune(boxString(choix, tailleMax)));
+            }
         }
     }
 
 }
-
