@@ -258,7 +258,7 @@ public class Mastermind {
         } catch (IllegalStateException e){
             System.out.println(e);
         }
-    } 
+    }
     public static void main(String[] args) {
         Player joueur = new Player("Joueur1");
         
