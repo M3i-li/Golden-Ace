@@ -19,6 +19,10 @@ public class Main {
         while (!choixValide) {
             clearScreen();
 
+            System.out.println("\n");
+            System.out.println("monter : z | descendre : s | valider : x");
+            System.out.println("\n");
+
             afficherChoix(listChoix, choix);
 
             // avoir le choix
@@ -44,7 +48,7 @@ public class Main {
 
     public static char getinputCase() {
 
-        char choix = ' '; // choix par defaut (qui force la boucle)
+        char choix = ' '; 
         System.out.println("Appuyez sur 'z' pour monter, 's' pour descendre, 'x' pour valider.");
         System.out.println("Votre choix : ");
 
@@ -101,13 +105,14 @@ public class Main {
             }
         }
 
+        System.out.println("\n\n\n");
+
         for (String choix : listChoix) {
             if (choix.equals(choixActuel)) {
                 System.out.println(strJauneGras(boxString(choix, tailleMax)));
             } else {
                 System.out.println(strJaune(boxString(choix, tailleMax)));
             }
-            System.out.println("\n");
         }
     }
 
