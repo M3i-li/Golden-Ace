@@ -52,7 +52,7 @@ public class Mastermind {
                     input = scanner.nextLine();
                 }
             }
-            attempts++;
+            attempts++;int mise
             return input;
         } catch (Exception e){
             System.out.println("Veuillez entrer un code correct");
