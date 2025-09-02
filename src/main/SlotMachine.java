@@ -71,24 +71,50 @@ public class SlotMachine {
         this.symbole3 = getRandomSymbole();
     }
 
+    public double changerMise(Player player, double miseTotale) {
+        double mise = 0;
+        try {
+            System.out.println("Combien voulez-vous miser ?");
+            Scanner scanner = new Scanner(System.in);
+            int input = scanner.nextInt();
+            if (input <= miseTotale) {
+                mise = input;
+            } else {
+                throw new IllegalArgumentException(
+                        "La mise jouée doit être inférieure ou égale à votre mise totale. Pour rappel, votre mise totale est de: "
+                                + miseTotale + " €");
+            }
+
+        } catch (IllegalArgumentException e) {
+            System.out.println(e);
+        }
+        return mise;
+    }
+
     public void play(Player player) {
         boolean end = false;
         double gain = 0;
         Scanner scanner = new Scanner(System.in);
-        while (!(end) || 5 > player.getMonaie().getMontant()) {
+        double miseTotale = player.getMonaie().getMontant();
+        double mise = changerMise(player, miseTotale);
+
+        while (!(end) || mise > player.getMonaie().getMontant()) {
             Start.clear();
             spin();
             gain = 0;
-            player.getMonaie().AppliquerMalus(5);
+            player.getMonaie().AppliquerMalus(mise);
             Start.afficher_Txt("../resources/machine_a_sous/slot_machine.txt");
             System.out.println(this.toString());
+
             if (EstTroisPareil()) {
                 System.out.println("Félicitations ! Vous avez gagné le jackpot avec trois symboles identiques : "
                         + symbole1.toString());
-                gain = gain + symbole1.getGain3();
+                gain = mise * symbole1.getMulti3();
                 System.out.println("Vous gagnez " + gain + " € !");
                 player.getMonaie().AppliquerBonus(gain);
+                gain = 0;
                 System.out.println("Il vous reste " + player.getMonaie().getMontant() + " €.");
+                System.out.println("Votre mise est de : " + mise + " €.");
 
                 System.out.println("apuyez sur Entré pour rejouer ou tapez 'q' pour quitter.");
                 String input = scanner.nextLine();
@@ -97,16 +123,19 @@ public class SlotMachine {
                 } else {
                     end = false;
                 }
+
             } else if (EstDeuxPareil()) {
                 System.out.println("Bravo ! Vous avez gagné avec deux symboles identiques.");
                 if (symbole1 == symbole2 || symbole1 == symbole3) {
-                    gain = symbole1.getGain2();
+                    gain = mise * symbole1.getMulti2();
                 } else {
-                    gain = symbole2.getGain2();
+                    gain = mise * symbole2.getMulti2();
                 }
                 System.out.println("Vous gagnez " + gain + " € !");
                 player.getMonaie().AppliquerBonus(gain);
+                gain = 0;
                 System.out.println("Il vous reste " + player.getMonaie().getMontant() + " €.");
+                System.out.println("Votre mise est de : " + mise + " €.");
 
                 System.out.println("apuyez sur Entré pour rejouer ou tapez 'q' pour quitter.");
                 String input = scanner.nextLine();
@@ -115,10 +144,12 @@ public class SlotMachine {
                 } else {
                     end = false;
                 }
+
             } else {
                 System.out.println("Dommage, vous n'avez pas gagné cette fois. Essayez encore !");
                 System.out.println("Il vous reste " + player.getMonaie().getMontant() + " €.");
-                if (player.getMonaie().getMontant() < 5) {
+                System.out.println("Votre mise est de : " + mise + " €.");
+                if (player.getMonaie().getMontant() < mise) {
                     System.out.println("Vous n'avez plus assez d'argent pour continuer à jouer.");
                 } else {
                     System.out.println("apuyez sur Entré pour rejouer ou tapez 'q' pour quitter.");

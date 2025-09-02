@@ -1,33 +1,33 @@
 package main;
 
 public enum SymboleSlotMachine {
-    CHERRY("🍒", 10, 20),
-    LEMON("🍋", 10, 20),
-    BELL("🔔", 20, 40),
-    STAR("⭐", 30, 60),
+    CHERRY("🍒", 2, 5),
+    LEMON("🍋", 5, 10),
+    BELL("🔔", 10, 20),
+    STAR("⭐", 20, 40),
     CLOVER("🍀", 40, 80),
-    SEVEN("7️⃣", 100, 200);
+    SEVEN("7️⃣", 100, 250);
 
     private final String emoji;
-    private final int gain2;
-    private final int gain3;
+    private final int multi2;
+    private final int multi3;
 
-    SymboleSlotMachine(String emoji, int gain2, int gain3) {
+    SymboleSlotMachine(String emoji, int multi2, int multi3) {
         this.emoji = emoji;
-        this.gain2 = gain2;
-        this.gain3 = gain3;
+        this.multi2 = multi2;
+        this.multi3 = multi3;
     }
 
     public String getEmoji() {
         return emoji;
     }
 
-    public int getGain2() {
-        return gain2;
+    public int getMulti2() {
+        return multi2;
     }
 
-    public int getGain3() {
-        return gain3;
+    public int getMulti3() {
+        return multi3;
     }
 
     @Override
