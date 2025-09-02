@@ -8,7 +8,7 @@ import java.util.Scanner;
 public class Intro {
 
     private Scanner sc = new Scanner(System.in);
-    private final static String PATH = "resources/";
+    private final static String PATH = "src/resources/";
 
     public void printTmp(String texte) {
         printTmpSansLn(texte);
