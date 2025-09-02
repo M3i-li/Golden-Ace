@@ -75,26 +75,45 @@ public class Start {
     }
 
     public static void clear() {
-    try {
-        new ProcessBuilder("clear").inheritIO().start().waitFor();
-    } catch (Exception e) {
-        for (int i = 0; i < 50; i++) {
-            System.out.println();
+        try {
+            new ProcessBuilder("clear").inheritIO().start().waitFor();
+        } catch (Exception e) {
+            for (int i = 0; i < 50; i++) {
+                System.out.println();
+            }
         }
     }
-}
+
+    public static void loading(){
+        clear();
+        for (int i = 1; i < 6; i++) {
+            afficher_Txt("loading" + i + ".txt");
+            try {
+                Thread.sleep(500);
+            } catch (InterruptedException e) {
+                e.printStackTrace();
+            }
+            clear();
+        }
+    }
 
     public void choix_selectionner(){
         int choix = demmander_Choix();
         switch(choix){
             case 1:
                 printTmpSansLn("Lancement d'une nouvelle partie");
-                chargement();
+                try{
+                    Thread.sleep(500);
+                }catch(InterruptedException e){
+                    e.printStackTrace();
+                }
+                loading();
                 clear();
                 afficher_TxtTmp("introduction.txt");
                 printTmp("Appuyez sur Entrée pour continuer...");
                 sc.nextLine();
                 sc.nextLine();
+                Main.main(null);
                 break;
             case 2:
                 printTmpSansLn("Chargement d'une sauvegarde en cour");
