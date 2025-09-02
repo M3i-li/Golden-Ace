@@ -4,16 +4,12 @@ import java.io.IOException;
 import java.util.ArrayList;
 
 public class Main {
-    private static Player joueur;
-
-    public Main(Player player) {
-        this.joueur = player;
-    }
     public static void main(String[] args) {
         ArrayList<String> listChoix = new ArrayList<String>();
 
         listChoix.add("Mastermind");
         listChoix.add("Roulette");
+        listChoix.add("Machines à Sous");
         // TODO: autres jeux a rajouter
 
         String choix = listChoix.get(0); // choix par defaut
@@ -22,7 +18,8 @@ public class Main {
         char inputCase;
 
         while (!choixValide) {
-            clearScreen();
+            ScreenGestion.clearScreen();
+            afficherTouches();
             afficherChoix(listChoix, choix);
 
             // avoir le choix
@@ -38,10 +35,28 @@ public class Main {
             }
             // valider le choix
             else if (inputCase == 'x') {
-                choixValide = true;
+                if (choix.equals("Mastermind")) {
+                    choixValide = true;
+                    Mastermind game = new Mastermind();
+                    game.play();
+                }
+                // else if (choix.equals("Roulette")) { TODO: implementer roulette
+                // choixValide = true;
+                // Roulette game = new Roulette();
+                // game.play();
+                // }
+                // else if (choix.equals("Machines à Sous")) { TODO: implementer machine a sous
+                // choixValide = true;
+                // SlotMachine game = new SlotMachine();
+                // game.play();
+                // }
+                else {
+                    System.out.println("Blackjack n'est pas encore implémenté.");
+                }
             }
         }
 
+<<<<<<< HEAD
         
         // TODO: lancer le jeu choisi
         System.out.println("Vous avez choisi : " + choix);
@@ -54,13 +69,19 @@ public class Main {
             Roulette r = new Roulette(joueur);
             r.play();
         }
+=======
+    }
+
+    public static void afficherTouches() {
+        System.out.println("\n");
+        System.out.println("\tmonter : z | descendre : s | valider : x");
+>>>>>>> 96fa6eb (arretez de me marabouter mes fichiers)
     }
 
     public static char getinputCase() {
 
-        char choix = ' '; 
-        System.out.println("Appuyez sur 'z' pour monter, 's' pour descendre, 'x' pour valider.");
-        System.out.println("Votre choix : ");
+        char choix = ' ';
+        System.out.println("\tAppuyez sur 'z' pour monter, 's' pour descendre, 'x' pour valider.\n");
 
         while (choix != 'z' &&
                 choix != 's' &&
@@ -83,9 +104,9 @@ public class Main {
             topBorder += "-";
         }
 
-        temp += topBorder + "\n";
-        temp += borderString(str, taille) + "\n";
-        temp += topBorder + "\n";
+        temp += '\t' + topBorder + "\n";
+        temp += '\t' + borderString(str, taille) + "\n";
+        temp += '\t' + topBorder + "\n";
 
         return temp;
     }
@@ -102,6 +123,9 @@ public class Main {
         for (int i = 0; i < tEspaces / 2; i++) {
             temp += " ";
         }
+        if ((taille - str.length()) % 2 != 0) { // ajuste la bordure de droite
+            temp += " ";
+        }
         temp += " |";
 
         return temp;
@@ -115,27 +139,15 @@ public class Main {
             }
         }
 
-        System.out.println("\n\n\n");
+        System.out.println("\n\n");
 
         for (String choix : listChoix) {
             if (choix.equals(choixActuel)) {
-                System.out.println(strJauneGras(boxString(choix, tailleMax)));
+                System.out.println(ScreenGestion.strJauneGras(boxString(choix, tailleMax)));
             } else {
-                System.out.println(strJaune(boxString(choix, tailleMax)));
+                System.out.println(ScreenGestion.strJaune(boxString(choix, tailleMax)));
             }
         }
     }
 
-    public static String strJaune(String str) {
-        return "\33[33m" + str + "\33[0m";
-    }
-
-    public static String strJauneGras(String str) {
-        return "\33[1;33m" + str + "\33[0m";
-    }
-
-    public static void clearScreen() {
-        System.out.print("\033[H\033[2J");
-        System.out.flush();
-    }
 }
