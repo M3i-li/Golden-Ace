@@ -101,13 +101,14 @@ public class Main {
             }
         }
 
+        System.out.println("\n\n\n");
+
         for (String choix : listChoix) {
             if (choix.equals(choixActuel)) {
                 System.out.println(strJauneGras(boxString(choix, tailleMax)));
             } else {
                 System.out.println(strJaune(boxString(choix, tailleMax)));
             }
-            System.out.println("\n");
         }
     }
 
