@@ -1,3 +1,4 @@
+package main;
 import java.util.Scanner;
 
 public class mastermind {
@@ -70,7 +71,7 @@ public class mastermind {
         return nbBienPlaces;
     }
 
-    /*public int pasBienPlace (String codeUser) {
+    public int pasBienPlace (String codeUser) {
         String[] arrayCodeUser = codeUser.split("");
         String[] arrayCodeBot = arrayToString(code).split("");
         int nbpasbienPlaces = 0;
@@ -80,7 +81,7 @@ public class mastermind {
             }
         }
         return nbpasbienPlaces;
-    }*/
+    }
 
 
     public void play() {
