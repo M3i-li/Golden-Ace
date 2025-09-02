@@ -4,12 +4,12 @@ public abstract class Jeu {
 
     Player player;
 
-    void retirer_argent(double mise) {
-        player.solde.retirerSolde(mise);
+    public double getSolde() {
+        return player.solde.getSolde();
     }
 
-    void ajout_argent(double mise) {
-        player.solde.ajouterSolde(mise);
+    public boolean perte(double mise) {
+        return player.solde.retirerSolde(mise);
     }
 
     public void gain(double mise) {

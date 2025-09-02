@@ -49,6 +49,10 @@ public class Main {
             Start.clear();
             Mastermind md = new Mastermind(joueur);
             md.play();
+        }else if (choix.equals("Roulette")){
+            Start.clear();
+            Roulette r = new Roulette(joueur);
+            r.play();
         }
     }
 

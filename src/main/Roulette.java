@@ -7,6 +7,7 @@ public class Roulette extends Jeu{
     private static final Map<Integer, String> COLORS = new HashMap<>();
     private Random random;
     private int nombre;
+    private double mise;
 
     static {
         // Remplir la roulette
@@ -52,9 +53,9 @@ public class Roulette extends Jeu{
         System.out.println("La bille est tombée sur " + result);
         if(result==nombre){
             this.gain(mise*3);
-            System.out.println("Vous avez gagnez "+mise*2+"€ !\n Nouveau Solde :"+this.getSolde());
+            System.out.println("Vous avez gagnez "+mise*2+"€ !\n Nouveau Solde :"+ player.getSolde());
         }else{
-            System.out.println("Dommage vous avez perdu, il vous reste "+this.getSolde());
+            System.out.println("Dommage vous avez perdu, il vous reste "+ player.getSolde());
         }
     }
 
@@ -70,12 +71,12 @@ public class Roulette extends Jeu{
         // Boucle de re-essai jusqu'à avoir une mise correcte
         while (!miseValide) {
             System.out.println("Combien d'argent voulez-vous miser ?");
-            System.out.println("Mise acutel : "+mise+", Solde Actuel :"+this.getSolde());
+            System.out.println("Mise acutel : "+mise+", Solde Actuel :"+player.getSolde());
             mise = scanner.nextInt();
     
             if (mise <= 0) {
                 System.out.println("La mise doit être un nombre positif !");
-            } else if (!this.perte(mise)) {
+            } else if (!perte(mise)) {
                 System.out.println("Tu n'as pas assez d'argent !");
             } else {
                 miseValide = true; // sortie de la boucle
