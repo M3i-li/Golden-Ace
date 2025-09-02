@@ -9,6 +9,7 @@ public class Main {
 
         listChoix.add("Mastermind");
         listChoix.add("Roulette");
+        listChoix.add("Machines à Sous");
         // TODO: autres jeux a rajouter
 
         String choix = listChoix.get(0); // choix par defaut
@@ -18,6 +19,7 @@ public class Main {
 
         while (!choixValide) {
             clearScreen();
+            afficherTouches();
             afficherChoix(listChoix, choix);
 
             // avoir le choix
@@ -33,24 +35,37 @@ public class Main {
             }
             // valider le choix
             else if (inputCase == 'x') {
-                choixValide = true;
+                if (choix.equals("Mastermind")) {
+                    choixValide = true;
+                    Mastermind game = new Mastermind();
+                    game.play();
+                } else if (choix.equals("Roulette")) {
+                    choixValide = true;
+                    Roulette game = new Roulette();
+                    game.play();
+                }
+                // else if (choix.equals("Machines à Sous")) {      TODO: implementer machine a sous
+                // choixValide = true;
+                // SlotMachine game = new SlotMachine();
+                // game.play();
+                // }
+                else {
+                    System.out.println("Blackjack n'est pas encore implémenté.");
+                }
             }
         }
 
-        
-        // TODO: lancer le jeu choisi
-        System.out.println("Vous avez choisi : " + choix);
-        if(choix.equals("Mastermind")){
-            Mastermind md = new Mastermind();
-            md.play();
-        }
+    }
+
+    public static void afficherTouches() {
+        System.out.println("\n");
+        System.out.println("\tmonter : z | descendre : s | valider : x");
     }
 
     public static char getinputCase() {
 
-        char choix = ' '; 
-        System.out.println("Appuyez sur 'z' pour monter, 's' pour descendre, 'x' pour valider.");
-        System.out.println("Votre choix : ");
+        char choix = ' ';
+        System.out.println("\tAppuyez sur 'z' pour monter, 's' pour descendre, 'x' pour valider.\n");
 
         while (choix != 'z' &&
                 choix != 's' &&
@@ -73,9 +88,9 @@ public class Main {
             topBorder += "-";
         }
 
-        temp += topBorder + "\n";
-        temp += borderString(str, taille) + "\n";
-        temp += topBorder + "\n";
+        temp += '\t' + topBorder + "\n";
+        temp += '\t' + borderString(str, taille) + "\n";
+        temp += '\t' + topBorder + "\n";
 
         return temp;
     }
