@@ -3,7 +3,7 @@
 ## Objectif du Sprint
 
 - L'objectif principal de ce sprint était d'améliorer le code 
-- Le code du jeu de la roulette doit amélioré afin de permettre au joueur d'avoir plus de possibilité que 1 des 36 nombres de la roulette.
+- Le code du jeu de la roulette afin de permettre au joueur d'avoir la possibilité de choisir de 1 des 36 nombres de la roulette.
 - Dans le jeu de la machine à sous il fallais : 
     - pouvoir modifié la mise de la roulette après chaque lancer
     - crée de vrai probabilité pour que certain symbole soit plus rare que d'autre 

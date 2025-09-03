@@ -31,7 +31,7 @@ Au desous on peut également y retrouver une burn-up chart qui nous permet de co
 
 ---
 
-## Répartition des rôles (Sprint 4)
+## Répartition des rôles (Sprint 7)
 
 Scrum Master: Adam Stievenard
 

@@ -29,7 +29,7 @@ Au desous on peut également y retrouver une burn-up chart qui nous permet de co
 
 ---
 
-## Répartition des rôles (Sprint 4)
+## Répartition des rôles (Sprint 8)
 
 Scrum Master: Lucas Couraudon
 
@@ -37,6 +37,6 @@ Scrum Master: Lucas Couraudon
 
 ## Annexes
 
-- Photo du radiateur d’information (voir dans le dossier doc/sprint-7/)
+- Photo du radiateur d’information (voir dans le dossier doc/sprint-8/)
 
 ---
