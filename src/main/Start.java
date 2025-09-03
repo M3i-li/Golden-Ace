@@ -130,10 +130,10 @@ public class Start {
                 if (choix >= 1 && choix <= 4) {
                     return choix;
                 } else {
-                    System.out.println("Veuillez entrez un nombre entre 1 et 4 !");
+                    System.out.println(ScreenGestion.strRougeGras("Veuillez entrez un nombre entre 1 et 4 !"));
                 }
             } else {
-                System.out.println("Veuillez saisir un chiffre parmis ceux disponible");
+                System.out.println(ScreenGestion.strRougeGras("Veuillez saisir un chiffre parmis ceux disponible"));
                 sc.next();
             }
         }
@@ -210,7 +210,7 @@ public class Start {
             Start start = new Start();
             start.affichageChoixJeu(player);
         } catch (Exception e){
-            System.out.println("Erreur lors de la lecture de l'entrée utilisateur.");
+            System.out.println(ScreenGestion.strRougeGras("Erreur lors de la lecture de l'entrée utilisateur."));
         }
     }
 
@@ -223,7 +223,7 @@ public class Start {
             Start.afficher_Menu();
             start.choix_selectionner();
         } catch (Exception e){
-            System.out.println("Erreur lors de la lecture de l'entrée utilisateur.");
+            System.out.println(ScreenGestion.strRougeGras("Erreur lors de la lecture de l'entrée utilisateur."));
         }
     }
 
@@ -234,7 +234,7 @@ public class Start {
                 System.out.println(line);
             }
         } catch (IOException e) {
-            System.out.println("Impossible d'ouvrir le fichier " + fileName + "... Veuillez vérifier !");
+            System.out.println(ScreenGestion.strRougeGras("Impossible d'ouvrir le fichier " + fileName + "... Veuillez vérifier !"));
             e.printStackTrace();
         }
     }
@@ -246,7 +246,7 @@ public class Start {
                 printTmp(line);
             }
         } catch (IOException e) {
-            System.out.println("Impossible d'ouvrir le fichier " + fileName + "... Veuillez vérifier !");
+            System.out.println(ScreenGestion.strRougeGras("Impossible d'ouvrir le fichier " + fileName + "... Veuillez vérifier !"));
             e.printStackTrace();
         }
     }

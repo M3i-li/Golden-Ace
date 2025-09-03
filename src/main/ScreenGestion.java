@@ -95,7 +95,7 @@ public class ScreenGestion {
                 System.out.println(line);
             }
         } catch (IOException e) {
-            System.out.println("Impossible d'ouvrir le fichier " + fileName + "... Veuillez vérifier !");
+            System.out.println(ScreenGestion.strRougeGras("Impossible d'ouvrir le fichier " + fileName + "... Veuillez vérifier !"));
             e.printStackTrace();
         }
     }
@@ -107,7 +107,7 @@ public class ScreenGestion {
                 printTmp(line);
             }
         } catch (IOException e) {
-            System.out.println("Impossible d'ouvrir le fichier " + fileName + "... Veuillez vérifier !");
+            System.out.println(ScreenGestion.strRougeGras("Impossible d'ouvrir le fichier " + fileName + "... Veuillez vérifier !"));
             e.printStackTrace();
         }
     }

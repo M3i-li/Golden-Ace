@@ -23,12 +23,12 @@ public class Tools {
             Scanner scanner = new Scanner(System.in);
             input = scanner.nextLine();
             while (input.length() > taille || input.length()== 0) {
-                System.out.println(messageErreur);
+                System.out.println(ScreenGestion.strRougeGras(messageErreur));
                 input = scanner.nextLine();
 
             }
         } catch (Exception e){
-            System.out.println("Veuillez entrer un code correct");
+            System.out.println(ScreenGestion.strRougeGras("Veuillez entrer un code correct"));
             return "";
 
         }
@@ -45,12 +45,12 @@ public class Tools {
             System.out.println(message);
             input = scanner.nextLine();
             if (input.length() != 1) {
-                System.out.print("veuillez n'entrer qu'un seul caractère, compris entre " + debut + " et " + fin);
+                System.out.print(ScreenGestion.strRougeGras("veuillez n'entrer qu'un seul caractère, compris entre " + debut + " et " + fin));
                 valide = false;
 
             } else {
                 if (input.charAt(0) < (char) ('0' + debut) || input.charAt(0) > (char) ('0' + fin)) {
-                    System.out.println("veuillez n'entrer qu'un caractère compris entre " + debut + " et " + fin);
+                    System.out.println(ScreenGestion.strRougeGras("veuillez n'entrer qu'un caractère compris entre " + debut + " et " + fin));
                     valide = false;
                 }
             }
@@ -73,10 +73,10 @@ public class Tools {
                 if (valeur >= debut && valeur <= fin) {
                     valide = true;
                 } else {
-                    System.out.println("Veuillez entrer un nombre entre " + (int) debut + " et " + (int) fin + ".");
+                    System.out.println(ScreenGestion.strRougeGras("Veuillez entrer un nombre entre " + (int) debut + " et " + (int) fin + "."));
                 }
             } catch (NumberFormatException e) {
-                System.out.println("Entrée invalide. Veuillez entrer un nombre valide.");
+                System.out.println(ScreenGestion.strRougeGras("Entrée invalide. Veuillez entrer un nombre valide."));
             }
         }
 

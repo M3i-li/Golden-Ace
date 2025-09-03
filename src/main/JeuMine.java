@@ -75,7 +75,7 @@ public class JeuMine extends Jeu{
                 System.out.print("Voulez-vous continuer ? (o/n): ");
                 String cont = scanner.nextLine().toLowerCase();
                 while (!cont.equals("o") && !cont.equals("n")) {
-                    System.out.println("Veuillez répondre par 'o' ou 'n'.");
+                    System.out.println(ScreenGestion.strRougeGras("Veuillez répondre par 'o' ou 'n'."));
                     cont = scanner.nextLine().toLowerCase();   
                 }
                 if ("n".equalsIgnoreCase(cont)) {
@@ -96,7 +96,7 @@ public class JeuMine extends Jeu{
             Scanner scanner = new Scanner(System.in);
             String input = scanner.nextLine().toLowerCase();
             while (!input.equals("oui") && !input.equals("non")) {
-                System.out.println("Veuillez répondre par 'oui' ou 'non'.");
+                System.out.println(ScreenGestion.strRougeGras("Veuillez répondre par 'oui' ou 'non'."));
                 input = scanner.nextLine().toLowerCase();   
             }
             if(input.equals("oui")){
@@ -109,7 +109,7 @@ public class JeuMine extends Jeu{
                 Start.retourMenuPrincipal(player);
             }
         }catch (Exception e){
-            System.out.println("Erreur lors de la lecture de l'entrée utilisateur.");
+            System.out.println(ScreenGestion.strRougeGras("Erreur lors de la lecture de l'entrée utilisateur."));
         }
     }
 

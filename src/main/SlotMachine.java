@@ -249,11 +249,11 @@ public class SlotMachine {
                     mise = input;
                 } else {
                     System.out.println(
-                            "La mise jouée doit être inférieure ou égale à votre mise totale. Pour rappel, votre mise totale est de: "
-                                    + miseTotale + " €");
+                            ScreenGestion.strRougeGras("La mise jouée doit être inférieure ou égale à votre mise totale. Pour rappel, votre mise totale est de: "
+                                    + miseTotale + " €"));
                 }
             } catch (Exception e) {
-                System.out.println("Veuillez entrer un nombre valide pour la mise.");
+                System.out.println(ScreenGestion.strRougeGras("Veuillez entrer un nombre valide pour la mise."));
             }
 
         } catch (IllegalArgumentException e) {
@@ -329,7 +329,7 @@ public class SlotMachine {
                 }
                 if (!(input.equalsIgnoreCase("")) && !(input.equalsIgnoreCase("m"))
                         && !(input.equalsIgnoreCase("q")) && !(input.equalsIgnoreCase("motcommun"))) {
-                    System.out.println("Entrée non reconnue, retour au menu principal.");
+                    System.out.println(ScreenGestion.strRougeGras("Entrée non reconnue, retour au menu principal."));
                     end = true;
                 }
 
@@ -367,7 +367,7 @@ public class SlotMachine {
                 }
                 if (!(input.equalsIgnoreCase("")) && !(input.equalsIgnoreCase("m"))
                         && !(input.equalsIgnoreCase("q")) && !(input.equalsIgnoreCase("motcommun"))) {
-                    System.out.println("Entrée non reconnue, retour au menu principal.");
+                    System.out.println(ScreenGestion.strRougeGras("Entrée non reconnue, retour au menu principal."));
                     end = true;
                 }
 
@@ -393,7 +393,7 @@ public class SlotMachine {
                     }
                     if (!(input.equalsIgnoreCase("")) && !(input.equalsIgnoreCase("m"))
                             && !(input.equalsIgnoreCase("q")) && !(input.equalsIgnoreCase("motcommun"))) {
-                        System.out.println("Entrée non reconnue, retour au menu principal.");
+                        System.out.println(ScreenGestion.strRougeGras("Entrée non reconnue, retour au menu principal."));
                         end = true;
                     }
                 } else {
@@ -416,7 +416,7 @@ public class SlotMachine {
                     }
                     if (!(input.equalsIgnoreCase("")) && !(input.equalsIgnoreCase("m"))
                             && !(input.equalsIgnoreCase("q")) && !(input.equalsIgnoreCase("motcommun"))) {
-                        System.out.println("Entrée non reconnue, retour au menu principal.");
+                        System.out.println(ScreenGestion.strRougeGras("Entrée non reconnue, retour au menu principal."));
                         end = true;
                     }
 

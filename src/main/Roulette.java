@@ -82,8 +82,8 @@ public class Roulette extends Jeu{
             caseTemp= scanner.next();
             if(!bonneMise(caseTemp)){
                 while(!bonneMise(caseTemp)){
-                    ScreenGestion.printTmp("Choix invalide... ");
-                    ScreenGestion.printTmp("Merci de le refaire.");
+                    ScreenGestion.printTmp(ScreenGestion.strRougeGras("Choix invalide... "));
+                    ScreenGestion.printTmp(ScreenGestion.strRougeGras("Merci de le refaire."));
                     caseTemp = scanner.next();
                 }
             }
@@ -101,11 +101,11 @@ public class Roulette extends Jeu{
                         saisieValide = true; // ✅ la saisie est correcte
                         player.solde.retirerSolde(miseTemp);
                     } else {
-                        ScreenGestion.printTmp("Montant invalide ! Il doit être compris entre 1 et " + player.getSolde() + ".");
+                        ScreenGestion.printTmp(ScreenGestion.strRougeGras("Montant invalide ! Il doit être compris entre 1 et " + player.getSolde() + "."));
                     }
                 } else {
                     // ⚠️ on consomme l'entrée non-numérique pour éviter une boucle infinie
-                    ScreenGestion.printTmp("Erreur : vous devez entrer un nombre entier !");
+                    ScreenGestion.printTmp(ScreenGestion.strRougeGras("Erreur : vous devez entrer un nombre entier !"));
                     scanner.next();
                 }
             }
@@ -125,7 +125,7 @@ public class Roulette extends Jeu{
                     validAnswer = true;
                     miseOK = true; // il arrête les mises
                 } else {
-                    ScreenGestion.printTmp("Choix invalide, merci de taper 1, 2, Oui ou Non !");
+                    ScreenGestion.printTmp(ScreenGestion.strRougeGras("Choix invalide, merci de taper 1, 2, Oui ou Non !"));
                 }
             }
         }

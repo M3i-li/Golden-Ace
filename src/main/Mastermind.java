@@ -88,11 +88,11 @@ public class Mastermind extends Jeu{
             String input = scanner.nextLine();
             while(input.length() != 4 || !input.matches("[1-9]{4}")) {
                 if(input.length() != 4) {
-                    System.out.println("Merci d'entrez un code à 4 chiffres");
+                    System.out.println(ScreenGestion.strRougeGras("Merci d'entrez un code à 4 chiffres"));
                     input = scanner.nextLine();
                 }
                 else if(!input.matches("[1-9]{4}")){
-                    System.out.println("Merci d'entrez un code à 4 chiffres entre 1 et 9");
+                    System.out.println(ScreenGestion.strRougeGras("Merci d'entrez un code à 4 chiffres entre 1 et 9"));
                     input = scanner.nextLine();
                 }
             }
@@ -100,7 +100,7 @@ public class Mastermind extends Jeu{
 
             return input;
         } catch (Exception e){
-            System.out.println("Veuillez entrer un code correct");
+            System.out.println(ScreenGestion.strRougeGras("Veuillez entrer un code correct"));
             return "";
         }
     }
@@ -182,10 +182,10 @@ public class Mastermind extends Jeu{
                 if (valeur == 1 || valeur == 5 || valeur == 10) {
                     valide = true;
                 } else {
-                    System.out.println("Veuillez entrer un nombre de tentatives valide (1, 5 ou 10) :");
+                    System.out.println(ScreenGestion.strRougeGras("Veuillez entrer un nombre de tentatives valide (1, 5 ou 10) :"));
                 }
             } catch (NumberFormatException e) {
-                System.out.println("Entrée invalide. Veuillez entrer un nombre valide.");
+                System.out.println(ScreenGestion.strRougeGras("Entrée invalide. Veuillez entrer un nombre valide."));
             }
         }
         max_attempts = valeur;
@@ -240,7 +240,7 @@ public class Mastermind extends Jeu{
             Scanner scanner = new Scanner(System.in);
             String input = scanner.nextLine().toLowerCase();
             while (!input.equals("oui") && !input.equals("non")) {
-                System.out.println("Veuillez répondre par 'oui' ou 'non'.");
+                System.out.println(ScreenGestion.strRougeGras("Veuillez répondre par 'oui' ou 'non'."));
                 input = scanner.nextLine().toLowerCase();   
             }
             if(input.equals("oui")){
@@ -253,7 +253,7 @@ public class Mastermind extends Jeu{
                 Start.retourMenuPrincipal(player);
             }
         }catch (Exception e){
-            System.out.println("Erreur lors de la lecture de l'entrée utilisateur.");
+            System.out.println(ScreenGestion.strRougeGras("Erreur lors de la lecture de l'entrée utilisateur."));
         }
     }
     public static void main(String[] args) {
