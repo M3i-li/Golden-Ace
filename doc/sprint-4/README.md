@@ -52,7 +52,6 @@ Scrum Master: Desprez Matheo
 - Mise en place des vraies probabilités pour la machine à sous plus complexe que prévu (recherche réalisé)
 - Difficultés avec la gestion des mises (validation des montants, erreurs si le joueur n’avait pas assez d’argent)
 - encore quelques conflits liés aux merges, surtout quand plusieurs personnes modifiaient la logique de gestion de l’argent
-- 
 
 ### PDCA
 

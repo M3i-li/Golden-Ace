@@ -37,6 +37,26 @@ Scrum Master: Adam Stievenard
 
 ---
 
+## Rétrospective
+
+
+### Sur quoi avons nous butté ?
+
+
+
+### PDCA
+
+**Quel sujet souhaitons nous améliorer ?**
+
+
+**Comment améliorer**
+
+
+**Quelle action a mettre en place au prochain sprint**
+
+
+---
+
 ## Annexes
 
 - Photo du radiateur d’information (voir dans le dossier doc/sprint-7/)

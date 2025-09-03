@@ -38,6 +38,35 @@ Scrum Master: Dochy Aurélien
 
 ---
 
+## Rétrospective
+
+
+### Sur quoi avons nous butté ?
+
+- Certaines user stories ont été mal découpées
+- conflits de merge
+- La vélocité estimée était plus élevée que ce que nous avons réellement pu livrer, en partie à cause des corrections de bugs imprévues.
+- Améliorer le code de la roulette a pris plus de temps que prévu, notamment à cause de la gestion des règles
+- Le radiateur d’information nous a aidés à mieux suivre la progression. Les "mises au point" régulières ont permis d’ajuster la planification et de rester dans les objectifs principaux du sprint.
+
+
+### PDCA
+
+**Quel sujet souhaitons nous améliorer ?**
+
+La qualité et la maintenabilité du code lors de l’ajout de nouvelles fonctionnalités
+
+**Comment améliorer**
+
+- Ajouter plus de tests unitaires
+- Définir un code "en commun"
+
+**Quelle action a mettre en place au prochain sprint**
+
+Mettre en place de mise au points avec l'équipe pour mieux comprendre les parties de chacun
+
+---
+
 ## Annexes
 
 - Photo du radiateur d’information (voir dans le dossier doc/sprint-5/)
