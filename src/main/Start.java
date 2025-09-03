@@ -65,7 +65,7 @@ public class Start {
                     SlotMachine machineASous = new SlotMachine();
                     machineASous.play(player);
                 }
-                else if (choixJeu.equals("Machines à Sous")) {
+                else if (choixJeu.equals("Blackjack")) {
                     Blackjack blackjack = new Blackjack(player);
                     blackjack.play();
                 }
