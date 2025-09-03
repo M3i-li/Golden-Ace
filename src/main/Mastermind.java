@@ -64,6 +64,8 @@ public class Mastermind extends Jeu{
         }
         return code;
     }
+
+    private boolean rejoue;
     
     /**
      * Initialise une nouvelle partie de Mastermind en générant un nouveau code
@@ -73,6 +75,7 @@ public class Mastermind extends Jeu{
         this.player = joueur;
         this.miseTotale = joueur.getSolde();
         this.code=generateCode();
+        this.rejoue = false;
         attempts = 0;
         isSolved = false;
     }
@@ -167,8 +170,13 @@ public class Mastermind extends Jeu{
     public void play() {
         Start.afficher_Txt("../resources/mastermind/mastermind.txt");
 
-        System.out.println(miseTotale);
-        mise = Integer.parseInt(Tools.intervalleEntreeUser(1, miseTotale.getSolde(), "Combien voulez-vous miser ? Entre 1 et " + miseTotale));
+        if(!rejoue){
+            ScreenGestion.printTmp("Vous voici au Mastermind  !!! \nLes régles sont simples, vous devez deviner un code composé de 4 chiffres entre 1 et 9.\nVous avez le choix entre 1, 5 ou 10 tentatives pour trouver le code.\nPlus vous choisissez de tentatives moins votre gain sera élevé.\nSi vous trouvez le code en une tentative vous gagnez votre mise X 10, en 5 tentatives X 5 et en 10 tentatives votre mise.");
+            ScreenGestion.printTmp("Pour vous aider, après chaque tentative, vous recevrez des indices sous forme de couleurs :\n🟩 signifie qu'un chiffre est bien placé.\n🟨 signifie qu'un chiffre est dans le code mais mal placé.\n🟥 signifie qu'un chiffre n'est pas dans le code.\nAttention aux chiffres doublons ;)\n");
+        }
+
+        System.out.println("Vous possédez actuellement :"+miseTotale);
+        mise = Integer.parseInt(Tools.intervalleEntreeUser(1, miseTotale.getSolde(), "Combien voulez-vous misez ? Entre 1 et " + miseTotale));
         boolean valide = false;
         Scanner scanner = new Scanner(System.in);
         String input = "";
@@ -210,7 +218,6 @@ public class Mastermind extends Jeu{
                 System.out.println("Vous gagnez: " + gain + " €");
                 miseTotale.ajouterSolde(gain);
                 System.out.println("Vous avez maintenant: " + miseTotale + " €.");
-                rejouer();
             }else {
                 if(attempts < max_attempts) {
                     System.out.println("Essayez encore.");
@@ -224,42 +231,43 @@ public class Mastermind extends Jeu{
             miseTotale.AppliquerMalus(mise);
             System.out.println("Dommage, vous n'avez pas trouvé le code. Vous perdez votre mise de: " + mise + " €. Il vous reste: " + miseTotale + " €.");
             System.out.println("Le code était: " + arrayToString(code));
-            if (miseTotale.getSolde() <= 0) {
-                System.out.println("Vous n'avez plus d'argent pour continuer à jouer.");
-            }
-            else {
-                System.out.println("Vous avez maintenant: " + miseTotale + " €.");
-                rejouer();
-            }
         }
+        rejouer();
     }
 
     public void rejouer(){
-        try{
-            System.out.println("Voulez-vous continuer à jouer ? (oui/non)");
-            Scanner scanner = new Scanner(System.in);
-            String input = scanner.nextLine().toLowerCase();
-            while (!input.equals("oui") && !input.equals("non")) {
-                System.out.println(ScreenGestion.strRougeGras("Veuillez répondre par 'oui' ou 'non'."));
-                input = scanner.nextLine().toLowerCase();   
+        if (miseTotale.getSolde() <= 0) {
+            ScreenGestion.printTmp(ScreenGestion.strRougeGras("Vous n'avez plus d'argent pour continuer à jouer."));
+            ScreenGestion.printTmp(ScreenGestion.strRougeGras("Ce casino n'accepte pas les gens sans argent, désolé !"));
+        }
+        else {
+            try{
+                System.out.println("Voulez-vous continuer à jouer ? (oui/non)");
+                Scanner scanner = new Scanner(System.in);
+                String input = scanner.nextLine().toLowerCase();
+                while (!input.equals("oui") && !input.equals("non")) {
+                    System.out.println(ScreenGestion.strRougeGras("Veuillez répondre par 'oui' ou 'non'."));
+                    input = scanner.nextLine().toLowerCase();   
+                }
+                if(input.equals("oui")){
+                    Mastermind newGame = new Mastermind(player);
+                    Start.clear();
+                    newGame.rejoue = true;
+                    newGame.play();
+                }else {
+                    Start.clear();
+                    ScreenGestion.printTmp(ScreenGestion.strJauneGras("Merci d'avoir joué au Mastermind! Vous repartez avec: " + miseTotale + " €.\n"));
+                    Start.retourMenuPrincipal(player);
+                }
+            }catch (Exception e){
+                System.out.println(ScreenGestion.strRougeGras("Erreur lors de la lecture de l'entrée utilisateur."));
             }
-            if(input.equals("oui")){
-                Mastermind newGame = new Mastermind(player);
-                Start.clear();
-                newGame.play();
-            }else {
-                Start.clear();
-                System.out.println("Merci d'avoir joué au Mastermind! Vous repartez avec: " + miseTotale + " €.\n");
-                Start.retourMenuPrincipal(player);
-            }
-        }catch (Exception e){
-            System.out.println(ScreenGestion.strRougeGras("Erreur lors de la lecture de l'entrée utilisateur."));
         }
     }
     public static void main(String[] args) {
         Player joueur = new Player("Joueur1");
         Mastermind game = new Mastermind(joueur);
         game.play();
-        System.out.println("Le code était: " + arrayToString(game.getCode()));
+
     }
 }

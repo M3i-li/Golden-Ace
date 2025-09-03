@@ -55,30 +55,37 @@ public class Start {
             } else if (inputCase == 'x') { // valider le choix
                 choixJeuValide = true;
                 if (choixJeu.equals("Mastermind")) {
+                    ScreenGestion.clearScreen();
                     Mastermind mastermind = new Mastermind(player);
                     mastermind.play();
                 }
                 else if (choixJeu.equals("Jeu de Mine")) {
+                    ScreenGestion.clearScreen();
                     JeuMine jeuMine = new JeuMine(player);
                     jeuMine.play();
                 }
                 else if (choixJeu.equals("Roulette")) {
+                    ScreenGestion.clearScreen();
                     Roulette roulette = new Roulette(player);
                     roulette.play();
                 }
                 else if (choixJeu.equals("Machines à Sous")) {
+                    ScreenGestion.clearScreen();
                     SlotMachine machineASous = new SlotMachine();
                     machineASous.play(player);
                 }
                 else if (choixJeu.equals("Blackjack")) {
+                    ScreenGestion.clearScreen();
                     Blackjack blackjack = new Blackjack(player);
                     blackjack.play();
                 }
                 else if (choixJeu.equals("Sauvegarder et Quitter")) {
+                    ScreenGestion.clearScreen();
                     save(player);
-                    printTmpSansLn("Merci d'avoir joué ! A bientôt.");
+                    ScreenGestion.printTmp(ScreenGestion.strJauneGras("Merci d'avoir joué ! A bientôt."));
                 }
                 else if (choixJeu.equals("Profil Joueur")) {
+                    ScreenGestion.clearScreen();
                     player.affichageStats();
                     player.menu();
                 }
@@ -235,7 +242,6 @@ public class Start {
             }
         } catch (IOException e) {
             System.out.println(ScreenGestion.strRougeGras("Impossible d'ouvrir le fichier " + fileName + "... Veuillez vérifier !"));
-            e.printStackTrace();
         }
     }
 
@@ -247,7 +253,6 @@ public class Start {
             }
         } catch (IOException e) {
             System.out.println(ScreenGestion.strRougeGras("Impossible d'ouvrir le fichier " + fileName + "... Veuillez vérifier !"));
-            e.printStackTrace();
         }
     }
 
@@ -259,18 +264,17 @@ public class Start {
 
         char choix = ' ';
         System.out.println("\tAppuyez sur 'z' pour monter, 's' pour descendre, 'x' pour valider.\n");
-
-        while (choix != 'z' &&
-                choix != 's' &&
-                choix != 'x') {
-
-            try {
-                choix = (char) System.in.read();
-            } catch (IOException e) {
-                e.printStackTrace();
+        try{
+            Scanner scanner = new Scanner(System.in);
+            String input = scanner.nextLine().toLowerCase();
+            while (!input.equals("z") && !input.equals("s") && !input.equals("x")) {
+                System.out.println(ScreenGestion.strRougeGras("Merci de rentrer un caractére valide (z, s ou x)"));
+                input = scanner.nextLine().toLowerCase();   
             }
+            choix = input.charAt(0);
+        }catch (Exception e){
+            System.out.println(ScreenGestion.strRougeGras("Erreur lors de la lecture de l'entrée utilisateur."));
         }
-
         return choix;
     }
 
@@ -343,8 +347,7 @@ public class Start {
             out.println(player.getName() + "|" + player.getSolde().getSolde());
             out.close();
         } catch (IOException e) {
-            System.out.println("Erreur lors de la sauvegarde.");
-            e.printStackTrace();
+            System.out.println(ScreenGestion.strRougeGras("Erreur lors de la sauvegarde."));
         }
 
     }
@@ -362,15 +365,14 @@ public class Start {
                     Player player = new Player(name);
                     player.getSolde().setSolde(solde);
                     printTmp("Sauvegarde trouvée !");
-                    printTmp("Bienvenue " + player.getName() + " ! Votre solde est de " + player.getSolde().getSolde() + " crédits.");
+                    ScreenGestion.printTmp(ScreenGestion.strJauneGras("Content de vous revoir " + player.getName() + " ! Votre solde est de " + player.getSolde().getSolde() + " crédits."));
                     loading();
                     clear();
                     Start.retourMenuPrincipal(player);
                 }
             }
         } catch (IOException e) {
-            System.out.println("Erreur lors du chargement de la sauvegarde.");
-            e.printStackTrace();
+            System.out.println(ScreenGestion.strRougeGras("Erreur lors du chargement de la sauvegarde."));
         }
     } 
 }

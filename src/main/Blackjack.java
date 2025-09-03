@@ -11,6 +11,7 @@ public class Blackjack {
     private ArrayList<Card> mainPlayer;
     private ArrayList<Card> mainDealer;
     private int scorePlayer;
+    private boolean rejoue = false;
     private int scoreDealer;
 
     private int mise;
@@ -84,8 +85,15 @@ public class Blackjack {
     public void play() {
         ScreenGestion.clear();
 
+
         afficherlogo();
         // Start.afficher_Txt("../resources/blackjack/blackjack.txt");
+
+        
+        if(!rejoue){
+            System.out.println("Bienvenue dans le jeu du Blackjack!\n");
+            ScreenGestion.printTmp("Vous voici au BlackJack !!! \nLes régles sont simples : \n\n - Vous commencez avec une carte \n - Le but est d'avoir une main plus proche de 21 que le dealer sans dépasser 21 \n - Vous pouvez choisir de tirer une carte ('t') ou de rester ('r') \n - Si vous dépassez 21 ou faite une égalités avec le dealer, vous perdez automatiquement \n - Si vous battez le dealer, vous gagnez le double de votre mise \nBonne chance !\n");
+        }
 
         setPlayerMise();
 
@@ -126,12 +134,11 @@ public class Blackjack {
         if (!aGagne) {
             miseTotale.AppliquerMalus(mise);
             afficherCards();
-            System.out.println("\tDommage, vous n'avez pas battu la maison. Vous perdez votre mise de: " + mise
-                    + " €. \n\tIl vous reste: " + miseTotale + " €.");
+            ScreenGestion.printTmp("\tDommage, vous n'avez pas battu la maison. Vous perdez votre mise de: " + mise+ " €. \n\tIl vous reste: " + miseTotale + " €.");
             if (miseTotale.getSolde() <= 0) {
-                System.out.println(ScreenGestion.strRougeGras("\tVous n'avez plus d'argent pour continuer à jouer."));
+                    ScreenGestion.printTmp(ScreenGestion.strRougeGras("Vous n'avez plus d'argent pour continuer à jouer."));
+                    ScreenGestion.printTmp(ScreenGestion.strRougeGras("Ce casino n'accepte pas les gens sans argent, désolé !"));
             } else {
-                System.out.println("\tVous avez maintenant: " + miseTotale + " €.");
                 rejouer();
             }
         } else {
@@ -139,8 +146,7 @@ public class Blackjack {
             miseTotale.AppliquerBonus(gain);
             System.out.println("\n");
             afficherCards();
-            System.out.println(ScreenGestion.strJauneGras("\n\tFélicitations, vous avez battu la maison! Vous gagnez: "
-                    + gain + " €.\n\tVous avez maintenant: " + miseTotale + " €.\n"));
+            ScreenGestion.printTmp(ScreenGestion.strJauneGras("\n\tFélicitations, vous avez battu la maison! Vous gagnez: " + gain + " €.\n\tVous avez maintenant: " + miseTotale + " €.\n"));
             rejouer();
         }
     }
@@ -150,8 +156,7 @@ public class Blackjack {
         Scanner scanner = new Scanner(System.in);
         char input = scanner.nextLine().toLowerCase().charAt(0);
         while (input != 't' && input != 'r') {
-            System.out.println(
-                    ScreenGestion.strRougeGras("\tVeuillez entrer 't' pour tirer une carte ou 'r' pour rester."));
+            System.out.println(ScreenGestion.strRougeGras("\tVeuillez entrer 't' pour tirer une carte ou 'r' pour rester."));
             input = scanner.nextLine().toLowerCase().charAt(0);
         }
         return input;
@@ -224,7 +229,7 @@ public class Blackjack {
     }
 
     public int setPlayerMise() {
-        System.out.println("\t" + miseTotale);
+        System.out.println("\tVous avez actuellement : " + miseTotale);
         boolean valid = false;
 
         while (!valid) {
@@ -233,9 +238,7 @@ public class Blackjack {
                 Scanner scanner = new Scanner(System.in);
                 int input = scanner.nextInt();
                 while (input <= 0 || input > miseTotale.getSolde()) {
-                    System.out.println(ScreenGestion.strRougeGras(
-                            "\tVeuillez entrer une mise valide (positive et inférieure ou égale à votre argent : "
-                                    + miseTotale + ") :"));
+                    System.out.println(ScreenGestion.strRougeGras("\tVeuillez entrer une mise valide (positive et inférieure ou égale à votre argent : "+ miseTotale + ") :"));
                     input = scanner.nextInt();
                 }
                 mise = input;
@@ -260,11 +263,11 @@ public class Blackjack {
             if (input.equals("oui")) {
                 Blackjack newGame = new Blackjack(player);
                 Start.clear();
+                newGame.rejoue = true;
                 newGame.play();
             } else {
                 Start.clear();
-                System.out.println(ScreenGestion.strJauneGras(
-                        "\tMerci d'avoir joué au Mastermind! Vous repartez avec: " + miseTotale + " €.\n"));
+                ScreenGestion.printTmp(ScreenGestion.strJauneGras("\tMerci d'avoir joué au Blackjack! Vous repartez avec: " + miseTotale + " €.\n"));
                 Start.retourMenuPrincipal(player);
             }
         } catch (Exception e) {

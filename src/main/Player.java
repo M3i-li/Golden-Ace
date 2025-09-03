@@ -26,27 +26,35 @@ public class Player {
     }
 
     public void menu(){
+        ScreenGestion.printTmp("\nQue souhaitez-vous faire ?\n");
         ScreenGestion.printTmp("[1] Changer votre nom\n[2] Retour menu principal");
-        int choix = scanner.nextInt();
-        if(choix != 1 && choix != 2) {
-            while (choix != 1 && choix != 2) {
+        int choix = -1;
+        while(choix != 1 && choix != 2){
+            try{
+                ScreenGestion.printTmp("\nEntrez votre choix : ");
                 choix = scanner.nextInt();
+                if(choix != 1 && choix != 2){
+                    ScreenGestion.printTmp(ScreenGestion.strRougeGras("Merci d'entrer un nombre valide"));
+                }
+            }catch(Exception e){
+                ScreenGestion.printTmp(ScreenGestion.strRougeGras("Merci d'entrer un nombre valide"));
+                scanner.next();
             }
-        }else if(choix == 1){
+        }
+        if(choix == 1){
             ScreenGestion.clearScreen();
-            ScreenGestion.printTmp("Veuillez entrer votre nouveau nom");
-            String newNom = scanner.next();
+            String newNom =  Tools.tailleEntreeUser(12, "Veuillez entrer votre nouveau nom", "Veuillez entrer un nom de joueur compris entre 1 et 12 caractères sans aucun chiffres ni espaces");;
             this.setName(newNom);
             ScreenGestion.clearScreen();
             this.affichageStats();
-            Start.retourMenuPrincipal(this);
+            menu();
         }else{
             Start.retourMenuPrincipal(this);
         }
     }
 
     public void affichageStats(){
-        ScreenGestion.printTmp("Voici votre profil :");
+        ScreenGestion.printTmp("Voici votre profil :\n");
         ScreenGestion.printTmp("Nom : "+this.getName()+"\nSolde : "+this.getSolde());
     }
 

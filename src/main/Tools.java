@@ -22,13 +22,15 @@ public class Tools {
             System.out.println(message);
             Scanner scanner = new Scanner(System.in);
             input = scanner.nextLine();
-            while (input.length() > taille || input.length()== 0) {
+            //verifier qu'il n'y a pas de chiffre dans le nom
+            //dans un while
+            while (input.length() < 1 || input.length() > taille || input.matches(".*\\d.*")) {
                 System.out.println(ScreenGestion.strRougeGras(messageErreur));
+                System.out.println(message);
                 input = scanner.nextLine();
-
             }
         } catch (Exception e){
-            System.out.println(ScreenGestion.strRougeGras("Veuillez entrer un code correct"));
+            System.out.println(ScreenGestion.strRougeGras(messageErreur));
             return "";
 
         }
@@ -67,7 +69,6 @@ public class Tools {
         while (!valide) {
             System.out.println(message);
             input = scanner.nextLine();
-
             try {
                 int valeur = Integer.parseInt(input);
                 if (valeur >= debut && valeur <= fin) {

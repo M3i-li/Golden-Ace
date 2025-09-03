@@ -10,6 +10,7 @@ public class Roulette extends Jeu{
     private String[] cases = new String[50];
     private int idxMise=0;
     private int miseTotal;
+    private boolean rejoue = false;
     private String[] misePossible = {
         // Numéros pleins
         "0", "1", "2", "3", "4", "5", "6", "7", "8", "9",
@@ -64,7 +65,7 @@ public class Roulette extends Jeu{
 
     public boolean bonneMise(String mise){
         for(String m:misePossible){
-            if(m.equals(mise)){
+            if(m.equalsIgnoreCase(mise)){
                 return true;
             }
         }
@@ -78,7 +79,7 @@ public class Roulette extends Jeu{
         String answer;
 
         while(!miseOK && idxMise<40){
-            ScreenGestion.printTmp("Quelle(s) cases(s) souhaitez vous miser ?");
+            ScreenGestion.printTmp("\nSur quoi souhaitez vous miser ?");
             caseTemp= scanner.next();
             if(!bonneMise(caseTemp)){
                 while(!bonneMise(caseTemp)){
@@ -88,7 +89,7 @@ public class Roulette extends Jeu{
                 }
             }
             cases[idxMise]=caseTemp;
-            ScreenGestion.printTmp("Super, à présent combien souhaitez vous miser ? (Solde actuel : "+ player.getSolde() +" )");
+            ScreenGestion.printTmp("\nSuper, à présent combien souhaitez vous miser ? (Solde actuel : "+ player.getSolde() +" )");
             miseTemp = -1;
             boolean saisieValide = false;
 
@@ -113,20 +114,26 @@ public class Roulette extends Jeu{
             miseTotal+=miseTemp;
             ScreenGestion.printTmp("Très bien vous venez de miser "+miseTemp+"€ sur le "+cases[idxMise]);
             idxMise++;
-            ScreenGestion.printTmp("Souhaitez vous miser sur un autre numero ? ( Solde actuel : "+ player.getSolde() +" )\n[1] Oui\n[2] Non");
-            answer = "";
-            boolean validAnswer = false;
-            while (!validAnswer) {
-                answer = scanner.next();
-                answer = answer.toUpperCase();
-                if (answer.equalsIgnoreCase("1") || answer.equalsIgnoreCase("oui")) {
-                    validAnswer = true; // l'utilisateur continue
-                } else if (answer.equalsIgnoreCase("2") || answer.equalsIgnoreCase("non")) {
-                    validAnswer = true;
-                    miseOK = true; // il arrête les mises
-                } else {
-                    ScreenGestion.printTmp(ScreenGestion.strRougeGras("Choix invalide, merci de taper 1, 2, Oui ou Non !"));
+            if(player.getSolde().getSolde() > 0) {
+                ScreenGestion.printTmp("\nSouhaitez vous miser sur autre choses ? ( Solde actuel : "+ player.getSolde() +" )\n[1] Oui\n[2] Non\n");
+                answer = "";
+                boolean validAnswer = false;
+                while (!validAnswer) {
+                    System.out.print("Votre choix: ");
+                    answer = scanner.next();
+                    answer = answer.toUpperCase();
+                    if (answer.equalsIgnoreCase("1") || answer.equalsIgnoreCase("oui")) {
+                        validAnswer = true; // l'utilisateur continue
+                    } else if (answer.equalsIgnoreCase("2") || answer.equalsIgnoreCase("non")) {
+                        validAnswer = true;
+                        miseOK = true; // il arrête les mises
+                    } else {
+                        ScreenGestion.printTmp(ScreenGestion.strRougeGras("Choix invalide, merci de taper 1, 2, Oui ou Non !"));
+                    }
                 }
+            }else{
+                miseOK = true;
+                ScreenGestion.printTmp(ScreenGestion.strRougeGras("Vous n'avez plus d'argent pour continuer à miser."));
             }
         }
         ScreenGestion.clearScreen();
@@ -139,28 +146,68 @@ public class Roulette extends Jeu{
     /** Simule un tirage complet */
     public void tirage() {
         int result = spin();
-        result = 10;
         String castResult = ""+result;
         String color = getColor(result);
         ScreenGestion.printTmp("La bille est tombée sur " + result + " qui est de couleur "+getColor(result));
-        for(int idx = 0; idx < idxMise; idx++){
-            if((cases[idx].equalsIgnoreCase("rouge") && color.equals("Rouge")) || (cases[idx].equalsIgnoreCase("noir") && color.equals("Noir"))){
-                player.solde.ajouterSolde(mise[idx]*2);
-            }
-            if(cases[idx].equals(castResult)){
-                player.solde.ajouterSolde(mise[idx]*36);
+        for(int i=0;i<idxMise;i++){
+            if(cases[i].equalsIgnoreCase(castResult) || cases[i].equalsIgnoreCase(color) || (cases[i].equalsIgnoreCase("pair") && result%2==0 && result!=0) || (cases[i].equalsIgnoreCase("impair") && result%2!=0) || (cases[i].equalsIgnoreCase("1r (1-18)") && result>=1 && result<=18) || (cases[i].equalsIgnoreCase("passe (19-36)") && result>=19 && result<=36)){
+                if(cases[i].equalsIgnoreCase(castResult)){
+                    ScreenGestion.printTmp("Félicitation vous avez misé sur "+cases[i]+" vous gagnez "+mise[i]*36+"€");
+                    player.solde.ajouterSolde((int)mise[i]*36);
+                }if(cases[i].equalsIgnoreCase(color)){
+                    ScreenGestion.printTmp("Félicitation vous avez misé sur "+cases[i]+" vous gagnez "+mise[i]*2+"€");
+                    player.solde.ajouterSolde((int)mise[i]*2);
+                }if((cases[i].equalsIgnoreCase("pair") && result%2==0 && result!=0) || (cases[i].equalsIgnoreCase("impair") && result%2!=0)){
+                    ScreenGestion.printTmp("Félicitation vous avez misé sur "+cases[i]+" vous gagnez "+mise[i]*2+"€");
+                    player.solde.ajouterSolde((int)mise[i]*2);
+                }
+            }else{
+                ScreenGestion.printTmp("Dommage vous avez misé sur "+cases[i]+" vous perdez votre mise de "+mise[i]+"€");
+                
             }
         }
-        ScreenGestion.printTmp("Mise pendant votre tour : "+miseTotal+"€ \nSolde à jour : "+player.getSolde());
+        ScreenGestion.printTmp("Il vous reste "+player.getSolde());
+        rejouer();
+    }
+
+    
+    public void rejouer(){
+        if(player.getSolde().getSolde() <= 0) {
+            ScreenGestion.printTmp(ScreenGestion.strRougeGras("Vous n'avez plus d'argent pour continuer à jouer."));
+            ScreenGestion.printTmp(ScreenGestion.strRougeGras("Ce casino n'accepte pas les gens sans argent, désolé !"));
+        }
+        else {
+            try{
+                System.out.println("\nVoulez-vous continuer à jouer ? (oui/non)");
+                Scanner scanner = new Scanner(System.in);
+                String input = scanner.nextLine().toLowerCase();
+                while (!input.equals("oui") && !input.equals("non")) {
+                    System.out.println(ScreenGestion.strRougeGras("Veuillez répondre par 'oui' ou 'non'."));
+                    input = scanner.nextLine().toLowerCase();   
+                }
+                if(input.equals("oui")){
+                    Start.clear();    
+                    Roulette r = new Roulette(player);
+                    r.rejoue = true;
+                    r.play();
+                }else {
+                    Start.clear();
+                    ScreenGestion.printTmp(ScreenGestion.strJauneGras("Merci d'avoir joué à la roulette ! Vous repartez avec: " + player.getSolde() + "\n"));
+                    Start.retourMenuPrincipal(player);
+                }
+            }catch (Exception e){
+                System.out.println(ScreenGestion.strRougeGras("Erreur lors de la lecture de l'entrée utilisateur."));
+            }
+        }
     }
 
     public void play(){
         ScreenGestion.clearScreen();
-        ScreenGestion.printTmp("Vous voici à la ROULETTEE !!! \nLes régles sont simple, vous pouvez jouer sur un numéro en 0 et 36 et/ou une couleur ( Rouge ou Noir).\nRécompenses : Le bon numéro vous gagnez votre mise 36x et pour la couleur 2x votre mise ");
+        if(!rejoue){
+            ScreenGestion.printTmp("Vous voici à la ROULETTE !!! \nLes régles sont simple, vous pouvez parier sur un numéro en 0 et 36 et/ou une couleur (Rouge ou Noir) et/ou (Pair ou Impair).\nRécompenses : Si vous avez parié sur le bon numéro vous gagnez votre mise X 36 et pour la couleur ainsi que les Pair/Impair vous gagnez votre mise X 2.");
+        }
         this.bet();
         this.tirage();
-        Start.retourMenuPrincipal(player);
-        scanner.close();
     }
 
     public static void main(String[] args) {

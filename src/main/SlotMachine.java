@@ -26,6 +26,8 @@ public class SlotMachine {
     private final static String PATH = "src/resources/machine_a_sous/";
     /* private Clip clip; */
 
+    private boolean rejoue;
+
     public SlotMachine() {
         this.symbole1 = getRandomSymbole1();
         this.symbole2 = getRandomSymbole2();
@@ -265,6 +267,10 @@ public class SlotMachine {
     public void play(Player player) {
         Start.clear();
 
+        if(!rejoue){
+            ScreenGestion.printTmp("Vous voici à la Machine à sous !!! \nLes régles sont simple, vous devez aligner 2 ou 3 symboles identiques pour gagner.\nRécompenses : le multiplicateur va entirement dépendre des signes qui vont être alignés !\n");
+        }
+
         boolean jackpot = false;
         boolean end = false;
         double gain = 0;
@@ -310,28 +316,33 @@ public class SlotMachine {
                 System.out.println("Il vous reste " + player.getSolde().getSolde() + " €.");
                 System.out.println("Votre mise est de : " + mise + " €.");
 
-                System.out.println(
-                        "appuyez sur Entrée pour rejouer, tapez 'q' pour quitter ou tapez 'm' pour changer de mise.");
-                String input = scanner.nextLine();
-                if (input.equalsIgnoreCase("q")) {
-                    end = true;
-                } else {
-                    end = false;
-                }
-                if (input.equalsIgnoreCase("m")) {
-                    mise = changerMise(player, miseTotale);
-                    while (mise <= 0) {
-                        mise = changerMise(player, miseTotale);
+                try{
+                    System.out.println("appuyez sur Entrée pour rejouer, tapez 'q' pour quitter ou tapez 'm' pour changer de mise.");
+                    String input = scanner.nextLine().toLowerCase();
+                    while (!input.equals("") && !input.equals("q") && !input.equals("m") && !input.equals("motcommun")) {
+                        System.out.println(ScreenGestion.strRougeGras("Veuillez appuyer sur 'Entrée', 'q' ou 'm'."));
+                        input = scanner.nextLine().toLowerCase();   
                     }
+                    if (input.equalsIgnoreCase("q")) {
+                        end = true;
+                    } else {
+                        end = false;
+                        rejoue = true;
+                    }
+                    if (input.equalsIgnoreCase("m")) {
+                        Start.clear();
+                        mise = changerMise(player, miseTotale);
+                        while (mise <= 0) {
+                            mise = changerMise(player, miseTotale);
+                        }
+                    }
+                    if (input.equalsIgnoreCase("motcommun")) {
+                        jackpot = true;
+                    }
+                }catch (Exception e){
+                    System.out.println(ScreenGestion.strRougeGras("Erreur lors de la lecture de l'entrée utilisateur."));
                 }
-                if (input.equalsIgnoreCase("motcommun")) {
-                    jackpot = true;
-                }
-                if (!(input.equalsIgnoreCase("")) && !(input.equalsIgnoreCase("m"))
-                        && !(input.equalsIgnoreCase("q")) && !(input.equalsIgnoreCase("motcommun"))) {
-                    System.out.println(ScreenGestion.strRougeGras("Entrée non reconnue, retour au menu principal."));
-                    end = true;
-                }
+                    
 
             } else if (EstDeuxPareil()) {
                 System.out.println("Bravo ! Vous avez gagné avec deux symboles identiques.");
@@ -348,64 +359,22 @@ public class SlotMachine {
                 System.out.println("Il vous reste " + player.getSolde().getSolde() + " €.");
                 System.out.println("Votre mise est de : " + mise + " €.");
 
-                System.out.println(
-                        "appuyez sur Entrée pour rejouer, tapez 'q' pour quitter ou tapez 'm' pour changer de mise.");
-                String input = scanner.nextLine();
-                if (input.equalsIgnoreCase("q")) {
-                    end = true;
-                } else {
-                    end = false;
-                }
-                if (input.equalsIgnoreCase("m")) {
-                    mise = changerMise(player, miseTotale);
-                    while (mise <= 0) {
-                        mise = changerMise(player, miseTotale);
+               
+                try{
+                    System.out.println("appuyez sur Entrée pour rejouer, tapez 'q' pour quitter ou tapez 'm' pour changer de mise.");
+                    String input = scanner.nextLine().toLowerCase();
+                    while (!input.equals("") && !input.equals("q") && !input.equals("m") && !input.equals("motcommun")) {
+                        System.out.println(ScreenGestion.strRougeGras("Veuillez appuyer sur 'Entrée', 'q' ou 'm'."));
+                        input = scanner.nextLine().toLowerCase();   
                     }
-                }
-                if (input.equalsIgnoreCase("motcommun")) {
-                    jackpot = true;
-                }
-                if (!(input.equalsIgnoreCase("")) && !(input.equalsIgnoreCase("m"))
-                        && !(input.equalsIgnoreCase("q")) && !(input.equalsIgnoreCase("motcommun"))) {
-                    System.out.println(ScreenGestion.strRougeGras("Entrée non reconnue, retour au menu principal."));
-                    end = true;
-                }
-
-            } else {
-                System.out.println("Dommage, vous n'avez pas gagné cette fois. Essayez encore !");
-                miseTotale = player.getSolde().getSolde();
-                System.out.println("Il vous reste " + player.getSolde().getSolde() + " €.");
-                System.out.println("Votre mise est de : " + mise + " €.");
-                if (player.getSolde().getSolde() < mise) {
-                    System.out.println("Vous n'avez plus assez d'argent pour continuer à jouer.");
-                    System.out.println("Tapez 'q' pour quitter ou tapez 'm' pour changer de mise.");
-                    String input = scanner.nextLine();
                     if (input.equalsIgnoreCase("q")) {
                         end = true;
                     } else {
                         end = false;
+                        rejoue = true;
                     }
                     if (input.equalsIgnoreCase("m")) {
-                        mise = changerMise(player, miseTotale);
-                        while (mise <= 0) {
-                            mise = changerMise(player, miseTotale);
-                        }
-                    }
-                    if (!(input.equalsIgnoreCase("")) && !(input.equalsIgnoreCase("m"))
-                            && !(input.equalsIgnoreCase("q")) && !(input.equalsIgnoreCase("motcommun"))) {
-                        System.out.println(ScreenGestion.strRougeGras("Entrée non reconnue, retour au menu principal."));
-                        end = true;
-                    }
-                } else {
-                    System.out.println(
-                            "appuyez sur Entrée pour rejouer, tapez 'q' pour quitter ou tapez 'm' pour changer de mise.");
-                    String input = scanner.nextLine();
-                    if (input.equalsIgnoreCase("q")) {
-                        end = true;
-                    } else {
-                        end = false;
-                    }
-                    if (input.equalsIgnoreCase("m")) {
+                        Start.clear();
                         mise = changerMise(player, miseTotale);
                         while (mise <= 0) {
                             mise = changerMise(player, miseTotale);
@@ -414,24 +383,88 @@ public class SlotMachine {
                     if (input.equalsIgnoreCase("motcommun")) {
                         jackpot = true;
                     }
-                    if (!(input.equalsIgnoreCase("")) && !(input.equalsIgnoreCase("m"))
-                            && !(input.equalsIgnoreCase("q")) && !(input.equalsIgnoreCase("motcommun"))) {
-                        System.out.println(ScreenGestion.strRougeGras("Entrée non reconnue, retour au menu principal."));
+                }catch (Exception e){
+                    System.out.println(ScreenGestion.strRougeGras("Erreur lors de la lecture de l'entrée utilisateur."));
+                }
+                    
+
+            } else {
+                System.out.println("Dommage, vous n'avez pas gagné cette fois. Essayez encore !");
+                miseTotale = player.getSolde().getSolde();
+                System.out.println("Il vous reste " + player.getSolde().getSolde() + " €.");
+                if (player.getSolde().getSolde() <= 0) {
+                    end = true;
+                    break;
+                }
+                System.out.println("Votre mise est de : " + mise + " €.");
+                if (player.getSolde().getSolde() < mise) {
+                    System.out.println("Vous n'avez plus assez d'argent pour continuer à jouer.");
+
+                    
+                try{
+                    System.out.println("Tapez 'q' pour quitter ou tapez 'm' pour changer de mise.");
+                    String input = scanner.nextLine().toLowerCase();
+                    while (!input.equals("q") && !input.equals("m") && !input.equals("motcommun")) {
+                        System.out.println(ScreenGestion.strRougeGras("Veuillez appuyer sur 'Entrée', 'q' ou 'm'."));
+                        input = scanner.nextLine().toLowerCase();   
+                    }
+                    if (input.equalsIgnoreCase("q")) {
                         end = true;
+                    } else {
+                        end = false;
+                    }
+                    if (input.equalsIgnoreCase("m")) {
+                        Start.clear();
+                        mise = changerMise(player, miseTotale);
+                        while (mise <= 0) {
+                            mise = changerMise(player, miseTotale);
+                        }
+                    }
+                }catch (Exception e){
+                    System.out.println(ScreenGestion.strRougeGras("Erreur lors de la lecture de l'entrée utilisateur."));
+                }
+                } else {
+                    try{
+                        System.out.println("appuyez sur Entrée pour rejouer, tapez 'q' pour quitter ou tapez 'm' pour changer de mise.");
+                        String input = scanner.nextLine().toLowerCase();
+                        while (!input.equals("") && !input.equals("q") && !input.equals("m") && !input.equals("motcommun")) {
+                            System.out.println(ScreenGestion.strRougeGras("Veuillez appuyer sur 'Entrée', 'q' ou 'm'."));
+                            input = scanner.nextLine().toLowerCase();   
+                        }
+                        if (input.equalsIgnoreCase("q")) {
+                            end = true;
+                        } else {
+                            end = false;
+                            rejoue = true;
+                        }
+                        if (input.equalsIgnoreCase("m")) {
+                            Start.clear();
+                            mise = changerMise(player, miseTotale);
+                            while (mise <= 0) {
+                                mise = changerMise(player, miseTotale);
+                            }
+                        }
+                        if (input.equalsIgnoreCase("motcommun")) {
+                            jackpot = true;
+                        }
+                    }catch (Exception e){
+                        System.out.println(ScreenGestion.strRougeGras("Erreur lors de la lecture de l'entrée utilisateur."));
                     }
 
                 }
             }
-
-            if (player.getSolde().getSolde() <= 0.0) {
-                System.out.println("Vous n'avez plus d'argent pour continuer à jouer. Fin du jeu.");
-                end = true;
-            }
         }
-        Start.retourMenuPrincipal(player);
+        if (player.getSolde().getSolde() <= 0) {
+            ScreenGestion.printTmp(ScreenGestion.strRougeGras("Vous n'avez plus d'argent pour continuer à jouer."));
+            ScreenGestion.printTmp(ScreenGestion.strRougeGras("Ce casino n'accepte pas les gens sans argent, désolé !"));
+        }else{
+            ScreenGestion.printTmp(ScreenGestion.strJauneGras("\tMerci d'avoir joué à la Machine à Sous! Vous repartez avec: " +player.getSolde().getSolde() + " €."));
+            Start.retourMenuPrincipal(player);
+        }
+        
 
     }
-
+    
     public static void main(String[] args) {
         Player player = new Player("John");
         SlotMachine slotMachine = new SlotMachine();

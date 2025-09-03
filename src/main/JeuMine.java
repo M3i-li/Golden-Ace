@@ -20,14 +20,29 @@ public class JeuMine extends Jeu{
     public JeuMine(Player player) {
         this.player = player;
         this.miseTotale = player.getSolde();
-        //Scanner scanner = new Scanner(System.in);
-        System.out.println("Bienvenue dans le jeu de Démineur!");
+        System.out.println("Bienvenue dans le jeu de Démineur!\n");
+        ScreenGestion.printTmp("Vous voici au Jeu des Bombes  !!! \nLes régles sont simples : \n\n - Vous choisissez une case dans une grille de 5x5 \n - Si vous tombez sur une case sans bombe, vous gagnez un multiplicateur \n - Si vous tombez sur une bombe, vous perdez votre mise initiale \n - Vous pouvez choisir de continuer à jouer ou de récupérer vos gains à chaque tour \n - Plus il y a de bombes, plus le multiplicateur augmente ! \nBonne chance !\n");
         System.out.println("Votre solde actuel est de: " + player.getSolde() + " €");
         initialBet = Integer.parseInt(Tools.intervalleEntreeUser(1, miseTotale.getSolde(), "Combien voulez-vous miser ? Entre 1 et " + miseTotale));
         totalMines = Integer.parseInt(Tools.intervalleEntreeUser(1, 24, "Entrez le nombre de mines (entre 1 et 24): "));
         initGame();
         play();
     }
+
+    public JeuMine(Player player,boolean rejoue) {
+        this.player = player;
+        this.miseTotale = player.getSolde();
+        if(!rejoue){
+            System.out.println("Bienvenue dans le jeu de Démineur!\n");
+            ScreenGestion.printTmp("Vous voici au Jeu de Démineur  !!! \nLes régles sont simples : \n\n - Vous choisissez une case dans une grille de 5x5 \n - Si vous tombez sur une case sans bombe, vous gagnez un multiplicateur \n - Si vous tombez sur une bombe, vous perdez votre mise initiale \n - Vous pouvez choisir de continuer à jouer ou de récupérer vos gains à chaque tour \n - Plus il y a de bombes, plus le multiplicateur augmente ! \nBonne chance !\n");
+        }
+        System.out.println("Votre solde actuel est de: " + player.getSolde() + " €");
+        initialBet = Integer.parseInt(Tools.intervalleEntreeUser(1, miseTotale.getSolde(), "Combien voulez-vous miser ? Entre 1 et " + miseTotale));
+        totalMines = Integer.parseInt(Tools.intervalleEntreeUser(1, 24, "Entrez le nombre de mines (entre 1 et 24): "));
+        initGame();
+        play();
+    }
+
 
     private void initGame() {
         mines = new boolean[rows][cols];
@@ -63,6 +78,12 @@ public class JeuMine extends Jeu{
                 System.out.println("BOOM! Vous avez découvert une mine. Perdu!");
                 player.getSolde().retirerSolde(initialBet);
                 System.out.println("Solde actuel: " + player.getSolde());
+                if (miseTotale.getSolde() <= 0) {
+                    ScreenGestion.printTmp(ScreenGestion.strRougeGras("Vous n'avez plus d'argent pour continuer à jouer."));
+                    ScreenGestion.printTmp(ScreenGestion.strRougeGras("Ce casino n'accepte pas les gens sans argent, désolé !"));
+                    gameOver = true;
+                    break;
+                }
                 rejouer();
                 gameOver = true;
                 break;
@@ -81,7 +102,7 @@ public class JeuMine extends Jeu{
                 if ("n".equalsIgnoreCase(cont)) {
                     double gain = initialBet * multiplier;
                     System.out.println("Bravo! Vous repartez avec: " + (int) gain);
-                    player.getSolde().ajouterSolde(gain);
+                    player.getSolde().ajouterSolde((int) gain);
                     System.out.println("Solde actuel: " + player.getSolde());
                     rejouer();
                     gameOver = true;
@@ -101,11 +122,11 @@ public class JeuMine extends Jeu{
             }
             if(input.equals("oui")){
                 Start.clear();
-                JeuMine newGame = new JeuMine(player);
+                JeuMine newGame = new JeuMine(player,true);
                 newGame.play();
             }else {
                 Start.clear();
-                System.out.println("Merci d'avoir joué au Mastermind! Vous repartez avec: " + miseTotale + " €.\n");
+                ScreenGestion.printTmp(ScreenGestion.strJauneGras("Merci d'avoir joué au jeu de Démineur ! Vous repartez avec: " + miseTotale + " €.\n"));
                 Start.retourMenuPrincipal(player);
             }
         }catch (Exception e){
