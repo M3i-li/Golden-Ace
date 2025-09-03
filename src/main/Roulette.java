@@ -110,6 +110,7 @@ public class Roulette extends Jeu{
             mise[idxMise]=miseTemp;
             miseTotal+=miseTemp;
             System.out.println("Très bien vous venez de miser "+miseTemp+" sur le "+cases[idxMise]);
+            idxMise++;
             System.out.println("Souhaitez vous miser sur un autre numero ? (Solde actuel : "+ player.getSolde() +"\n[1] Oui\n[2] Non");
             answer = scanner.next();
             if(!answer.equals("1") && !answer.equals("2")){
@@ -124,7 +125,6 @@ public class Roulette extends Jeu{
 
             
         }
-        idxMise++;
         ScreenGestion.clearScreen();
     }
 
@@ -147,7 +147,7 @@ public class Roulette extends Jeu{
                 player.solde.ajouterSolde(mise[idx]*36);
             }
         }
-        System.out.println("Résumé de votre tour : "+miseTotal+" \nSolde à jour : "+player.getSolde());
+        System.out.println("Mise pendant votre tour : "+miseTotal+"€ \nSolde à jour : "+player.getSolde());
     }
 
     public void play(){
@@ -155,13 +155,13 @@ public class Roulette extends Jeu{
         System.out.println("Vous voici à la ROULETTEE !!! \nLes régles sont simple, selectionnez un numero en 0 et 36. \nSi vous gagnez, vous remportez 36x votre mise !!!");
         this.bet();
         this.tirage();
+        Start.retourMenuPrincipal(player);
     }
 
     public static void main(String[] args) {
         Player player = new Player("test");
         Roulette r = new Roulette(player);
         r.play();
-        Start.retourMenuPrincipal(player);
     }
 }
 
