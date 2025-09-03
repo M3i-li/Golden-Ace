@@ -146,6 +146,26 @@ public class SlotMachine {
         }
     }
 
+    public void afficherJackpot() {
+        Start.clear();
+        for (int i = 1; i < 6; i++) {
+            Start.afficher_Txt("machine_a_sous/Jackpot1.txt");
+            try {
+                Thread.sleep(200);
+            } catch (InterruptedException e) {
+                e.printStackTrace();
+            }
+            Start.clear();
+            Start.afficher_Txt("machine_a_sous/Jackpot2.txt");
+            try {
+                Thread.sleep(200);
+            } catch (InterruptedException e) {
+                e.printStackTrace();
+            }
+            Start.clear();
+        }
+    }
+
     public void alignerTxtFiles(String filename1, String filename2, String filename3) {
 
         List<String> ascii1 = new ArrayList<>();
@@ -211,6 +231,7 @@ public class SlotMachine {
     public void play(Player player) {
         Start.clear();
 
+        boolean jackpot = false;
         boolean end = false;
         double gain = 0;
         Scanner scanner = new Scanner(System.in);
@@ -219,7 +240,14 @@ public class SlotMachine {
 
         while (!end && mise <= player.getSolde().getSolde()) {
             Start.clear();
-            spin();
+            if (jackpot == false) {
+                spin();
+            } else {
+                symbole1 = SymboleSlotMachineRoueUn.SEVEN;
+                symbole2 = SymboleSlotMachineRoueDeux.SEVEN;
+                symbole3 = SymboleSlotMachineRoueTrois.SEVEN;
+                jackpot = false;
+            }
             spinInterface();
             gain = 0;
             player.getSolde().AppliquerMalus(mise);
@@ -227,6 +255,13 @@ public class SlotMachine {
             alignerTxtFiles(symbole1.getEmoji() + ".txt", symbole2.getEmoji() + ".txt", symbole3.getEmoji() + ".txt");
 
             if (EstTroisPareil()) {
+                if (symbole1.getId() == 6) {// Si le symbole est le 7
+                    afficherJackpot();
+
+                    System.out.println(this.toString());
+                    alignerTxtFiles(symbole1.getEmoji() + ".txt", symbole2.getEmoji() + ".txt",
+                            symbole3.getEmoji() + ".txt");
+                }
                 System.out.println("Félicitations ! Vous avez gagné le jackpot avec trois symboles identiques : "
                         + symbole1.toString());
                 gain = mise * symbole1.getMulti3();
@@ -247,6 +282,9 @@ public class SlotMachine {
                 }
                 if (input.equalsIgnoreCase("m")) {
                     mise = changerMise(player, miseTotale);
+                }
+                if (input.equalsIgnoreCase("j")) {
+                    jackpot = true;
                 }
 
             } else if (EstDeuxPareil()) {
@@ -275,6 +313,9 @@ public class SlotMachine {
                 if (input.equalsIgnoreCase("m")) {
                     mise = changerMise(player, miseTotale);
                 }
+                if (input.equalsIgnoreCase("j")) {
+                    jackpot = true;
+                }
 
             } else {
                 System.out.println("Dommage, vous n'avez pas gagné cette fois. Essayez encore !");
@@ -295,6 +336,9 @@ public class SlotMachine {
                     }
                     if (input.equalsIgnoreCase("m")) {
                         mise = changerMise(player, miseTotale);
+                    }
+                    if (input.equalsIgnoreCase("j")) {
+                        jackpot = true;
                     }
                 }
             }
