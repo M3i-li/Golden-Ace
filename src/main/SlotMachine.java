@@ -328,7 +328,7 @@ public class SlotMachine {
                     jackpot = true;
                 }
                 if (!(input.equalsIgnoreCase("")) && !(input.equalsIgnoreCase("m"))
-                            && !(input.equalsIgnoreCase("q"))) {
+                        && !(input.equalsIgnoreCase("q")) && !(input.equalsIgnoreCase("motcommun"))) {
                     System.out.println("Entrée non reconnue, retour au menu principal.");
                     end = true;
                 }
@@ -366,7 +366,7 @@ public class SlotMachine {
                     jackpot = true;
                 }
                 if (!(input.equalsIgnoreCase("")) && !(input.equalsIgnoreCase("m"))
-                        && !(input.equalsIgnoreCase("q"))) {
+                        && !(input.equalsIgnoreCase("q")) && !(input.equalsIgnoreCase("motcommun"))) {
                     System.out.println("Entrée non reconnue, retour au menu principal.");
                     end = true;
                 }
@@ -392,7 +392,7 @@ public class SlotMachine {
                         }
                     }
                     if (!(input.equalsIgnoreCase("")) && !(input.equalsIgnoreCase("m"))
-                            && !(input.equalsIgnoreCase("q"))) {
+                            && !(input.equalsIgnoreCase("q")) && !(input.equalsIgnoreCase("motcommun"))) {
                         System.out.println("Entrée non reconnue, retour au menu principal.");
                         end = true;
                     }
@@ -415,7 +415,7 @@ public class SlotMachine {
                         jackpot = true;
                     }
                     if (!(input.equalsIgnoreCase("")) && !(input.equalsIgnoreCase("m"))
-                            && !(input.equalsIgnoreCase("q"))) {
+                            && !(input.equalsIgnoreCase("q")) && !(input.equalsIgnoreCase("motcommun"))) {
                         System.out.println("Entrée non reconnue, retour au menu principal.");
                         end = true;
                     }
