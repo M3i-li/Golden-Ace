@@ -3,7 +3,7 @@
 Ici, plusieurs jeux passionnants s'offre a vous :
 - Machines à sous 🍒
 - Roulette 🎡
-- Black Jack 🃏 (maintenance en cours)
+- Black Jack 🃏
 - Mastermind 🧩
 - Jeu de Mine 💣
 
