@@ -1,5 +1,8 @@
 package main;
 
+import java.io.BufferedReader;
+import java.io.FileReader;
+import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
@@ -11,6 +14,8 @@ public class SlotMachine {
     private SymboleSlotMachineRoueUn symbole1;
     private SymboleSlotMachineRoueDeux symbole2;
     private SymboleSlotMachineRoueTrois symbole3;
+
+    private final static String PATH = "src/resources/machine_a_sous/";
 
     public SlotMachine() {
         this.symbole1 = getRandomSymbole1();
@@ -105,8 +110,7 @@ public class SlotMachine {
 
     @Override
     public String toString() {
-        return "=== MACHINE À SOUS ===\n" + "[  " + this.getSymbole1().toString() + "  ]" + "[  "
-                + this.getSymbole2().toString() + "  ]" + "[  " + this.getSymbole3().toString() + "  ]";
+        return "=== MACHINE À SOUS ===\n";
     }
 
     public void spin() {
@@ -134,6 +138,46 @@ public class SlotMachine {
                 e.printStackTrace();
             }
             Start.clear();
+        }
+    }
+
+    public void alignerTxtFiles(String filename1, String filename2, String filename3) {
+
+        List<String> ascii1 = new ArrayList<>();
+        List<String> ascii2 = new ArrayList<>();
+        List<String> ascii3 = new ArrayList<>();
+
+        try {
+            ascii1 = readFile("filename1");
+            ascii2 = readFile("filename2");
+            ascii3 = readFile("filename3");
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+        int maxLines = Math.max(ascii1.size(), Math.max(ascii2.size(), ascii3.size()));
+        padLines(ascii1, maxLines);
+        padLines(ascii2, maxLines);
+        padLines(ascii3, maxLines);
+
+        for (int i = 0; i < maxLines; i++) {
+            System.out.println(ascii1.get(i) + "   " + ascii2.get(i) + "   " + ascii3.get(i));
+        }
+    }
+
+    private static List<String> readFile(String filename) throws IOException {
+        List<String> lines = new ArrayList<>();
+        BufferedReader br = new BufferedReader(new FileReader(filename));
+        String line;
+        while ((line = br.readLine()) != null) {
+            lines.add(line);
+        }
+        br.close();
+        return lines;
+    }
+
+    private static void padLines(List<String> lines, int totalLines) {
+        while (lines.size() < totalLines) {
+            lines.add("");
         }
     }
 
@@ -174,6 +218,7 @@ public class SlotMachine {
             gain = 0;
             player.getSolde().AppliquerMalus(mise);
             System.out.println(this.toString());
+            alignerTxtFiles(PATH, PATH, PATH);
 
             if (EstTroisPareil()) {
                 System.out.println("Félicitations ! Vous avez gagné le jackpot avec trois symboles identiques : "
