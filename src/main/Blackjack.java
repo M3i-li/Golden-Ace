@@ -173,7 +173,7 @@ public class Blackjack {
 
     public boolean estFini(boolean continuer) {
 
-        if (continuer && (scoreDealer >= 21 || scorePlayer >= 21)) {
+        if (continuer && (scoreDealer > 21 || scorePlayer > 21)) {
             return true;
         }
         return false;
@@ -183,10 +183,10 @@ public class Blackjack {
         boolean dGagne = true;
         boolean pGagne = true;
 
-        if (scoreDealer >= 21) {
+        if (scoreDealer > 21) {
             dGagne = false;
         }
-        if (scorePlayer >= 21) {
+        if (scorePlayer > 21) {
             pGagne = false;
         }
         if (scoreDealer > scorePlayer && scoreDealer < 21) {
