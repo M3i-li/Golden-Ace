@@ -243,7 +243,6 @@ public class SlotMachine {
                         mise = changerMise(player, miseTotale);
                     }
                 }
-
             }
 
             if (player.getSolde().getSolde() <= 0.0) {
@@ -252,6 +251,7 @@ public class SlotMachine {
             }
         }
         scanner.close();
+        Start.retourMenuPrincipal(player);
 
     }
 
