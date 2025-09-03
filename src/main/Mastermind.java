@@ -13,7 +13,7 @@ import java.util.Scanner;
 
 public class Mastermind {
 
-    private static Player joueur;
+    private Player joueur;
     
     /**
      * Le code secret à deviner, représenté comme un tableau d'entiers.
@@ -72,7 +72,7 @@ public class Mastermind {
      * et en réinitialisant le nombre de tentatives et l'état de résolution.
      */
     public Mastermind(Player joueur) {
-        Mastermind.joueur = joueur;
+        this.joueur = joueur;
         this.miseTotale = joueur.getSolde();
         this.code=generateCode();
         attempts = 0;
@@ -214,52 +214,50 @@ public class Mastermind {
                 System.out.println("Vous gagnez: " + gain + " €");
                 miseTotale.ajouterSolde(gain);
                 System.out.println("Vous avez maintenant: " + miseTotale + " €.");
-                try{
-                    System.out.println("Voulez-vous continuer à jouer ? (oui/non)");
-                    Scanner scanner = new Scanner(System.in);
-                    String input = scanner.nextLine().toLowerCase();
-                    while (!input.equals("oui") && !input.equals("non")) {
-                        System.out.println("Veuillez répondre par 'oui' ou 'non'.");
-                        input = scanner.nextLine().toLowerCase();   
-                    }
-                    if(input.equals("oui")){
-                        Mastermind newGame = new Mastermind(joueur);
-                        Start.clear();
-                        newGame.play();
-                    } else {
-                        System.out.println("Merci d'avoir joué au Mastermind! Vous repartez avec: " + miseTotale + " €.");
-                        try{
-                            System.out.println("\nAppuyez sur Entrée pour revenir au menu principal...");
-                            scanner.nextLine();
-                        } catch (Exception e){
-                            System.out.println("Erreur lors de la lecture de l'entrée utilisateur.");
-                        }
-                        
-
-                    }
-                } catch (Exception e){
-                    System.out.println("Erreur lors de la lecture de l'entrée utilisateur.");
-                }
-            } else {
+                rejouer();
+            }else {
                 if(attempts < max_attempts) {
                     System.out.println("Essayez encore.");
                 }
-                 else {
+                else{
                     System.out.println("Vous avez utilisé toutes vos tentatives.");
                 }
             }
         }
-
-        try{
-            if (!isSolved) {
-                miseTotale.AppliquerMalus(mise);
-                System.out.println("Dommage, vous n'avez pas trouvé le code. Vous perdez votre mise de: " + mise + " €. Il vous reste: " + miseTotale + " €.");
-                if (miseTotale.getSolde() <= 0) {
-                    System.out.println("Vous n'avez plus d'argent pour continuer à jouer.");
-                }
+        if (!isSolved) {
+            miseTotale.AppliquerMalus(mise);
+            System.out.println("Dommage, vous n'avez pas trouvé le code. Vous perdez votre mise de: " + mise + " €. Il vous reste: " + miseTotale + " €.");
+            System.out.println("Le code était: " + arrayToString(code));
+            if (miseTotale.getSolde() <= 0) {
+                System.out.println("Vous n'avez plus d'argent pour continuer à jouer.");
             }
-        } catch (IllegalStateException e){
-            System.out.println(e);
+            else {
+                System.out.println("Vous avez maintenant: " + miseTotale + " €.");
+                rejouer();
+            }
+        }
+    }
+
+    public void rejouer(){
+        try{
+            System.out.println("Voulez-vous continuer à jouer ? (oui/non)");
+            Scanner scanner = new Scanner(System.in);
+            String input = scanner.nextLine().toLowerCase();
+            while (!input.equals("oui") && !input.equals("non")) {
+                System.out.println("Veuillez répondre par 'oui' ou 'non'.");
+                input = scanner.nextLine().toLowerCase();   
+            }
+            if(input.equals("oui")){
+                Mastermind newGame = new Mastermind(joueur);
+                Start.clear();
+                newGame.play();
+            }else {
+                Start.clear();
+                System.out.println("Merci d'avoir joué au Mastermind! Vous repartez avec: " + miseTotale + " €.\n");
+                Start.retourMenuPrincipal(joueur);
+            }
+        }catch (Exception e){
+            System.out.println("Erreur lors de la lecture de l'entrée utilisateur.");
         }
     }
     public static void main(String[] args) {

@@ -8,7 +8,7 @@ import java.util.ArrayList;
 import java.util.Scanner;
 
 public class Start {
-    private static Player player;
+    private Player player;
     private Scanner sc = new Scanner(System.in);
     private final static String PATH = "src/resources/";
     protected static int choixMenu;
@@ -29,7 +29,7 @@ public class Start {
         choixJeuValide = false;
     }
 
-    public void affichageChoixJeu() {
+    public void affichageChoixJeu(Player player) {
         char inputCase;
 
         while (!choixJeuValide) {
@@ -69,12 +69,12 @@ public class Start {
         }
     }
 
-    public void printTmp(String texte) {
+    public static void printTmp(String texte) {
         printTmpSansLn(texte);
         System.out.println();
     }
 
-    public void printTmpSansLn(String texte) {
+    public static void printTmpSansLn(String texte) {
         for (int i = 0; i < texte.length(); i++) {
             System.out.print(texte.charAt(i));
             try {
@@ -90,10 +90,11 @@ public class Start {
         }
     }
 
-    public void afficher_Menu() {
+    public static void  afficher_Menu() {
         clear();
 
         // Ajout de décort et logo
+        afficher_Txt("logo.txt");
         printTmp("Bienvenue au Golden Ace");
         printTmp("Que souhaitez vous faire :");
         printTmp("1- Commencer une partie");
@@ -160,17 +161,15 @@ public class Start {
         int choix = demander_Choix();
         switch (choix) {
             case 1:
-                printTmpSansLn("Lancement d'une nouvelle partie");
+                printTmp("\nLancement d'une nouvelle partie");
                 player = creerPlayer();
-                
-                
-                affichageChoixJeu();
                 loading();
                 clear();
                 afficher_TxtTmp("introduction.txt");
                 printTmp("Appuyez sur Entrée pour continuer...");
                 sc.nextLine();
                 sc.nextLine();
+                affichageChoixJeu(player);
                 
                 break;
             case 2:
@@ -183,6 +182,18 @@ public class Start {
             case 4:
                 printTmpSansLn("Merci d'avoir joué ! A bientôt.");
                 break;
+        }
+    }
+
+    public static void retourMenuPrincipal(Player player){
+        printTmp("Appuyez sur Entrée pour revenir au menu principal...");
+        Scanner scanner = new Scanner(System.in);
+        try{
+            scanner.nextLine();
+            Start start = new Start();
+            start.affichageChoixJeu(player);
+        } catch (Exception e){
+            System.out.println("Erreur lors de la lecture de l'entrée utilisateur.");
         }
     }
 
@@ -286,14 +297,15 @@ public class Start {
         }
     }
 
-    public Player creerPlayer() {
+    public static Player creerPlayer() {
         printTmp("\nCréation du joueur");
         printTmp("Entrez votre nom");
+        Scanner sc = new Scanner(System.in);
         String n = "";
         while (n.equals("")){
             n = sc.nextLine();
         }
-        player = new Player(n);
+        Player player = new Player(n);
         return player;
     }
 
