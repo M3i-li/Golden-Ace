@@ -127,6 +127,7 @@ public class Roulette extends Jeu{
         Player player = new Player("test");
         Roulette r = new Roulette(player);
         r.play();
+        Start.retourMenuPrincipal(player);
     }
 }
 
