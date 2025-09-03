@@ -27,6 +27,7 @@ public class Start {
         listChoix.add("Machines à Sous");
         listChoix.add("Jeu de Mine");
         listChoix.add("Blackjack");
+        listChoix.add("Profil Joueur");
         listChoix.add("Sauvegarder et Quitter");
 
         choixJeu = listChoix.get(0);
@@ -76,6 +77,10 @@ public class Start {
                 else if (choixJeu.equals("Sauvegarder et Quitter")) {
                     save(player);
                     printTmpSansLn("Merci d'avoir joué ! A bientôt.");
+                }
+                else if (choixJeu.equals("Profil Joueur")) {
+                    player.affichageStats();
+                    player.menu();
                 }
             }
         }

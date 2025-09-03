@@ -39,6 +39,7 @@ public class Player {
             this.setName(newNom);
             ScreenGestion.clearScreen();
             this.affichageStats();
+            Start.retourMenuPrincipal(this);
         }else{
             Start.retourMenuPrincipal(this);
         }
