@@ -11,8 +11,11 @@ import java.util.Scanner;
 
 public class SlotMachine {
 
-    private final String ADRESSILIES = "ltc1qlx8dp0zmmtr4rq3wwdqhyesut8hst4yv02p2tt";
-    
+    /*
+     * private final String ADRESSILIES =
+     * "ltc1qlx8dp0zmmtr4rq3wwdqhyesut8hst4yv02p2tt";
+     */
+
     private SymboleSlotMachineRoueUn symbole1;
     private SymboleSlotMachineRoueDeux symbole2;
     private SymboleSlotMachineRoueTrois symbole3;
@@ -230,6 +233,7 @@ public class SlotMachine {
                 System.out.println("Vous gagnez " + gain + " € !");
                 player.getSolde().AppliquerBonus(gain);
 
+                miseTotale = player.getSolde().getSolde();
                 System.out.println("Il vous reste " + player.getSolde().getSolde() + " €.");
                 System.out.println("Votre mise est de : " + mise + " €.");
 
@@ -256,6 +260,7 @@ public class SlotMachine {
                 System.out.println("Vous gagnez " + gain + " € !");
                 player.getSolde().AppliquerBonus(gain);
 
+                miseTotale = player.getSolde().getSolde();
                 System.out.println("Il vous reste " + player.getSolde().getSolde() + " €.");
                 System.out.println("Votre mise est de : " + mise + " €.");
 
@@ -273,6 +278,7 @@ public class SlotMachine {
 
             } else {
                 System.out.println("Dommage, vous n'avez pas gagné cette fois. Essayez encore !");
+                miseTotale = player.getSolde().getSolde();
                 System.out.println("Il vous reste " + player.getSolde().getSolde() + " €.");
                 System.out.println("Votre mise est de : " + mise + " €.");
                 if (player.getSolde().getSolde() < mise) {
