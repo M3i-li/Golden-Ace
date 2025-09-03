@@ -35,8 +35,6 @@ public class Argent {
 
     @Override
     public String toString() {
-        return "Argent{" +
-                "montant=" + this.solde +
-                '}';
+        return this.solde+"€";
     }
 }
