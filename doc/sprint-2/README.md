@@ -41,6 +41,36 @@ Scrum Master: Straseele Hugo
 
 ---
 
+## Rétrospective
+
+
+### Sur quoi avons nous butté ?
+
+- certains membres n’étaient pas toujours au courant des dernières modifications sur l’accueil et l’intro (difficulté a bien se comprendre pour démarrer chacun de notre côté)
+- la gestion de l’argent a été implémentée de plusieurs manières au départ, avant qu’on ne se mette d’accord sur une seule logique commune.
+- encore des conflits de merge récurrents, certains commits étaient mal commentés et rendaient le suivi compliqué.
+- Point positif : le mastermind est désormais jouable et bien avancé, l’accueil est fonctionnel, et le logo donne une vraie identité visuelle au projet. Le radiateur d’information a aidé à mieux suivre l’avancée par rapport au sprint 1.
+
+
+### PDCA
+
+**Quel sujet souhaitons nous améliorer ?**
+La cohérence du code et la manière d’organiser les parties (affichage, intro, gestion de l’argent).
+
+
+**Comment améliorer**
+
+- Centraliser certaines fonctions réutilisées
+- Verifier réguliérement si il n'y a pas des méthodes doublon dans le code ou des choses réalisé de divers façon pour un but commun
+
+
+**Quelle action a mettre en place au prochain sprint**
+
+- Améliorer la communication sur qui a fais ça, pourquoi et pouvoir lié ce qui existe déjà
+
+
+---
+
 ## Annexes
 
 - Photo du radiateur d’information (voir dans le dossier doc/sprint-2/)

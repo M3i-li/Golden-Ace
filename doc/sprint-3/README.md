@@ -31,12 +31,38 @@ Au desous on peut également y retrouver une burn-up chart qui nous permet de co
 ***Vélocité en fin de sprint :*** 9.3
 ***Points de sprint :*** 8
 
-
 ---
 
 ## Répartition des rôles (Sprint 3)
 
 Scrum Master: Ung Meï-li 
+
+---
+
+## Rétrospective
+
+
+### Sur quoi avons nous butté ?
+
+- le mastermind avait encore des bugs principalement visuel ce qui render le jeu incohérent
+- plusieurs conflits de merge résolu mais assez fréquent (difficile de bien organiser)
+- Point positif : le menu de choix de jeux fonctionne, la machine à sous est jouable (même si minimale), l’écran de chargement animé donne une vraie valeur ajoutée au projet et le mastermind est beaucoup plus stable qu’avant.
+
+### PDCA
+
+**Quel sujet souhaitons nous améliorer ?**
+
+L'amélioration des contrôles de saisie et la cohérence du code des classes de jeux (ex. machine à sous).
+
+**Comment améliorer**
+
+- Ajouter des contrôles de saisie
+- Revoir la conception des classes (méthodes communes)
+- Mettre en place des tests unitaires simples
+
+**Quelle action a mettre en place au prochain sprint**
+
+- Créer des US plus spécialisé et moin global afin de repondre a une attente concréte (!nommage des US)
 
 ---
 

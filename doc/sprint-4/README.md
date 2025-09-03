@@ -42,6 +42,36 @@ Scrum Master: Desprez Matheo
 
 ---
 
+## Rétrospective
+
+
+### Sur quoi avons nous butté ?
+
+- le passage à une logique où l’argent circule entre tous les jeux a demandé beaucoup de coordination, et certains oublis de mise à jour ont entraîné des incohérences.
+- la roulette, la machine à sous et le mastermind ont évolué en parallèle ce qui a permis de se répartir plus facilement
+- Mise en place des vraies probabilités pour la machine à sous plus complexe que prévu (recherche réalisé)
+- Difficultés avec la gestion des mises (validation des montants, erreurs si le joueur n’avait pas assez d’argent)
+- encore quelques conflits liés aux merges, surtout quand plusieurs personnes modifiaient la logique de gestion de l’argent
+- 
+
+### PDCA
+
+**Quel sujet souhaitons nous améliorer ?**
+
+La fiabilité des mises et des revenues dans les jeux.
+
+**Comment améliorer**
+
+- empêcher une mise supérieure au solde du joueur
+- Mutualiser la gestion de l'argent dans une seule classe centrale (`Player`)
+
+**Quelle action a mettre en place au prochain sprint**
+
+- Organiser complétement la classe partagé afin d'éviter des incohérence de soldes et de simplifier les accés.
+
+
+---
+
 ## Annexes
 
 - Photo du radiateur d’information (voir dans le dossier doc/sprint-4/)

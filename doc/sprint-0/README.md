@@ -27,8 +27,6 @@ Il se compose de plusieurs colonnes :
 - **Progress**
 - **Done**
 
-
-
 ---
 
 ## Répartition des rôles (Sprint 0)
