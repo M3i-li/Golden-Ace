@@ -46,10 +46,11 @@ public class JeuMine extends Jeu{
 
     public void play() {
         while (!gameOver) {
+            Start.clear();
             printBoard();
             Scanner scanner = new Scanner(System.in);
             int r = Tools.intervalleEntreeUserCharUnique(0, 4, "Entrez la ligne (0-" + (rows-1) + "): ").charAt(0) - '0';
-            int c = Tools.intervalleEntreeUserCharUnique(0, 4, "Entrez la ligne (0-" + (cols-1) + "): ").charAt(0) - '0';
+            int c = Tools.intervalleEntreeUserCharUnique(0, 4, "Entrez la colonne (0-" + (cols-1) + "): ").charAt(0) - '0';
             if (revealed[r][c]) {
                 System.out.println("Case déjà découverte.");
                 continue;
