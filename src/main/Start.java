@@ -93,15 +93,15 @@ public class Start {
     public static void  afficher_Menu() {
         clear();
 
-        // Ajout de décort et logo
-        afficher_Txt("logo.txt");
-        printTmp("Bienvenue au Golden Ace");
-        printTmp("Que souhaitez vous faire :");
-        printTmp("1- Commencer une partie");
-        printTmp("2- Reprendre une partie");
-        printTmp("3- Crédits");
-        printTmp("4- Quitter le jeu");
-        System.out.println();
+        for (int i = 1; i < 10; i++) {
+            clear();
+            afficher_Txt("intro" + i + ".txt");
+            try {
+                Thread.sleep(500);
+            } catch (InterruptedException e) {
+                e.printStackTrace();
+            }
+        }
     }
 
     public int demander_Choix() {
