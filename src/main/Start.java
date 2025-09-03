@@ -66,10 +66,6 @@ public class Start {
                     SlotMachine machineASous = new SlotMachine();
                     machineASous.play(player);
                 }
-                else if (choixJeu.equals("Machines à Sous")) {
-                    Blackjack machineASous = new Blackjack(player);
-                    machineASous.play();
-                }
             }
         }
     }
@@ -318,12 +314,7 @@ public class Start {
 
     public static Player creerPlayer() {
         printTmp("\nCréation du joueur");
-        printTmp("Entrez votre nom");
-        Scanner sc = new Scanner(System.in);
-        String n = "";
-        while (n.equals("")){
-            n = sc.nextLine();
-        }
+        String n = Tools.tailleEntreeUser(12, "Entrez votre nom", "Veuillez entrer un nom de maximum de 12 caractères");
         Player player = new Player(n);
         return player;
     }
