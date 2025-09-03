@@ -13,29 +13,18 @@ public class JeuMine extends Jeu{
     private int totalMines;
     private double multiplier = 1.0;
     private boolean gameOver = false;
-    private double initialBet;
+    private int initialBet;
     private Argent miseTotale;
     private boolean isABomb;
 
     public JeuMine(Player player) {
         this.player = player;
         this.miseTotale = player.getSolde();
-        Scanner scanner = new Scanner(System.in);
+        //Scanner scanner = new Scanner(System.in);
         System.out.println("Bienvenue dans le jeu de Démineur!");
         System.out.println("Votre solde actuel est de: " + player.getSolde() + " €");
-         try{
-            System.out.println("Combien voulez-vous miser ?");
-            int input = scanner.nextInt();
-            while (input <= 0 || input > miseTotale.getSolde()) {
-                System.out.println("Veuillez entrer une mise valide (positive et inférieure ou égale à votre argent : " + miseTotale + ") :");
-                input = scanner.nextInt();
-            }
-            initialBet = input;
-        } catch (IllegalArgumentException e){
-            System.out.println(e);
-        }
-        System.out.print("Entrez le nombre de mines: ");
-        totalMines = scanner.nextInt();
+        initialBet = Integer.parseInt(Tools.intervalleEntreeUser(1, miseTotale.getSolde(), "Combien voulez-vous miser ? Entre 1 et " + miseTotale));
+        totalMines = Integer.parseInt(Tools.intervalleEntreeUser(1, 24, "Entrez le nombre de mines (entre 1 et 24): "));
         initGame();
         play();
     }
@@ -59,12 +48,10 @@ public class JeuMine extends Jeu{
         while (!gameOver) {
             printBoard();
             Scanner scanner = new Scanner(System.in);
-            System.out.print("Entrez la ligne (0-" + (rows-1) + "): ");
-            int r = scanner.nextInt();
-            System.out.print("Entrez la colonne (0-" + (cols-1) + "): ");
-            int c = scanner.nextInt();
-            if (r < 0 || r >= rows || c < 0 || c >= cols || revealed[r][c]) {
-                System.out.println("Case invalide ou déjà découverte.");
+            int r = Tools.intervalleEntreeUserCharUnique(0, 4, "Entrez la ligne (0-" + (rows-1) + "): ").charAt(0) - '0';
+            int c = Tools.intervalleEntreeUserCharUnique(0, 4, "Entrez la ligne (0-" + (cols-1) + "): ").charAt(0) - '0';
+            if (revealed[r][c]) {
+                System.out.println("Case déjà découverte.");
                 continue;
             }
             if (mines[r][c]) {

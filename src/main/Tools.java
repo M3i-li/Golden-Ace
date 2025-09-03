@@ -36,7 +36,7 @@ public class Tools {
         return input;
     }
 
-    public static String intervalleEntreeUser (int debut, int fin, String message, String messageErreur) {
+    public static String intervalleEntreeUserCharUnique (int debut, int fin, String message) {
         String input = "";
         boolean valide = false;
         Scanner scanner = new Scanner(System.in);
@@ -45,16 +45,50 @@ public class Tools {
             System.out.println(message);
             input = scanner.nextLine();
             if (input.length() != 1) {
-                System.out.println("veuillez n'entrer qu'un seul caractère");
+                System.out.print("veuillez n'entrer qu'un seul caractère, compris entre " + debut + " et " + fin);
                 valide = false;
 
+            } else {
+                if (input.charAt(0) < (char) ('0' + debut) || input.charAt(0) > (char) ('0' + fin)) {
+                    System.out.println("veuillez n'entrer qu'un caractère compris entre " + debut + " et " + fin);
+                    valide = false;
+                }
             }
-            if (input.charAt(0) < (char) ('0' + debut) && input.charAt(0) > (char) ('0' + fin)) {
-                System.out.println("veuillez n'entrer qu'un caractère compris entre" + debut + "et" + fin);
-                valide = false;
-            }
+            
         }
         return input;
+    }
+
+    public static String intervalleEntreeUser(double debut, double fin, String message) {
+        String input = "";
+        boolean valide = false;
+        Scanner scanner = new Scanner(System.in);
+
+        while (!valide) {
+            System.out.println(message);
+            input = scanner.nextLine();
+
+            try {
+                int valeur = Integer.parseInt(input);
+                if (valeur >= debut && valeur <= fin) {
+                    valide = true;
+                } else {
+                    System.out.println("Veuillez entrer un nombre entre " + (int) debut + " et " + (int) fin + ".");
+                }
+            } catch (NumberFormatException e) {
+                System.out.println("Entrée invalide. Veuillez entrer un nombre valide.");
+            }
+        }
+
+        return input;
+    }
+
+    public static boolean estUnChiffre (String entree) {
+        if (entree.length() != 1) {
+            return false;
+        } else {
+            return entree.charAt(0) >= '0' && entree.charAt(0) <= '9';
+        }
     }
 
 
