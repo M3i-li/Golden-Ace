@@ -1,6 +1,7 @@
 package main;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 
 public class Card {
     CardColor color;
@@ -29,11 +30,16 @@ public class Card {
         return deck;
     }
 
-    public static ArrayList<Card> createEmptyDeck() {
-        return new ArrayList<Card>(52);
+    public static HashMap<CardColor, ArrayList<Integer>> createEmptyDefausse() {
+        return new HashMap<CardColor, ArrayList<Integer>>() {{
+            put(CardColor.HEARTS, new ArrayList<Integer>());
+            put(CardColor.DIAMONDS, new ArrayList<Integer>());
+            put(CardColor.CLUBS, new ArrayList<Integer>());
+            put(CardColor.SPADES, new ArrayList<Integer>());
+        }};
     }
 
-    public void mixeDeck(ArrayList<Card> deck) {
+    public static void mixeDeck(ArrayList<Card> deck) {
         ArrayList<Card> newDeck = new ArrayList<Card>();
         while (deck.size() > 0) {
             int index = (int) (Math.random() * deck.size());
@@ -43,4 +49,12 @@ public class Card {
         deck.addAll(newDeck);
     }
 
+    @Override
+    public String toString() {
+        return color.toString().charAt(0) + valueToString();
+    }
+
+    public String valueToString() {
+        return Integer.toString(value);
+    }
 }
