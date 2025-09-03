@@ -148,16 +148,18 @@ public class SlotMachine {
         List<String> ascii3 = new ArrayList<>();
 
         try {
-            ascii1 = readFile("filename1");
-            ascii2 = readFile("filename2");
-            ascii3 = readFile("filename3");
+            ascii1 = readFile(filename1);
+            ascii2 = readFile(filename2);
+            ascii3 = readFile(filename3);
         } catch (IOException e) {
             e.printStackTrace();
         }
         int maxLines = Math.max(ascii1.size(), Math.max(ascii2.size(), ascii3.size()));
-        padLines(ascii1, maxLines);
-        padLines(ascii2, maxLines);
-        padLines(ascii3, maxLines);
+        /*
+         * padLines(ascii1, maxLines);
+         * padLines(ascii2, maxLines);
+         * padLines(ascii3, maxLines);
+         */
 
         for (int i = 0; i < maxLines; i++) {
             System.out.println(ascii1.get(i) + "   " + ascii2.get(i) + "   " + ascii3.get(i));
@@ -166,7 +168,7 @@ public class SlotMachine {
 
     private static List<String> readFile(String filename) throws IOException {
         List<String> lines = new ArrayList<>();
-        BufferedReader br = new BufferedReader(new FileReader(filename));
+        BufferedReader br = new BufferedReader(new FileReader(PATH + filename));
         String line;
         while ((line = br.readLine()) != null) {
             lines.add(line);
@@ -218,7 +220,7 @@ public class SlotMachine {
             gain = 0;
             player.getSolde().AppliquerMalus(mise);
             System.out.println(this.toString());
-            alignerTxtFiles(PATH, PATH, PATH);
+            alignerTxtFiles(symbole1.getEmoji() + ".txt", symbole2.getEmoji() + ".txt", symbole3.getEmoji() + ".txt");
 
             if (EstTroisPareil()) {
                 System.out.println("Félicitations ! Vous avez gagné le jackpot avec trois symboles identiques : "
