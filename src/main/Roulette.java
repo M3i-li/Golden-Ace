@@ -17,16 +17,8 @@ public class Roulette extends Jeu{
         "19", "20", "21", "22", "23", "24", "25", "26", "27",
         "28", "29", "30", "31", "32", "33", "34", "35", "36",
 
-        // Colonnes
-        "Colonne 1", "Colonne 2", "Colonne 3",
-
         //Couleur
-        "rouge","noir",
-
-        // Douzaines
-        "Première douzaine (1-12)", 
-        "Deuxième douzaine (13-24)", 
-        "Troisième douzaine (25-36)",
+        "rouge","noir","vert",
 
         // Chances simples
         "Pair", "Impair",
@@ -122,8 +114,6 @@ public class Roulette extends Jeu{
             }else if(answer.equals("2")){
                 miseOK=true;
             }
-
-            
         }
         ScreenGestion.clearScreen();
     }
