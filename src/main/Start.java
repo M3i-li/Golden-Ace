@@ -6,7 +6,6 @@ import java.io.FileReader;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Scanner;
-import java.util.Stack;
 
 public class Start {
     private Player player;
@@ -25,7 +24,6 @@ public class Start {
         listChoix.add("Machines à Sous");
         listChoix.add("Jeu de Mine");
         listChoix.add("Blackjack");
-        // TODO: autres jeux a rajouter
 
         choixJeu = listChoix.get(0);
         choixJeuValide = false;
