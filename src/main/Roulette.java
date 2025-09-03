@@ -89,14 +89,24 @@ public class Roulette extends Jeu{
             }
             cases[idxMise]=caseTemp;
             ScreenGestion.printTmp("Super, à présent combien souhaitez vous miser ? (Solde actuel : "+ player.getSolde() +" )");
-            miseTemp = scanner.nextInt();
-            if(miseTemp<player.solde.getSolde() && miseTemp>0){
-                player.solde.retirerSolde(miseTemp);
-            }else{
-                while(miseTemp>player.solde.getSolde() || miseTemp<0){
-                    ScreenGestion.printTmp("Choix invalide... ");
-                    ScreenGestion.printTmp("Merci de le refaire.");
+            miseTemp = -1;
+            boolean saisieValide = false;
+
+            while (!saisieValide) {
+                ScreenGestion.printTmp("Entrez votre mise (entre 1 et " + player.getSolde() + "): ");
+
+                if (scanner.hasNextInt()) {
                     miseTemp = scanner.nextInt();
+                    if (miseTemp > 0 && miseTemp <= player.solde.getSolde()) {
+                        saisieValide = true; // ✅ la saisie est correcte
+                        player.solde.retirerSolde(miseTemp);
+                    } else {
+                        ScreenGestion.printTmp("Montant invalide ! Il doit être compris entre 1 et " + player.getSolde() + ".");
+                    }
+                } else {
+                    // ⚠️ on consomme l'entrée non-numérique pour éviter une boucle infinie
+                    ScreenGestion.printTmp("Erreur : vous devez entrer un nombre entier !");
+                    scanner.next();
                 }
             }
             mise[idxMise]=miseTemp;
@@ -104,15 +114,19 @@ public class Roulette extends Jeu{
             ScreenGestion.printTmp("Très bien vous venez de miser "+miseTemp+"€ sur le "+cases[idxMise]);
             idxMise++;
             ScreenGestion.printTmp("Souhaitez vous miser sur un autre numero ? ( Solde actuel : "+ player.getSolde() +" )\n[1] Oui\n[2] Non");
-            answer = scanner.next();
-            if(!answer.equals("1") && !answer.equals("2")){
-                while(!bonneMise(answer)){
-                    ScreenGestion.printTmp("Choix invalide...");
-                    ScreenGestion.printTmp("Merci de le refaire.");
-                    answer = scanner.next();
+            answer = "";
+            boolean validAnswer = false;
+            while (!validAnswer) {
+                answer = scanner.next();
+                answer = answer.toUpperCase();
+                if (answer.equalsIgnoreCase("1") || answer.equalsIgnoreCase("oui")) {
+                    validAnswer = true; // l'utilisateur continue
+                } else if (answer.equalsIgnoreCase("2") || answer.equalsIgnoreCase("non")) {
+                    validAnswer = true;
+                    miseOK = true; // il arrête les mises
+                } else {
+                    ScreenGestion.printTmp("Choix invalide, merci de taper 1, 2, Oui ou Non !");
                 }
-            }else if(answer.equals("2")){
-                miseOK=true;
             }
         }
         ScreenGestion.clearScreen();
