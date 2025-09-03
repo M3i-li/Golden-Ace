@@ -6,6 +6,7 @@ import java.io.FileReader;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Scanner;
+import java.util.Stack;
 
 public class Start {
     private Player player;
@@ -204,7 +205,8 @@ public class Start {
         try{
             scanner.nextLine();
             Start start = new Start();
-            start.afficher_Menu();
+            Start.afficher_Menu();
+            start.choix_selectionner();
         } catch (Exception e){
             System.out.println("Erreur lors de la lecture de l'entrée utilisateur.");
         }
