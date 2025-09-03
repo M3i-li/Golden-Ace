@@ -250,7 +250,6 @@ public class SlotMachine {
                 end = true;
             }
         }
-        scanner.close();
         Start.retourMenuPrincipal(player);
 
     }
