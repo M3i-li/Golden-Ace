@@ -1,6 +1,7 @@
 package main;
 
 import java.util.ArrayList;
+import java.util.InputMismatchException;
 import java.util.Scanner;
 
 public class Blackjack {
@@ -47,6 +48,18 @@ public class Blackjack {
         this.deck = newDeck;
     }
 
+    public void templogo() {
+        System.out.println("\n\n");
+        System.out.println(" \t\t ____  _            _       _            _    ");
+        System.out.println(" \t\t|  _ \\| |          | |     | |          | |   ");
+        System.out.println(" \t\t| |_) | | __ _  ___| | __  | | ___   ___| | __");
+        System.out.println(" \t\t|  _ <| |/ _` |/ __| |/ /  | |/ _ \\ / __| |/ /");
+        System.out.println(" \t\t| |_) | | (_| | (__|   < |_| | (_) | (__|   < ");
+        System.out.println(" \t\t|____/|_|\\__,_|\\___|_|\\_\\___/ \\___/ \\___|_|\\_\\");
+        System.out.println(" \t\t                                              ");
+        System.out.println(" \t\t                                              ");
+    }
+
     ////// toString //////
 
     public String mainToString(ArrayList<Card> main) {
@@ -77,7 +90,10 @@ public class Blackjack {
 
     ////// implements Jeu //////
     public void play() {
-        Start.afficher_Txt("../resources/blackjack/blackjack.txt");
+        ScreenGestion.clear();
+
+        templogo();
+        // Start.afficher_Txt("../resources/blackjack/blackjack.txt");
 
         setPlayerMise();
 
@@ -90,6 +106,7 @@ public class Blackjack {
 
         while (continuer) {
             ScreenGestion.clear();
+            templogo();
 
             afficherCards();
 
@@ -110,6 +127,7 @@ public class Blackjack {
         }
 
         ScreenGestion.clearScreen();
+        templogo();
 
         aGagne = aGagne();
 
@@ -136,7 +154,7 @@ public class Blackjack {
     }
 
     public char getChoix() {
-        System.out.println("\tVoulez-vous tirer une carte 't' ou rester 'r' ?");
+        System.out.println("\tVoulez-vous tirer une carte 't' ou rester 'r' ?\n");
         Scanner scanner = new Scanner(System.in);
         char input = scanner.nextLine().toLowerCase().charAt(0);
         while (input != 't' && input != 'r') {
@@ -212,21 +230,27 @@ public class Blackjack {
     }
 
     public int setPlayerMise() {
-        System.out.println(miseTotale);
-        try {
-            System.out.println("\tCombien voulez-vous miser ?");
-            Scanner scanner = new Scanner(System.in);
-            int input = scanner.nextInt();
-            while (input <= 0 || input > miseTotale.getSolde()) {
-                System.out.println(ScreenGestion.strRougeGras(
-                        "\tVeuillez entrer une mise valide (positive et inférieure ou égale à votre argent : "
-                                + miseTotale + ") :"));
-                input = scanner.nextInt();
+        System.out.println("\t" + miseTotale);
+        boolean valid = false;
+
+        while (!valid) {
+            try {
+                System.out.println("\tCombien voulez-vous miser ?\n");
+                Scanner scanner = new Scanner(System.in);
+                int input = scanner.nextInt();
+                while (input <= 0 || input > miseTotale.getSolde()) {
+                    System.out.println(ScreenGestion.strRougeGras(
+                            "\tVeuillez entrer une mise valide (positive et inférieure ou égale à votre argent : "
+                                    + miseTotale + ") :"));
+                    input = scanner.nextInt();
+                }
+                mise = input;
+                valid = true;
+            } catch (IllegalArgumentException | InputMismatchException e) {
+                System.out.println(ScreenGestion.strRougeGras("\tEntrée invalide. Veuillez entrer un nombre valide."));
             }
-            mise = input;
-        } catch (IllegalArgumentException e) {
-            System.out.println(e);
         }
+
         return mise;
     }
 
