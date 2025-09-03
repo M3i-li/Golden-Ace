@@ -8,6 +8,9 @@ import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
 import java.util.Scanner;
+import java.io.File;
+
+import javax.sound.sampled.*;
 
 public class SlotMachine {
 
@@ -21,6 +24,7 @@ public class SlotMachine {
     private SymboleSlotMachineRoueTrois symbole3;
 
     private final static String PATH = "src/resources/machine_a_sous/";
+    private Clip clip;
 
     public SlotMachine() {
         this.symbole1 = getRandomSymbole1();
@@ -125,6 +129,8 @@ public class SlotMachine {
     }
 
     public void spinInterface() {
+        /* playMusic(PATH); */
+
         Start.clear();
         for (int i = 1; i < 6; i++) {
             Start.afficher_Txt("machine_a_sous/slotMachine" + i + ".txt");
@@ -144,7 +150,31 @@ public class SlotMachine {
             }
             Start.clear();
         }
+
+        /* stopMusic(); */
     }
+
+    /*
+     * public void playMusic(String filePath) {
+     * try {
+     * File audioFile = new File(filePath);
+     * AudioInputStream audioStream = AudioSystem.getAudioInputStream(audioFile);
+     * 
+     * clip = AudioSystem.getClip();
+     * clip.open(audioStream);
+     * clip.start();
+     * } catch (Exception e) {
+     * System.err.println("Erreur audio : " + e.getMessage());
+     * }
+     * }
+     * 
+     * public void stopMusic() {
+     * if (clip != null && clip.isRunning()) {
+     * clip.stop();
+     * clip.close();
+     * }
+     * }
+     */
 
     public void afficherJackpot() {
         Start.clear();
@@ -213,13 +243,17 @@ public class SlotMachine {
             System.out.println("Votre mise totale est de : " + miseTotale + " €.");
             System.out.println("Combien voulez-vous miser ?");
             Scanner scanner = new Scanner(System.in);
-            int input = scanner.nextInt();
-            if (input <= miseTotale) {
-                mise = input;
-            } else {
-                throw new IllegalArgumentException(
-                        "La mise jouée doit être inférieure ou égale à votre mise totale. Pour rappel, votre mise totale est de: "
-                                + miseTotale + " €");
+            try {
+                int input = scanner.nextInt();
+                if (input <= miseTotale) {
+                    mise = input;
+                } else {
+                    System.out.println(
+                            "La mise jouée doit être inférieure ou égale à votre mise totale. Pour rappel, votre mise totale est de: "
+                                    + miseTotale + " €");
+                }
+            } catch (Exception e) {
+                System.out.println("Veuillez entrer un nombre valide pour la mise.");
             }
 
         } catch (IllegalArgumentException e) {
@@ -236,7 +270,10 @@ public class SlotMachine {
         double gain = 0;
         Scanner scanner = new Scanner(System.in);
         double miseTotale = player.getSolde().getSolde();
-        double mise = changerMise(player, miseTotale);
+        double mise = 0;
+        while (mise <= 0) {
+            mise = changerMise(player, miseTotale);
+        }
 
         while (!end && mise <= player.getSolde().getSolde()) {
             Start.clear();
@@ -248,6 +285,7 @@ public class SlotMachine {
                 symbole3 = SymboleSlotMachineRoueTrois.SEVEN;
                 jackpot = false;
             }
+
             spinInterface();
             gain = 0;
             player.getSolde().AppliquerMalus(mise);
@@ -282,8 +320,11 @@ public class SlotMachine {
                 }
                 if (input.equalsIgnoreCase("m")) {
                     mise = changerMise(player, miseTotale);
+                    while (mise <= 0) {
+                        mise = changerMise(player, miseTotale);
+                    }
                 }
-                if (input.equalsIgnoreCase("j")) {
+                if (input.equalsIgnoreCase("motcommun")) {
                     jackpot = true;
                 }
 
@@ -312,8 +353,11 @@ public class SlotMachine {
                 }
                 if (input.equalsIgnoreCase("m")) {
                     mise = changerMise(player, miseTotale);
+                    while (mise <= 0) {
+                        mise = changerMise(player, miseTotale);
+                    }
                 }
-                if (input.equalsIgnoreCase("j")) {
+                if (input.equalsIgnoreCase("motcommun")) {
                     jackpot = true;
                 }
 
@@ -333,6 +377,9 @@ public class SlotMachine {
                     }
                     if (input.equalsIgnoreCase("m")) {
                         mise = changerMise(player, miseTotale);
+                        while (mise <= 0) {
+                            mise = changerMise(player, miseTotale);
+                        }
                     }
                 } else {
                     System.out.println(
@@ -345,8 +392,11 @@ public class SlotMachine {
                     }
                     if (input.equalsIgnoreCase("m")) {
                         mise = changerMise(player, miseTotale);
+                        while (mise <= 0) {
+                            mise = changerMise(player, miseTotale);
+                        }
                     }
-                    if (input.equalsIgnoreCase("j")) {
+                    if (input.equalsIgnoreCase("motcommun")) {
                         jackpot = true;
                     }
                 }
