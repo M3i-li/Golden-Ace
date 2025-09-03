@@ -24,6 +24,7 @@ public class Start {
         listChoix.add("Roulette");
         listChoix.add("Machines à Sous");
         listChoix.add("Jeu de Mine");
+        listChoix.add("Blackjack");
         // TODO: autres jeux a rajouter
 
         choixJeu = listChoix.get(0);
@@ -65,6 +66,10 @@ public class Start {
                 else if (choixJeu.equals("Machines à Sous")) {
                     SlotMachine machineASous = new SlotMachine();
                     machineASous.play(player);
+                }
+                else if (choixJeu.equals("Machines à Sous")) {
+                    Blackjack blackjack = new Blackjack(player);
+                    blackjack.play();
                 }
             }
         }
