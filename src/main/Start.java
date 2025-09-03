@@ -2,8 +2,11 @@
 package main;
 
 import java.io.BufferedReader;
+import java.io.BufferedWriter;
 import java.io.FileReader;
+import java.io.FileWriter;
 import java.io.IOException;
+import java.io.PrintWriter;
 import java.util.ArrayList;
 import java.util.Scanner;
 
@@ -24,6 +27,7 @@ public class Start {
         listChoix.add("Machines à Sous");
         listChoix.add("Jeu de Mine");
         listChoix.add("Blackjack");
+        listChoix.add("Sauvegarder et Quitter");
 
         choixJeu = listChoix.get(0);
         choixJeuValide = false;
@@ -68,6 +72,10 @@ public class Start {
                 else if (choixJeu.equals("Blackjack")) {
                     Blackjack blackjack = new Blackjack(player);
                     blackjack.play();
+                }
+                else if (choixJeu.equals("Sauvegarder et Quitter")) {
+                    save(player);
+                    printTmpSansLn("Merci d'avoir joué ! A bientôt.");
                 }
             }
         }
@@ -177,9 +185,8 @@ public class Start {
                 
                 break;
             case 2:
-                printTmpSansLn("Chargement d'une sauvegarde en cour");
-                chargement();
-                break;
+                printTmp("Chargement d'une sauvegarde en cours");
+                load();
             case 3:
                 afficher_Txt("credits.txt");
                 retourAccueilDuJeu();
@@ -317,10 +324,52 @@ public class Start {
 
     public static Player creerPlayer() {
         printTmp("\nCréation du joueur");
-        String n = Tools.tailleEntreeUser(12, "Entrez votre nom", "Veuillez entrer un nom de joueur compris entre 1 et 12 caractères");
+        printTmp("Entrez votre nom");
+        Scanner sc = new Scanner(System.in);
+        String n = "";
+        while (n.equals("")){
+            n = sc.nextLine();
+        }
         Player player = new Player(n);
-        return player;    
+        return player;
+    }
+    public static void save(Player player) {
+        FileWriter fw = null;
+        try{
+            fw = new FileWriter("src/resources/save.csv", true);
+            BufferedWriter bw = new BufferedWriter(fw);
+            PrintWriter out = new PrintWriter(bw);
+            out.println(player.getName() + "|" + player.getSolde().getSolde());
+            out.close();
+        } catch (IOException e) {
+            System.out.println("Erreur lors de la sauvegarde.");
+            e.printStackTrace();
+        }
+
     }
 
-
+    public static void load() {
+        System.out.println("Entrez le nom de votre sauvegarde :");
+        Scanner sc = new Scanner(System.in);
+        String name = sc.nextLine();
+        try (BufferedReader br = new BufferedReader(new FileReader("src/resources/save.csv"))) {
+            String line;
+            while ((line = br.readLine()) != null) {
+                String[] parts = line.split("\\|");
+                if (parts[0].equalsIgnoreCase(name)) {
+                    double solde = Double.parseDouble(parts[1]);
+                    Player player = new Player(name);
+                    player.getSolde().setSolde(solde);
+                    printTmp("Sauvegarde trouvée !");
+                    printTmp("Bienvenue " + player.getName() + " ! Votre solde est de " + player.getSolde().getSolde() + " crédits.");
+                    loading();
+                    clear();
+                    Start.retourMenuPrincipal(player);
+                }
+            }
+        } catch (IOException e) {
+            System.out.println("Erreur lors du chargement de la sauvegarde.");
+            e.printStackTrace();
+        }
+    } 
 }
