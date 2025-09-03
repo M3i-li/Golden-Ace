@@ -48,16 +48,8 @@ public class Blackjack {
         this.deck = newDeck;
     }
 
-    public void templogo() {
-        System.out.println("\n\n");
-        System.out.println(" \t\t ____  _            _       _            _    ");
-        System.out.println(" \t\t|  _ \\| |          | |     | |          | |   ");
-        System.out.println(" \t\t| |_) | | __ _  ___| | __  | | ___   ___| | __");
-        System.out.println(" \t\t|  _ <| |/ _` |/ __| |/ /  | |/ _ \\ / __| |/ /");
-        System.out.println(" \t\t| |_) | | (_| | (__|   < |_| | (_) | (__|   < ");
-        System.out.println(" \t\t|____/|_|\\__,_|\\___|_|\\_\\___/ \\___/ \\___|_|\\_\\");
-        System.out.println(" \t\t                                              ");
-        System.out.println(" \t\t                                              ");
+    public void afficherlogo() {
+        Start.afficher_Txt("../resources/blackjack/blackJack.txt");
     }
 
     ////// toString //////
@@ -92,7 +84,7 @@ public class Blackjack {
     public void play() {
         ScreenGestion.clear();
 
-        templogo();
+        afficherlogo();
         // Start.afficher_Txt("../resources/blackjack/blackjack.txt");
 
         setPlayerMise();
@@ -106,7 +98,7 @@ public class Blackjack {
 
         while (continuer) {
             ScreenGestion.clear();
-            templogo();
+            afficherlogo();
 
             afficherCards();
 
@@ -127,7 +119,7 @@ public class Blackjack {
         }
 
         ScreenGestion.clearScreen();
-        templogo();
+        afficherlogo();
 
         aGagne = aGagne();
 
