@@ -178,6 +178,7 @@ public class Start {
                 break;
             case 3:
                 afficher_Txt("credits.txt");
+                retourAccueilDuJeu();
                 break;
             case 4:
                 printTmpSansLn("Merci d'avoir joué ! A bientôt.");
@@ -192,6 +193,18 @@ public class Start {
             scanner.nextLine();
             Start start = new Start();
             start.affichageChoixJeu(player);
+        } catch (Exception e){
+            System.out.println("Erreur lors de la lecture de l'entrée utilisateur.");
+        }
+    }
+
+    public static void retourAccueilDuJeu () {
+        printTmp("Appuyez sur Entrée pour revenir au menu principal...");
+        Scanner scanner = new Scanner(System.in);
+        try{
+            scanner.nextLine();
+            Start start = new Start();
+            start.afficher_Menu();
         } catch (Exception e){
             System.out.println("Erreur lors de la lecture de l'entrée utilisateur.");
         }
