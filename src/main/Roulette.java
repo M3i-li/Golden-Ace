@@ -86,37 +86,37 @@ public class Roulette extends Jeu{
         String answer;
 
         while(!miseOK && idxMise<40){
-            System.out.println("Quelle(s) cases(s) souhaitez vous miser ?");
+            ScreenGestion.printTmp("Quelle(s) cases(s) souhaitez vous miser ?");
             caseTemp= scanner.next();
             if(!bonneMise(caseTemp)){
                 while(!bonneMise(caseTemp)){
-                    System.out.println("Choix invalide... ");
-                    System.out.println("Merci de le refaire.");
+                    ScreenGestion.printTmp("Choix invalide... ");
+                    ScreenGestion.printTmp("Merci de le refaire.");
                     caseTemp = scanner.next();
                 }
             }
             cases[idxMise]=caseTemp;
-            System.out.println("Super, à présent combien souhaitez vous miser ? (Solde actuel : "+ player.getSolde() +" )");
+            ScreenGestion.printTmp("Super, à présent combien souhaitez vous miser ? (Solde actuel : "+ player.getSolde() +" )");
             miseTemp = scanner.nextInt();
-            if(miseTemp<player.solde.getSolde() || miseTemp>0){
+            if(miseTemp<player.solde.getSolde() && miseTemp>0){
                 player.solde.retirerSolde(miseTemp);
             }else{
-                while(miseTemp<player.solde.getSolde() || miseTemp>0){
-                    System.out.println("Choix invalide... ");
-                    System.out.println("Merci de le refaire.");
-                    caseTemp = scanner.next();
+                while(miseTemp>player.solde.getSolde() || miseTemp<0){
+                    ScreenGestion.printTmp("Choix invalide... ");
+                    ScreenGestion.printTmp("Merci de le refaire.");
+                    miseTemp = scanner.nextInt();
                 }
             }
             mise[idxMise]=miseTemp;
             miseTotal+=miseTemp;
-            System.out.println("Très bien vous venez de miser "+miseTemp+" sur le "+cases[idxMise]);
+            ScreenGestion.printTmp("Très bien vous venez de miser "+miseTemp+"€ sur le "+cases[idxMise]);
             idxMise++;
-            System.out.println("Souhaitez vous miser sur un autre numero ? (Solde actuel : "+ player.getSolde() +"\n[1] Oui\n[2] Non");
+            ScreenGestion.printTmp("Souhaitez vous miser sur un autre numero ? ( Solde actuel : "+ player.getSolde() +" )\n[1] Oui\n[2] Non");
             answer = scanner.next();
             if(!answer.equals("1") && !answer.equals("2")){
                 while(!bonneMise(answer)){
-                    System.out.println("Choix invalide...");
-                    System.out.println("Merci de le refaire.");
+                    ScreenGestion.printTmp("Choix invalide...");
+                    ScreenGestion.printTmp("Merci de le refaire.");
                     answer = scanner.next();
                 }
             }else if(answer.equals("2")){
@@ -138,7 +138,7 @@ public class Roulette extends Jeu{
         result = 10;
         String castResult = ""+result;
         String color = getColor(result);
-        System.out.println("La bille est tombée sur " + result + " qui est de couleur "+getColor(result));
+        ScreenGestion.printTmp("La bille est tombée sur " + result + " qui est de couleur "+getColor(result));
         for(int idx = 0; idx < idxMise; idx++){
             if((cases[idx].equalsIgnoreCase("rouge") && color.equals("Rouge")) || (cases[idx].equalsIgnoreCase("noir") && color.equals("Noir"))){
                 player.solde.ajouterSolde(mise[idx]*2);
@@ -147,15 +147,16 @@ public class Roulette extends Jeu{
                 player.solde.ajouterSolde(mise[idx]*36);
             }
         }
-        System.out.println("Mise pendant votre tour : "+miseTotal+"€ \nSolde à jour : "+player.getSolde());
+        ScreenGestion.printTmp("Mise pendant votre tour : "+miseTotal+"€ \nSolde à jour : "+player.getSolde());
     }
 
     public void play(){
         ScreenGestion.clearScreen();
-        System.out.println("Vous voici à la ROULETTEE !!! \nLes régles sont simple, selectionnez un numero en 0 et 36. \nSi vous gagnez, vous remportez 36x votre mise !!!");
+        ScreenGestion.printTmp("Vous voici à la ROULETTEE !!! \nLes régles sont simple, vous pouvez jouer sur un numéro en 0 et 36 et/ou une couleur ( Rouge ou Noir).\nRécompenses : Le bon numéro vous gagnez votre mise 36x et pour la couleur 2x votre mise ");
         this.bet();
         this.tirage();
         Start.retourMenuPrincipal(player);
+        scanner.close();
     }
 
     public static void main(String[] args) {
@@ -166,6 +167,6 @@ public class Roulette extends Jeu{
 }
 
 /* TO-DO list & Idée : 
- * Pouvoir faire plusieurs mises lors d'un spin 
- * Pouvoir faire toutes les mises possibles comme une vrai roulette
+ * ASCII
+ * 
 */
