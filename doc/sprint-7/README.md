@@ -42,18 +42,24 @@ Scrum Master: Adam Stievenard
 
 ### Sur quoi avons nous butté ?
 
-
+- La mise en place du blackjack a pris du retard, le code est commencé mais non jouable et non intégré au menu
+- L’amélioration du visuel a été plus complexe que prévu (affichage des symboles, animation, symbole aligné sans décalage). Certains bugs de gains ont été corrigés, mais il a fallu plusieurs itérations.
+- Point positif : Des tâches comme l’ajout du “cheat jackpot” on étais implémenter pour prouver leur existence lors de démo. Le jeu est jouable, mais des ajustements de règles et d’affichage ont encore été nécessaires. Les améliorations visuelles rendent la machine à sous plus attractive.
 
 ### PDCA
 
 **Quel sujet souhaitons nous améliorer ?**
 
+La gestion des priorités entre nouvelles fonctionnalités et corrections/améliorations existantes.
 
 **Comment améliorer**
 
+- Valider collectivement en début de sprint quelles user stories sont plus importante que d'autre.
+- Se fixer un objectif réaliste d’avancement sur les nouvelles fonctionnalités (blackjack) a decouper en plusieur US.
 
 **Quelle action a mettre en place au prochain sprint**
 
+- Distinguer clairement les US majeures et choisir d'en découper certaine pour faciliter les sprint et la gestion des US.
 
 ---
 
