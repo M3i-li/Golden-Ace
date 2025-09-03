@@ -11,9 +11,7 @@ import java.util.Scanner;
  * </p>
 */
 
-public class Mastermind {
-
-    private Player joueur;
+public class Mastermind extends Jeu{
     
     /**
      * Le code secret à deviner, représenté comme un tableau d'entiers.
@@ -72,7 +70,7 @@ public class Mastermind {
      * et en réinitialisant le nombre de tentatives et l'état de résolution.
      */
     public Mastermind(Player joueur) {
-        this.joueur = joueur;
+        this.player = joueur;
         this.miseTotale = joueur.getSolde();
         this.code=generateCode();
         attempts = 0;
@@ -248,13 +246,13 @@ public class Mastermind {
                 input = scanner.nextLine().toLowerCase();   
             }
             if(input.equals("oui")){
-                Mastermind newGame = new Mastermind(joueur);
+                Mastermind newGame = new Mastermind(player);
                 Start.clear();
                 newGame.play();
             }else {
                 Start.clear();
                 System.out.println("Merci d'avoir joué au Mastermind! Vous repartez avec: " + miseTotale + " €.\n");
-                Start.retourMenuPrincipal(joueur);
+                Start.retourMenuPrincipal(player);
             }
         }catch (Exception e){
             System.out.println("Erreur lors de la lecture de l'entrée utilisateur.");
