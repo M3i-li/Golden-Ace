@@ -65,7 +65,7 @@ public class Blackjack {
     public String mainToString(ArrayList<Card> main) {
         StringBuilder sb = new StringBuilder();
         for (Card card : main) {
-            sb.append(card.getColor().toString().charAt(0)).append(card.getValue()).append(" ");
+            sb.append(card.toString() + " ");
         }
         return sb.toString().trim();
     }
@@ -135,7 +135,7 @@ public class Blackjack {
             miseTotale.AppliquerMalus(mise);
             afficherCards();
             System.out.println("\tDommage, vous n'avez pas battu la maison. Vous perdez votre mise de: " + mise
-                    + " €. Il vous reste: " + miseTotale + " €.");
+                    + " €. \n\tIl vous reste: " + miseTotale + " €.");
             if (miseTotale.getSolde() <= 0) {
                 System.out.println(ScreenGestion.strRougeGras("\tVous n'avez plus d'argent pour continuer à jouer."));
             } else {
@@ -147,8 +147,8 @@ public class Blackjack {
             miseTotale.AppliquerBonus(gain);
             System.out.println("\n");
             afficherCards();
-            System.out.println(ScreenGestion.strJauneGras("\tFélicitations, vous avez battu la maison! Vous gagnez: "
-                    + gain + " €.\nVous avez maintenant: " + miseTotale + " €."));
+            System.out.println(ScreenGestion.strJauneGras("\n\tFélicitations, vous avez battu la maison! Vous gagnez: "
+                    + gain + " €.\n\tVous avez maintenant: " + miseTotale + " €.\n"));
             rejouer();
         }
     }
@@ -191,8 +191,10 @@ public class Blackjack {
         }
         if (scoreDealer > scorePlayer && scoreDealer < 21) {
             dGagne = true;
+            pGagne = false;
         } else if (scorePlayer > scoreDealer && scorePlayer < 21) {
             pGagne = true;
+            dGagne = false;
         }
 
         return pGagne && !dGagne;

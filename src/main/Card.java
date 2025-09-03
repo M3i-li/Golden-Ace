@@ -51,6 +51,15 @@ public class Card {
 
     @Override
     public String toString() {
+        if (value == 1) {
+            return color.toString().charAt(0) + "A";
+        } else if (value == 11) {
+            return color.toString().charAt(0) + "J";
+        } else if (value == 12) {
+            return color.toString().charAt(0) + "Q";
+        } else if (value == 13) {
+            return color.toString().charAt(0) + "K";
+        }
         return color.toString().charAt(0) + valueToString();
     }
 
