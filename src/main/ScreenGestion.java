@@ -16,6 +16,17 @@ public class ScreenGestion {
         return "\33[1;33m" + str + "\33[0m";
     }
 
+    public static String strRouge(String str) {
+        return "\33[31m" + str + "\33[0m";
+    }
+
+    public static String strRougeGras(String str) {
+        return "\33[1;31m" + str + "\33[0m";
+    }
+
+
+
+
     public static void clearScreen() {
         System.out.print("\033[H\033[2J");
         System.out.flush();
