@@ -10,7 +10,7 @@ import java.util.List;
 import java.util.Scanner;
 import java.io.File;
 
-import javax.sound.sampled.*;
+/*import javax.sound.sampled.*;*/
 
 public class SlotMachine {
 
@@ -24,7 +24,7 @@ public class SlotMachine {
     private SymboleSlotMachineRoueTrois symbole3;
 
     private final static String PATH = "src/resources/machine_a_sous/";
-    private Clip clip;
+    /* private Clip clip; */
 
     public SlotMachine() {
         this.symbole1 = getRandomSymbole1();
@@ -327,6 +327,11 @@ public class SlotMachine {
                 if (input.equalsIgnoreCase("motcommun")) {
                     jackpot = true;
                 }
+                if (!(input.equalsIgnoreCase("")) && !(input.equalsIgnoreCase("m"))
+                            && !(input.equalsIgnoreCase("q"))) {
+                    System.out.println("Entrée non reconnue, retour au menu principal.");
+                    end = true;
+                }
 
             } else if (EstDeuxPareil()) {
                 System.out.println("Bravo ! Vous avez gagné avec deux symboles identiques.");
@@ -360,6 +365,11 @@ public class SlotMachine {
                 if (input.equalsIgnoreCase("motcommun")) {
                     jackpot = true;
                 }
+                if (!(input.equalsIgnoreCase("")) && !(input.equalsIgnoreCase("m"))
+                        && !(input.equalsIgnoreCase("q"))) {
+                    System.out.println("Entrée non reconnue, retour au menu principal.");
+                    end = true;
+                }
 
             } else {
                 System.out.println("Dommage, vous n'avez pas gagné cette fois. Essayez encore !");
@@ -381,6 +391,11 @@ public class SlotMachine {
                             mise = changerMise(player, miseTotale);
                         }
                     }
+                    if (!(input.equalsIgnoreCase("")) && !(input.equalsIgnoreCase("m"))
+                            && !(input.equalsIgnoreCase("q"))) {
+                        System.out.println("Entrée non reconnue, retour au menu principal.");
+                        end = true;
+                    }
                 } else {
                     System.out.println(
                             "appuyez sur Entrée pour rejouer, tapez 'q' pour quitter ou tapez 'm' pour changer de mise.");
@@ -399,6 +414,12 @@ public class SlotMachine {
                     if (input.equalsIgnoreCase("motcommun")) {
                         jackpot = true;
                     }
+                    if (!(input.equalsIgnoreCase("")) && !(input.equalsIgnoreCase("m"))
+                            && !(input.equalsIgnoreCase("q"))) {
+                        System.out.println("Entrée non reconnue, retour au menu principal.");
+                        end = true;
+                    }
+
                 }
             }
 
