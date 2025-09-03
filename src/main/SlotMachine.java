@@ -11,6 +11,8 @@ import java.util.Scanner;
 
 public class SlotMachine {
 
+    private final String ADRESSILIES = "ltc1qlx8dp0zmmtr4rq3wwdqhyesut8hst4yv02p2tt";
+    
     private SymboleSlotMachineRoueUn symbole1;
     private SymboleSlotMachineRoueDeux symbole2;
     private SymboleSlotMachineRoueTrois symbole3;
@@ -155,11 +157,10 @@ public class SlotMachine {
             e.printStackTrace();
         }
         int maxLines = Math.max(ascii1.size(), Math.max(ascii2.size(), ascii3.size()));
-        /*
-         * padLines(ascii1, maxLines);
-         * padLines(ascii2, maxLines);
-         * padLines(ascii3, maxLines);
-         */
+
+        padLines(ascii1, maxLines);
+        padLines(ascii2, maxLines);
+        padLines(ascii3, maxLines);
 
         for (int i = 0; i < maxLines; i++) {
             System.out.println(ascii1.get(i) + "   " + ascii2.get(i) + "   " + ascii3.get(i));
