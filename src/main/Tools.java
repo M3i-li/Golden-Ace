@@ -27,7 +27,6 @@ public class Tools {
                 input = scanner.nextLine();
 
             }
-            scanner.close();
         } catch (Exception e){
             System.out.println("Veuillez entrer un code correct");
             return "";
@@ -55,7 +54,6 @@ public class Tools {
                 valide = false;
             }
         }
-        scanner.close();
         return input;
     }
 
