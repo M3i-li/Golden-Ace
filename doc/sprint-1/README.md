@@ -1,8 +1,9 @@
-# Sprint 0 - Organisation d'Équipe & Radiateur d'Information
+# Sprint 1 - Organisation d'Équipe & Radiateur d'Information
 
-## Objectif du Sprint
+## *Objectif du Sprint*
 
 L'objectif principal de ce sprint était de coder un mini-jeu fonctionnel. Cela impliquait de définir les règles du jeu, de répartir les tâches au sein de l'équipe, et de mettre en place une première version jouable du mini-jeu choisi.
+
 ---
 
 ## Ce que nous avons fait
@@ -28,7 +29,7 @@ Au desous on peut également y retrouver une burn-up chart qui nous permet de co
 
 ---
 
-## Répartition des rôles (Sprint 0)
+## Répartition des rôles (Sprint 1)
 
 Scrum Master: Hugo Straseele
 
