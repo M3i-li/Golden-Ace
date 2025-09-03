@@ -53,10 +53,10 @@ public class Start {
                     Mastermind mastermind = new Mastermind(player);
                     mastermind.play();
                 }
-                // else if (choixJeu.equals("Jeu de Mine")) {
-                // JeuMine jeuMine = new JeuMine();
-                // jeuMine.play();
-                // }
+                else if (choixJeu.equals("Jeu de Mine")) {
+                    JeuMine jeuMine = new JeuMine(player);
+                    jeuMine.play();
+                }
                 else if (choixJeu.equals("Roulette")) {
                     Roulette roulette = new Roulette(player);
                     roulette.play();

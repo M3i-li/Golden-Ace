@@ -5,6 +5,7 @@ Ici, plusieurs jeux passionnants s'offre a vous :
 - Roulette 🎡
 - Black Jack 🃏
 - Mastermind 🧩
+- Jeu de Mine 💣
 
 Vous pouvez également accéder à votre profil et personnaliser votre avatar !
 Chaque joueur dispose d'une monnaie virtuelle commune à tous les jeux,
