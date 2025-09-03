@@ -8,24 +8,24 @@ public enum SymboleSlotMachineRoueTrois {
     CHERRY5("cerise", 2, 4, 1),
     CHERRY6("cerise", 2, 4, 1),
 
-    LEMON1("citron", 4, 10, 2),
-    LEMON2("citron", 4, 10, 2),
-    LEMON3("citron", 4, 10, 2),
-    LEMON4("citron", 4, 10, 2),
+    LEMON1("citron", 2, 10, 2),
+    LEMON2("citron", 2, 10, 2),
+    LEMON3("citron", 2, 10, 2),
+    LEMON4("citron", 2, 10, 2),
 
-    BELL1("cloche", 8, 15, 3),
-    BELL2("cloche", 8, 15, 3),
-    BELL3("cloche", 8, 15, 3),
-    BELL4("cloche", 8, 15, 3),
+    BELL1("cloche", 3, 15, 3),
+    BELL2("cloche", 3, 15, 3),
+    BELL3("cloche", 3, 15, 3),
+    BELL4("cloche", 3, 15, 3),
 
-    STAR1("etoile", 15, 30, 4),
-    STAR2("etoile", 15, 30, 4),
-    STAR3("etoile", 15, 30, 4),
+    STAR1("etoile", 5, 30, 4),
+    STAR2("etoile", 5, 30, 4),
+    STAR3("etoile", 5, 30, 4),
 
-    CLOVER1("trefle", 25, 60, 5),
-    CLOVER2("trefle", 25, 60, 5),
+    CLOVER1("trefle", 10, 60, 5),
+    CLOVER2("trefle", 10, 60, 5),
 
-    SEVEN("7", 50, 200, 6);
+    SEVEN("7", 30, 200, 6);
 
     private final String emoji;
     private final int multi2;
