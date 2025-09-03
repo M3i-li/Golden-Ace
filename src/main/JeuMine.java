@@ -72,7 +72,11 @@ public class JeuMine extends Jeu{
                 multiplier += increment;
                 System.out.println("Case sûre! Multiplicateur actuel: " + multiplier);
                 System.out.print("Voulez-vous continuer ? (o/n): ");
-                String cont = scanner.next();
+                String cont = scanner.nextLine().toLowerCase();
+                while (!cont.equals("o") && !cont.equals("n")) {
+                    System.out.println("Veuillez répondre par 'o' ou 'n'.");
+                    cont = scanner.nextLine().toLowerCase();   
+                }
                 if ("n".equalsIgnoreCase(cont)) {
                     double gain = initialBet * multiplier;
                     System.out.println("Bravo! Vous repartez avec: " + (int) gain);
