@@ -1,31 +1,31 @@
 package main;
 
 public enum SymboleSlotMachineRoueUn {
-    CHERRY1("cerise", 2, 5, 1),
-    CHERRY2("cerise", 2, 5, 1),
-    CHERRY3("cerise", 2, 5, 1),
-    CHERRY4("cerise", 2, 5, 1),
-    CHERRY5("cerise", 2, 5, 1),
-    CHERRY6("cerise", 2, 5, 1),
+    CHERRY1("cerise", 2, 4, 1),
+    CHERRY2("cerise", 2, 4, 1),
+    CHERRY3("cerise", 2, 4, 1),
+    CHERRY4("cerise", 2, 4, 1),
+    CHERRY5("cerise", 2, 4, 1),
+    CHERRY6("cerise", 2, 4, 1),
 
-    LEMON1("citron", 5, 10, 2),
-    LEMON2("citron", 5, 10, 2),
-    LEMON3("citron", 5, 10, 2),
-    LEMON4("citron", 5, 10, 2),
-    LEMON5("citron", 5, 10, 2),
+    LEMON1("citron", 4, 10, 2),
+    LEMON2("citron", 4, 10, 2),
+    LEMON3("citron", 4, 10, 2),
+    LEMON4("citron", 4, 10, 2),
+    LEMON5("citron", 4, 10, 2),
 
-    BELL1("cloche", 10, 20, 3),
-    BELL2("cloche", 10, 20, 3),
-    BELL3("cloche", 10, 20, 3),
-    BELL4("cloche", 10, 20, 3),
+    BELL1("cloche", 8, 15, 3),
+    BELL2("cloche", 8, 15, 3),
+    BELL3("cloche", 8, 15, 3),
+    BELL4("cloche", 8, 15, 3),
 
-    STAR1("etoile", 20, 40, 4),
-    STAR2("etoile", 20, 40, 4),
-    STAR3("etoile", 20, 40, 4),
+    STAR1("etoile", 15, 30, 4),
+    STAR2("etoile", 15, 30, 4),
+    STAR3("etoile", 15, 30, 4),
 
-    CLOVER("trefle", 40, 80, 5),
+    CLOVER("trefle", 25, 60, 5),
 
-    SEVEN("7", 100, 250, 6);
+    SEVEN("7", 50, 200, 6);
 
     private final String emoji;
     private final int multi2;
