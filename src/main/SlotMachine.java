@@ -324,7 +324,16 @@ public class SlotMachine {
                 System.out.println("Votre mise est de : " + mise + " €.");
                 if (player.getSolde().getSolde() < mise) {
                     System.out.println("Vous n'avez plus assez d'argent pour continuer à jouer.");
-                    end = true;
+                    System.out.println("Tapez 'q' pour quitter ou tapez 'm' pour changer de mise.");
+                    String input = scanner.nextLine();
+                    if (input.equalsIgnoreCase("q")) {
+                        end = true;
+                    } else {
+                        end = false;
+                    }
+                    if (input.equalsIgnoreCase("m")) {
+                        mise = changerMise(player, miseTotale);
+                    }
                 } else {
                     System.out.println(
                             "appuyez sur Entrée pour rejouer, tapez 'q' pour quitter ou tapez 'm' pour changer de mise.");
