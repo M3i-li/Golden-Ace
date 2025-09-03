@@ -168,31 +168,29 @@ public class Mastermind extends Jeu{
         Start.afficher_Txt("../resources/mastermind/mastermind.txt");
 
         System.out.println(miseTotale);
-        try{
-            System.out.println("Combien voulez-vous miser ?");
-            Scanner scanner = new Scanner(System.in);
-            int input = scanner.nextInt();
-            while (input <= 0 || input > miseTotale.getSolde()) {
-                System.out.println("Veuillez entrer une mise valide (positive et inférieure ou égale à votre argent : " + miseTotale + ") :");
-                input = scanner.nextInt();
-            }
-            mise = input;
-        } catch (IllegalArgumentException e){
-            System.out.println(e);
-        }
-        
-        try{
+        mise = Integer.parseInt(Tools.intervalleEntreeUser(1, miseTotale.getSolde(), "Combien voulez-vous miser ? Entre 1 et " + miseTotale));
+        boolean valide = false;
+        Scanner scanner = new Scanner(System.in);
+        String input = "";
+        int valeur = 0;
+        while (!valide) {
             System.out.println("Combien de tentatives voulez-vous faire ?(1/5/10)");
-            Scanner scanner = new Scanner(System.in);
-            int input = scanner.nextInt();
-            while (input != 1 && input != 5 && input != 10) {
-                System.out.println("Veuillez entrer un nombre de tentatives valide (1, 5 ou 10) :");
-                input = scanner.nextInt();
+            input = scanner.nextLine();
+
+            try {
+                valeur = Integer.parseInt(input);
+                if (valeur == 1 || valeur == 5 || valeur == 10) {
+                    valide = true;
+                } else {
+                    System.out.println("Veuillez entrer un nombre de tentatives valide (1, 5 ou 10) :");
+                }
+            } catch (NumberFormatException e) {
+                System.out.println("Entrée invalide. Veuillez entrer un nombre valide.");
             }
-            max_attempts = input;
-        } catch (IllegalArgumentException e){
-            System.out.println(e);
         }
+        max_attempts = valeur;
+
+    
         
         String codeUser = "";
         while (attempts < max_attempts && !isSolved) {
