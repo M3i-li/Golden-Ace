@@ -217,7 +217,7 @@ public class Mastermind extends Jeu{
                 }
                 System.out.println("Vous gagnez: " + gain + " €");
                 miseTotale.ajouterSolde(gain);
-                System.out.println("Vous avez maintenant: " + miseTotale + " €.");
+                System.out.println("Vous avez maintenant: " + miseTotale + ".");
             }else {
                 if(attempts < max_attempts) {
                     System.out.println("Essayez encore.");

@@ -15,12 +15,6 @@ public class Player {
 
     public Player(String name) {
         this.name = name;
-        try{
-            this.mdp = Tools.tailleEntreeUser(12, "Veuillez entrer un mot de passe", "Veuillez entrer un mot de passe compris entre 1 et 12 caractères sans aucun espaces");
-        }catch(Exception e){
-            System.out.println(ScreenGestion.strRougeGras("Erreur lors de la saisie du mot de passe."));
-            this.mdp = "default";
-        }
         this.solde = new Argent();
     }
 
@@ -51,7 +45,7 @@ public class Player {
             try{
                 ScreenGestion.printTmp("\nEntrez votre choix : ");
                 choix = scanner.nextInt();
-                if(choix != 1 && choix != 2){
+                if(choix != 1 && choix != 2 && choix != 3){
                     ScreenGestion.printTmp(ScreenGestion.strRougeGras("Merci d'entrer un nombre valide"));
                 }
             }catch(Exception e){

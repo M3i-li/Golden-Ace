@@ -349,7 +349,8 @@ public class Start {
             printTmp(ScreenGestion.strRougeGras("Nom déja utilisé."));
             name = Tools.tailleEntreeUser(12, "Veuillez entrer un nouveau nom", "Veuillez entrer un nom de joueur compris entre 1 et 12 caractères sans aucun chiffres ni espaces");
         }
-        Player player = new Player(name);
+        String mdp = Tools.taillemdp(12, "Veuillez entrer votre mot de passe pour continuer : (Appuyer sur q pour quitter)", "Veuillez entrer un mot de passe compris entre 1 et 12 caractères sans aucun espaces");
+        Player player = new Player(name,mdp,1000);
        
         return player;    
     }
@@ -360,7 +361,7 @@ public class Start {
             fw = new FileWriter("src/resources/save.csv", true);
             BufferedWriter bw = new BufferedWriter(fw);
             PrintWriter out = new PrintWriter(bw);
-            out.println(player.getName() + "|" + player.getSolde().getSolde());
+            out.println(player.getName() + "|" + player.getSolde().getSolde() + "|" + player.getMdp());
             out.close();
         } catch (IOException e) {
             System.out.println(ScreenGestion.strRougeGras("Erreur lors de la sauvegarde."));
@@ -375,7 +376,7 @@ public class Start {
             String line;
             while ((line = br.readLine()) != null) {
                 String[] parts = line.split("\\|");
-                if (parts[0].equals(name)) {
+                if (parts[0].equalsIgnoreCase(name)) {
                     ScreenGestion.printTmp(ScreenGestion.strJauneGras("Sauvegarde trouvée !"));
                     String mdp = Tools.taillemdp(12, "Veuillez entrer votre mot de passe pour continuer : (Appuyer sur q pour quitter)", "Veuillez entrer un mot de passe compris entre 1 et 12 caractères sans aucun espaces");
                     while(parts.length < 3 || !parts[2].equals(mdp) || mdp.equals("q")){

@@ -16,24 +16,29 @@ public class Tools {
         return sb.toString();
     }
 
-    public static String tailleEntreeUser (int taille, String message, String messageErreur) {
+    public static String tailleEntreeUser(int taille, String message, String messageErreur) {
+        Scanner scanner = new Scanner(System.in);
         String input;
-        try {
+
+        while (true) {
             System.out.println(message);
-            Scanner scanner = new Scanner(System.in);
-            input = scanner.nextLine();
-            while (input.length() < 1 || input.length() > taille || input.matches(".*\\d.*")) {
-                System.out.println(ScreenGestion.strRougeGras(messageErreur));
-                System.out.println(message);
-                input = scanner.nextLine();
+
+            // Si l'utilisateur entre CTRL+D (EOF)
+            if (!scanner.hasNextLine()) {
+                System.out.println(ScreenGestion.strRougeGras("Entrée obligatoire. Fin de saisie non autorisée (CTRL+D détecté)."));
+                // Clear l'état du scanner (optionnel selon IDE/OS)
+                scanner = new Scanner(System.in);
+                continue;
             }
-        } catch (Exception e){
-            System.out.println(ScreenGestion.strRougeGras(messageErreur));
-            return "";
 
+            input = scanner.nextLine().trim();
+
+            if (input.length() >= 1 && input.length() <= taille && !input.matches(".*\\d.*")) {
+                return input; // ✅ Entrée valide
+            } else {
+                System.out.println(ScreenGestion.strRougeGras(messageErreur));
+            }
         }
-
-        return input;
     }
 
     public static String taillemdp(int taille, String message, String messageErreur) {
