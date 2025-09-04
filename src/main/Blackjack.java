@@ -151,16 +151,39 @@ public class Blackjack {
         }
     }
 
-    public char getChoix() {
+public char getChoix() {
+    Scanner scanner = new Scanner(System.in);
+    String ligne;
+
+    while (true) {
         System.out.println("\tVoulez-vous tirer une carte 't' ou rester 'r' ?\n");
-        Scanner scanner = new Scanner(System.in);
-        char input = scanner.nextLine().toLowerCase().charAt(0);
-        while (input != 't' && input != 'r') {
-            System.out.println(ScreenGestion.strRougeGras("\tVeuillez entrer 't' pour tirer une carte ou 'r' pour rester."));
-            input = scanner.nextLine().toLowerCase().charAt(0);
+
+        // Vérifie si l'utilisateur a entré CTRL+D (EOF)
+        if (!scanner.hasNextLine()) {
+            System.out.println(ScreenGestion.strRougeGras("\tSaisie obligatoire. Fin de saisie non autorisée (CTRL+D détecté)."));
+            scanner = new Scanner(System.in); // Réinitialisation si nécessaire
+            continue;
         }
-        return input;
+
+        ligne = scanner.nextLine().trim().toLowerCase();
+
+        // Vérifie que la ligne n'est pas vide
+        if (ligne.isEmpty()) {
+            System.out.println(ScreenGestion.strRougeGras("\tEntrée vide non autorisée. Veuillez taper 't' ou 'r'."));
+            continue;
+        }
+
+        // Prend uniquement le premier caractère
+        char input = ligne.charAt(0);
+
+        if (input == 't' || input == 'r') {
+            return input; // ✅ Choix valide
+        } else {
+            System.out.println(ScreenGestion.strRougeGras("\tVeuillez entrer 't' pour tirer une carte ou 'r' pour rester."));
+        }
     }
+}
+
 
     public void afficherCards() {
         System.out.println("\tMain du joueur : " + mainToString(mainPlayer) + " | Score : " + getScore(mainPlayer));
@@ -228,28 +251,44 @@ public class Blackjack {
         return score;
     }
 
-    public int setPlayerMise() {
-        System.out.println("\tVous avez actuellement : " + miseTotale);
-        boolean valid = false;
+public int setPlayerMise() {
+    System.out.println("\tVous avez actuellement : " + miseTotale);
+    Scanner scanner = new Scanner(System.in);
+    String ligne;
 
-        while (!valid) {
-            try {
-                System.out.println("\tCombien voulez-vous miser ?\n");
-                Scanner scanner = new Scanner(System.in);
-                int input = scanner.nextInt();
-                while (input <= 0 || input > miseTotale.getSolde()) {
-                    System.out.println(ScreenGestion.strRougeGras("\tVeuillez entrer une mise valide (positive et inférieure ou égale à votre argent : "+ miseTotale + ") :"));
-                    input = scanner.nextInt();
-                }
-                mise = input;
-                valid = true;
-            } catch (IllegalArgumentException | InputMismatchException e) {
-                System.out.println(ScreenGestion.strRougeGras("\tEntrée invalide. Veuillez entrer un nombre valide."));
-            }
+    while (true) {
+        System.out.println("\tCombien voulez-vous miser ?\n");
+
+        // Gestion du CTRL+D (EOF)
+        if (!scanner.hasNextLine()) {
+            System.out.println(ScreenGestion.strRougeGras("\tSaisie obligatoire. Fin de saisie non autorisée (CTRL+D détecté)."));
+            scanner = new Scanner(System.in); // Réinitialisation du scanner si nécessaire
+            continue;
         }
 
-        return mise;
+        ligne = scanner.nextLine().trim();
+
+        // Entrée vide ?
+        if (ligne.isEmpty()) {
+            System.out.println(ScreenGestion.strRougeGras("\tEntrée vide non autorisée. Veuillez entrer un montant valide."));
+            continue;
+        }
+
+        try {
+            int input = Integer.parseInt(ligne);
+
+            if (input > 0 && input <= miseTotale.getSolde()) {
+                mise = input;
+                return mise; // ✅ Mise acceptée
+            } else {
+                System.out.println(ScreenGestion.strRougeGras("\tVeuillez entrer une mise valide (positive et ≤ à votre argent : " + miseTotale + ")."));
+            }
+        } catch (NumberFormatException e) {
+            System.out.println(ScreenGestion.strRougeGras("\tEntrée invalide. Veuillez entrer un nombre entier."));
+        }
     }
+}
+
 
     public void rejouer() {
         try {
