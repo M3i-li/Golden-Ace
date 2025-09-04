@@ -186,10 +186,10 @@ public class Blackjack {
         if (scorePlayer > 21) {
             pGagne = false;
         }
-        if (scoreDealer > scorePlayer && scoreDealer < 21) {
+        if (scoreDealer > scorePlayer && scoreDealer <= 21) {
             dGagne = true;
             pGagne = false;
-        } else if (scorePlayer > scoreDealer && scorePlayer < 21) {
+        } else if (scorePlayer > scoreDealer && scorePlayer <= 21) {
             pGagne = true;
             dGagne = false;
         }

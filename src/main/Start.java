@@ -200,7 +200,9 @@ public class Start {
                 printTmp("Chargement d'une sauvegarde en cours");
                 load();
             case 3:
+                System.out.println();
                 afficher_Txt("credits.txt");
+                System.out.println();
                 retourAccueilDuJeu();
                 break;
             case 4:

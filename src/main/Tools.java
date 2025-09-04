@@ -42,24 +42,30 @@ public class Tools {
     }
 
     public static String taillemdp(int taille, String message, String messageErreur) {
+        Scanner scanner = new Scanner(System.in);
         String input;
-        try {
+
+        while (true) {
             System.out.println(message);
-            Scanner scanner = new Scanner(System.in);
-            input = scanner.nextLine();
-            while (input.length() < 1 || input.length() > taille) {
-                System.out.println(ScreenGestion.strRougeGras(messageErreur));
-                System.out.println(message);
-                input = scanner.nextLine();
+
+            // Gestion du CTRL+D (EOF)
+            if (!scanner.hasNextLine()) {
+                System.out.println(ScreenGestion.strRougeGras("Saisie obligatoire. Fin de saisie non autorisée (CTRL+D détecté)."));
+                // Réinitialise le Scanner au besoin (selon environnement)
+                scanner = new Scanner(System.in);
+                continue;
             }
-        } catch (Exception e){
-            System.out.println(ScreenGestion.strRougeGras(messageErreur));
-            return "";
 
+            input = scanner.nextLine().trim();
+
+            if (input.length() >= 1 && input.length() <= taille) {
+                return input; // ✅ mot de passe valide
+            } else {
+                System.out.println(ScreenGestion.strRougeGras(messageErreur));
+            }
         }
-
-        return input;
     }
+
     public static String intervalleEntreeUserCharUnique (int debut, int fin, String message) {
         String input = "";
         boolean valide = false;
@@ -84,27 +90,35 @@ public class Tools {
     }
 
     public static String intervalleEntreeUser(double debut, double fin, String message) {
-        String input = "";
-        boolean valide = false;
-        Scanner scanner = new Scanner(System.in);
+    String input;
+    Scanner scanner = new Scanner(System.in);
+    while (true) {
+        System.out.println(message);
 
-        while (!valide) {
-            System.out.println(message);
-            input = scanner.nextLine();
-            try {
-                int valeur = Integer.parseInt(input);
-                if (valeur >= debut && valeur <= fin) {
-                    valide = true;
-                } else {
-                    System.out.println(ScreenGestion.strRougeGras("Veuillez entrer un nombre entre " + (int) debut + " et " + (int) fin + "."));
-                }
-            } catch (NumberFormatException e) {
-                System.out.println(ScreenGestion.strRougeGras("Entrée invalide. Veuillez entrer un nombre valide."));
-            }
+        // Vérifie si l'utilisateur a fait CTRL+D (EOF)
+        if (!scanner.hasNextLine()) {
+            System.out.println(ScreenGestion.strRougeGras("Saisie obligatoire. Fin de saisie non autorisée (CTRL+D détecté)."));
+            // Réinitialise le scanner (utile dans certains cas)
+            scanner = new Scanner(System.in);
+            continue;
         }
 
-        return input;
+        input = scanner.nextLine().trim();
+
+        try {
+            int valeur = Integer.parseInt(input);
+            if (valeur >= debut && valeur <= fin) {
+                return input; // ✅ Valeur dans l'intervalle
+            } else {
+                System.out.println(ScreenGestion.strRougeGras(
+                    "Veuillez entrer un nombre entre " + (int) debut + " et " + (int) fin + "."));
+            }
+        } catch (NumberFormatException e) {
+            System.out.println(ScreenGestion.strRougeGras("Entrée invalide. Veuillez entrer un nombre valide."));
+        }
     }
+}
+
 
     public static boolean estUnChiffre (String entree) {
         if (entree.length() != 1) {
