@@ -22,8 +22,6 @@ public class Tools {
             System.out.println(message);
             Scanner scanner = new Scanner(System.in);
             input = scanner.nextLine();
-            //verifier qu'il n'y a pas de chiffre dans le nom
-            //dans un while
             while (input.length() < 1 || input.length() > taille || input.matches(".*\\d.*")) {
                 System.out.println(ScreenGestion.strRougeGras(messageErreur));
                 System.out.println(message);
@@ -38,6 +36,25 @@ public class Tools {
         return input;
     }
 
+    public static String taillemdp(int taille, String message, String messageErreur) {
+        String input;
+        try {
+            System.out.println(message);
+            Scanner scanner = new Scanner(System.in);
+            input = scanner.nextLine();
+            while (input.length() < 1 || input.length() > taille) {
+                System.out.println(ScreenGestion.strRougeGras(messageErreur));
+                System.out.println(message);
+                input = scanner.nextLine();
+            }
+        } catch (Exception e){
+            System.out.println(ScreenGestion.strRougeGras(messageErreur));
+            return "";
+
+        }
+
+        return input;
+    }
     public static String intervalleEntreeUserCharUnique (int debut, int fin, String message) {
         String input = "";
         boolean valide = false;

@@ -137,10 +137,10 @@ public class Start {
                 if (choix >= 1 && choix <= 4) {
                     return choix;
                 } else {
-                    System.out.println(ScreenGestion.strRougeGras("Veuillez entrez un nombre entre 1 et 4 !"));
+                    ScreenGestion.printTmp(ScreenGestion.strRougeGras("Veuillez entrez un nombre entre 1 et 4 !"));
                 }
             } else {
-                System.out.println(ScreenGestion.strRougeGras("Veuillez saisir un chiffre parmis ceux disponible"));
+                ScreenGestion.printTmp(ScreenGestion.strRougeGras("Veuillez saisir un chiffre parmis ceux disponible"));
                 sc.next();
             }
         }
@@ -245,7 +245,7 @@ public class Start {
         }
     }
 
-    public void afficher_TxtTmp(String fileName) {
+    public static void afficher_TxtTmp(String fileName) {
         try (BufferedReader br = new BufferedReader(new FileReader(PATH + fileName))) {
             String line;
             while ((line = br.readLine()) != null) {
@@ -333,13 +333,29 @@ public class Start {
 
     public static Player creerPlayer() {
         printTmp("\nCréation du joueur");
-        String n = Tools.tailleEntreeUser(12, "Entrez votre nom", "Veuillez entrer un nom de joueur compris entre 1 et 12 caractères");
-        Player player = new Player(n);
+        ArrayList<String> existingSaves = new ArrayList<>();
+        try (BufferedReader br = new BufferedReader(new FileReader("src/resources/save.csv")))
+        {
+            String line;
+            while ((line = br.readLine()) != null) {
+                String[] parts = line.split("\\|");
+                existingSaves.add(parts[0]);
+            }
+        } catch (IOException e) {
+            System.out.println(ScreenGestion.strRougeGras("Erreur lors du chargement des sauvegardes existantes."));
+        }
+        String name = Tools.tailleEntreeUser(12, "Entrez votre nom", "Veuillez entrer un nom de joueur compris entre 1 et 12 caractères sans aucun chiffres ni espaces");
+        while (existingSaves.contains(name)) {
+            printTmp(ScreenGestion.strRougeGras("Nom déja utilisé."));
+            name = Tools.tailleEntreeUser(12, "Veuillez entrer un nouveau nom", "Veuillez entrer un nom de joueur compris entre 1 et 12 caractères sans aucun chiffres ni espaces");
+        }
+        Player player = new Player(name);
+       
         return player;    
     }
     
     public static void save(Player player) {
-        FileWriter fw = null;
+       FileWriter fw = null;
         try{
             fw = new FileWriter("src/resources/save.csv", true);
             BufferedWriter bw = new BufferedWriter(fw);
@@ -349,7 +365,6 @@ public class Start {
         } catch (IOException e) {
             System.out.println(ScreenGestion.strRougeGras("Erreur lors de la sauvegarde."));
         }
-
     }
 
     public static void load() {
@@ -360,19 +375,62 @@ public class Start {
             String line;
             while ((line = br.readLine()) != null) {
                 String[] parts = line.split("\\|");
-                if (parts[0].equalsIgnoreCase(name)) {
+                if (parts[0].equals(name)) {
+                    ScreenGestion.printTmp(ScreenGestion.strJauneGras("Sauvegarde trouvée !"));
+                    String mdp = Tools.taillemdp(12, "Veuillez entrer votre mot de passe pour continuer : (Appuyer sur q pour quitter)", "Veuillez entrer un mot de passe compris entre 1 et 12 caractères sans aucun espaces");
+                    while(parts.length < 3 || !parts[2].equals(mdp) || mdp.equals("q")){
+                        ScreenGestion.printTmp(ScreenGestion.strRougeGras("Mot de passe incorrect."));
+                        if(mdp.equals("q")){
+                            retourAccueilDuJeu();
+                        }
+                        mdp = Tools.taillemdp(12, "Veuillez entrer votre mot de passe pour continuer : (Appuyer sur q pour quitter)", "Veuillez entrer un mot de passe compris entre 1 et 12 caractères sans aucun espaces");
+                    }
                     double solde = Double.parseDouble(parts[1]);
-                    Player player = new Player(name);
-                    player.getSolde().setSolde(solde);
-                    printTmp("Sauvegarde trouvée !");
-                    ScreenGestion.printTmp(ScreenGestion.strJauneGras("Content de vous revoir " + player.getName() + " ! Votre solde est de " + player.getSolde().getSolde() + " crédits."));
+                    Player player = new Player(name, mdp, (int) solde);
+                    ScreenGestion.printTmp(ScreenGestion.strJauneGras("Mots de passe correct !"));
+                    ScreenGestion.printTmp(ScreenGestion.strJauneGras("Sauvegarde chargée avec succès !"));
                     loading();
                     clear();
-                    Start.retourMenuPrincipal(player);
+                    afficher_TxtTmp("introduction.txt");
+                    printTmp("Appuyez sur Entrée pour continuer...");
+                    sc.nextLine();
+                    Start start = new Start();
+                    start.affichageChoixJeu(player);
+                    return;
                 }
             }
+            ScreenGestion.printTmp(ScreenGestion.strRougeGras("Aucune sauvegarde trouvée avec ce nom."));
+            retourAccueilDuJeu();
         } catch (IOException e) {
-            System.out.println(ScreenGestion.strRougeGras("Erreur lors du chargement de la sauvegarde."));
+            ScreenGestion.printTmp(ScreenGestion.strRougeGras("Erreur lors du chargement de la sauvegarde."));
         }
     } 
+
+    public static void leaderBoard() {
+        ArrayList<Player> players = new ArrayList<>();
+        try (BufferedReader br = new BufferedReader(new FileReader("src/resources/save.csv"))) {
+            String line;
+            while ((line = br.readLine()) != null) {
+                String[] parts = line.split("\\|");
+                String name = parts[0];
+                double solde = Double.parseDouble(parts[1]);
+                Player player = new Player(name);
+                player.getSolde().setSolde(solde);
+                players.add(player);
+            }
+        } catch (IOException e) {
+            System.out.println(ScreenGestion.strRougeGras("Erreur lors du chargement des scores."));
+            return;
+        }
+
+        // Trier les joueurs par solde décroissant
+        players.sort((p1, p2) -> Double.compare(p2.getSolde().getSolde(), p1.getSolde().getSolde()));
+
+        System.out.println("\n--- Classement des joueurs ---");
+        for (int i = 0; i < Math.min(10, players.size()); i++) { // Afficher seulement les 10 premiers
+            Player player = players.get(i);
+            System.out.printf("%d. %s - %.2f crédits\n", i + 1, player.getName(), player.getSolde().getSolde());
+        }
+        System.out.println("------------------------------\n");
+    }
 }
