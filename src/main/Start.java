@@ -130,21 +130,38 @@ public class Start {
 
     public int demander_Choix() {
         int choix = -1;
+
         while (true) {
             printTmpSansLn("Votre choix : ");
-            if (sc.hasNextInt()) {
-                choix = sc.nextInt();
+
+            // Vérifie EOF (CTRL+D)
+            if (!sc.hasNextLine()) {
+                ScreenGestion.printTmp(ScreenGestion.strRougeGras("Saisie obligatoire. Fin de saisie non autorisée (CTRL+D détecté)."));
+                sc = new Scanner(System.in); // Réinitialisation possible du Scanner
+                continue;
+            }
+
+            String ligne = sc.nextLine().trim();
+
+            // Vérifie si l'entrée est vide
+            if (ligne.isEmpty()) {
+                ScreenGestion.printTmp(ScreenGestion.strRougeGras("Entrée vide non autorisée. Veuillez saisir un chiffre entre 1 et 4."));
+                continue;
+            }
+
+            try {
+                choix = Integer.parseInt(ligne);
                 if (choix >= 1 && choix <= 4) {
-                    return choix;
+                    return choix; // ✅ Choix valide
                 } else {
-                    ScreenGestion.printTmp(ScreenGestion.strRougeGras("Veuillez entrez un nombre entre 1 et 4 !"));
+                    ScreenGestion.printTmp(ScreenGestion.strRougeGras("Veuillez entrer un nombre entre 1 et 4 !"));
                 }
-            } else {
-                ScreenGestion.printTmp(ScreenGestion.strRougeGras("Veuillez saisir un chiffre parmis ceux disponible"));
-                sc.next();
+            } catch (NumberFormatException e) {
+                ScreenGestion.printTmp(ScreenGestion.strRougeGras("Veuillez saisir un chiffre parmi ceux disponibles."));
             }
         }
     }
+
 
     public void chargement() {
         String texte = ".....";
@@ -211,30 +228,45 @@ public class Start {
         }
     }
 
-    public static void retourMenuPrincipal(Player player){
+    public static void retourMenuPrincipal(Player player) {
         printTmp("Appuyez sur Entrée pour revenir au menu principal...");
         Scanner scanner = new Scanner(System.in);
-        try{
-            scanner.nextLine();
-            Start start = new Start();
-            start.affichageChoixJeu(player);
-        } catch (Exception e){
-            System.out.println(ScreenGestion.strRougeGras("Erreur lors de la lecture de l'entrée utilisateur."));
+
+        while (true) {
+            if (!scanner.hasNextLine()) {
+                System.out.println(ScreenGestion.strRougeGras("Saisie obligatoire. CTRL+D n'est pas autorisé."));
+                scanner = new Scanner(System.in); // Réinitialise si besoin
+                continue;
+            }
+
+            String ligne = scanner.nextLine(); // On accepte une entrée vide ici
+            break;
         }
+
+        Start start = new Start();
+        start.affichageChoixJeu(player);
     }
 
-    public static void retourAccueilDuJeu () {
+    public static void retourAccueilDuJeu() {
         printTmp("Appuyez sur Entrée pour revenir au menu principal...");
         Scanner scanner = new Scanner(System.in);
-        try{
-            scanner.nextLine();
-            Start start = new Start();
-            Start.afficher_Menu();
-            start.choix_selectionner();
-        } catch (Exception e){
-            System.out.println(ScreenGestion.strRougeGras("Erreur lors de la lecture de l'entrée utilisateur."));
+
+        while (true) {
+            if (!scanner.hasNextLine()) {
+                System.out.println(ScreenGestion.strRougeGras("Saisie obligatoire. CTRL+D n'est pas autorisé."));
+                scanner = new Scanner(System.in); // Réinitialisation si nécessaire
+                continue;
+            }
+
+            String ligne = scanner.nextLine(); // Entrée vide = OK ici
+            break;
         }
+
+        Start start = new Start();
+        Start.afficher_Menu();
+        start.choix_selectionner();
     }
+
 
     public static void afficher_Txt(String fileName) {
         try (BufferedReader br = new BufferedReader(new FileReader(PATH + fileName))) {
