@@ -31,7 +31,7 @@ public class PlayerTest {
     public void testInitialSolde() {
         Argent solde = player.getSolde();
         assertNotNull(solde, "Le solde ne doit pas être null.");
-        assertEquals(1000.0, solde.getSolde(), 0.001, "Le solde initial doit être de 1000€.");
+        assertEquals(1000.0, solde.getSolde(), "Le solde initial doit être de 1000€.");
     }
 
 }
